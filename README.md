@@ -5,7 +5,7 @@ A small Korean convenience store street, shown as a miniature. The light and the
 **Open it:** https://dbaek.github.io/till-home/
 
 - Drag or tilt to look around. Pinch to zoom. Tap once for the menu.
-- In the menu, tap the time or the weather to preview another hour, season or kind of weather.
+- In the menu, tap the card with the time and the weather to preview another hour, season or kind of weather, thunderstorms included.
 - People, shops, trees and sounds change with the hour and the season. On spring evenings from eight to ten there are fireworks.
 - The sound button turns the street sound on and off.
 
