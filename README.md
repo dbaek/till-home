@@ -12,7 +12,7 @@ The place, the shops and the signs are invented.
 
 ## Files
 - `index.html`: the page
-- `scene.json`: geometry and people
+- `scene.gz`: geometry and people (compressed JSON)
 - `pics/`: rendered light layers
 
 To run it on your own computer, start `python3 -m http.server` in this folder and open `http://localhost:8000`.
