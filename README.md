@@ -30,7 +30,7 @@ To run it on your own computer, start `python3 -m http.server` in this folder an
 - Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)
 - 3D in the browser: [three.js](https://threejs.org/) (MIT)
 - Surface materials: [ambientCG](https://ambientcg.com/) (CC0)
-- People are based on the [MakeHuman](http://www.makehumancommunity.org/) body (CC0)
+- The people and cats are drawn for this project; the passengers in the buses are based on the [MakeHuman](http://www.makehumancommunity.org/) body (CC0)
 - Lettering on the signs: Nanum fonts (SIL Open Font License)
 
 ### Sound recordings
