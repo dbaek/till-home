@@ -9,7 +9,7 @@ A small Korean convenience store street, shown as a miniature. The light and the
 - People, shops, trees, traffic and sounds change with the hour and the season. People wait at the crossing and walk when the light turns green.
 - In winter the street trees wear warm lights and the cafe has a Christmas tree.
 - On spring evenings from eight to ten there are fireworks.
-- The sound button turns the street sound on and off.
+- The sound button turns the street sound on and off. Most sounds are made in the browser; Korean field recordings come in now and then, different ones each time.
 
 - People go about their own errands, dress for the season, and come and go through the station entrance.
 
@@ -19,6 +19,7 @@ The street, the shops and their signs are invented. The station entrance only bo
 - `index.html`: the page
 - `scene.gz`: geometry and people (compressed JSON)
 - `pics/`: rendered light layers
+- `snd/`: recordings, loaded only after the sound is switched on
 
 To run it on your own computer, start `python3 -m http.server` in this folder and open `http://localhost:8000`.
 
@@ -28,3 +29,33 @@ To run it on your own computer, start `python3 -m http.server` in this folder an
 - Surface materials: [ambientCG](https://ambientcg.com/) (CC0)
 - People are based on the [MakeHuman](http://www.makehumancommunity.org/) body (CC0)
 - Lettering on the signs: Nanum fonts (SIL Open Font License)
+
+### Sound recordings
+From [Gongu Madang](https://gongu.copyright.or.kr/) (Korea Copyright Commission). All were cut, filtered and matched in level. KOGL Type 1 (공공누리 1유형) and CC BY both allow use with credit.
+
+| Files in `snd/` | Title | Author | Licence |
+|---|---|---|---|
+| `stop-jeonju` | [한옥마을_버스정류장](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13372186&menuNo=200020) | JICA | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
+| `stop-wait` | [정류장에서 버스 기다리는 소리](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220791&menuNo=200020) | 한국저작권위원회 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `road-evening` | [교통_도로_광장시장앞_저녁_공간음](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287532&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
+| `alley-day` | [주거_골목길_오후_공간음_환풍기](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287682&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
+| `alley-evening` | [교통_공구사골목_저녁_공간음](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287523&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
+| `alley-night-1` | [골목 밤 앰비언스1](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13252849&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `alley-night-2` | [골목 밤 앰비언스2](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13252850&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `crossing` | [사거리 횡단보도에서 듣는 도시의 소음](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220793&menuNo=200020) | 한국저작권위원회 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `rain-crossing` | [비 내리는 횡단보도 앞](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220792&menuNo=200020) | 한국저작권위원회 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `rain-platform` | [교통_전철역_플랫폼_공간음_소나기](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287549&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
+| `cicada` | [뜨거운 무더위 속 매미 울음 소리](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220768&menuNo=200020) | 한국저작권위원회 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `cricket` | [밤새 우는 귀뚜라미 소리](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220766&menuNo=200020) | 한국저작권위원회 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `store-in` | [상업_편의점_실내_야간_공간음_01](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287588&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
+| `bell-1`, `bell-2` | [K드라마 효과음 (946)](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282229&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `bell-3`, `bell-4` | [K드라마 효과음 (945)](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282228&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `barcode` | [바코드 출력기](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13253482&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `fridge` | [냉장고 문 열고 닫는2](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13253083&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `bus-open` | [K드라마 효과음 (131)](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13281414&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `bus-shut` | [K드라마 효과음 (130)](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13281413&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `bus-in` | [K드라마 효과음 (127)](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13281410&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `bus-pass` | [K드라마 효과음 (1143)](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282426&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `dog-1`, `dog-2`, `dog-3` | [K드라마 효과음 (1084)](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282367&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
+| `cat-1`, `cat-2`, `cat-3` | [가축_고양이_성묘 암컷이 애교를 부리며 내는 울음 소리](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13371929&menuNo=200020) | JICA | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
+| `umbrella-1`, `umbrella-2` | [전통사물_비닐우산_펼치다_접다_천천히](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287390&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
