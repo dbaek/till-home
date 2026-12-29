@@ -39,7 +39,6 @@ From [Gongu Madang](https://gongu.copyright.or.kr/) (Korea Copyright Commission)
 | Files in `snd/` | Title | Author | Licence |
 |---|---|---|---|
 | `stop-jeonju` | [한옥마을_버스정류장](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13372186&menuNo=200020) | JICA | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
-| `stop-wait` | [정류장에서 버스 기다리는 소리](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220791&menuNo=200020) | 한국저작권위원회 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
 | `road-evening` | [교통_도로_광장시장앞_저녁_공간음](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287532&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
 | `alley-day` | [주거_골목길_오후_공간음_환풍기](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287682&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
 | `alley-evening` | [교통_공구사골목_저녁_공간음](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287523&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
@@ -51,9 +50,7 @@ From [Gongu Madang](https://gongu.copyright.or.kr/) (Korea Copyright Commission)
 | `cicada` | [뜨거운 무더위 속 매미 울음 소리](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220768&menuNo=200020) | 한국저작권위원회 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
 | `cricket` | [밤새 우는 귀뚜라미 소리](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220766&menuNo=200020) | 한국저작권위원회 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
 | `store-in` | [상업_편의점_실내_야간_공간음_01](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287588&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
-| `bell-1`, `bell-2` | [K드라마 효과음 (946)](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282229&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
 | `bell-3`, `bell-4` | [K드라마 효과음 (945)](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282228&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
-| `barcode` | [바코드 출력기](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13253482&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
 | `fridge` | [냉장고 문 열고 닫는2](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13253083&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
 | `bus-open` | [K드라마 효과음 (131)](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13281414&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
 | `bus-shut` | [K드라마 효과음 (130)](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13281413&menuNo=200020) | 김용배 | [CC BY](https://creativecommons.org/licenses/by/4.0/) |
