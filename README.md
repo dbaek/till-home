@@ -11,7 +11,9 @@ A small Korean convenience store street, shown as a miniature. The light and the
 - On spring evenings from eight to ten there are fireworks.
 - The sound button turns the street sound on and off.
 
-The place, the shops and the signs are invented.
+- People go about their own errands, dress for the season, and come and go through the station entrance.
+
+The street, the shops and their signs are invented. The station entrance only borrows the name Gyeongbokgung and the colour of line 3.
 
 ## Files
 - `index.html`: the page
