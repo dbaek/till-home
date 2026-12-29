@@ -6,7 +6,9 @@ A small Korean convenience store street, shown as a miniature. The light and the
 
 - Drag or tilt to look around. Pinch to zoom. Tap once for the menu.
 - In the menu, tap the card with the time and the weather to preview another hour, season or kind of weather, thunderstorms included.
-- People, shops, trees and sounds change with the hour and the season. On spring evenings from eight to ten there are fireworks.
+- People, shops, trees, traffic and sounds change with the hour and the season. People wait at the crossing and walk when the light turns green.
+- In winter the street trees wear warm lights and the cafe has a Christmas tree.
+- On spring evenings from eight to ten there are fireworks.
 - The sound button turns the street sound on and off.
 
 The place, the shops and the signs are invented.
