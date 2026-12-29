@@ -8,10 +8,11 @@ A small Korean convenience store street, shown as a miniature. The light and the
 - In the menu, tap the card with the time and the weather to preview another hour, season or kind of weather, thunderstorms included.
 - People, shops, trees, traffic and sounds change with the hour and the season. People wait at the crossing and walk when the light turns green.
 - In winter the street trees wear warm lights and the cafe has a Christmas tree.
-- On spring evenings from eight to ten there are fireworks, one burst at a time, and people in the street look up.
+- On spring evenings from eight to ten there are fireworks at irregular moments, now and then two or three together, and people in the street look up.
 - The moon has the shape, tilt and direction it really has over Seoul at that date and hour. You look south, so the sun rises on the left. Only its height is squeezed to fit above the roofs.
 - Village bus 411 stops at the store. The blue city bus 0324 drives past.
-- The sound button turns the street sound on and off. Most sounds are made in the browser; Korean field recordings come in now and then, different ones each time.
+- In winter a stall sells fish-shaped pastry and roasted sweet potatoes across from the coffee shop.
+- The sound button turns the street sound on and off. Most sounds are made in the browser; Korean field recordings come in now and then, different ones each time. Small sounds such as talk, cats, dishes or footsteps have their own place and get clearer when you zoom in on them.
 
 - Late at night three cats play in front of the store, then trot off into the food alley.
 - People go about their own errands, dress for the season, and come and go through the station entrance.
