@@ -20,7 +20,7 @@ The street, the shops and their signs are invented. The station entrance only bo
 
 ## Files
 - `index.html`: the page
-- `scene.gz`: geometry and people (compressed JSON)
+- `street.gz`: geometry and people (compressed)
 - `pics/`: rendered light layers
 - `snd/`: recordings, loaded only after the sound is switched on
 
