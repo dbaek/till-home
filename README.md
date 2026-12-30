@@ -12,6 +12,8 @@ A small Korean convenience store street, shown as a miniature. The light and the
 - The moon has the shape, tilt and direction it really has over Seoul at that date and hour. You look south, so the sun rises on the left. Only its height is squeezed to fit above the roofs.
 - Village bus 411 stops at the store. The blue city bus 0324 drives past.
 - In winter, from 11:00 to 22:30, a stall sells fish-shaped pastry and roasted sweet potatoes across from the coffee shop.
+- The sky has its own small events: heaps of cloud on some spring and summer days, a cloudless blue in autumn and winter, a rainbow when rain or a storm turns to clear weather, geese on autumn evenings, an airliner from left to right in summer and winter. Late at night there are many stars, the Milky Way and shooting stars, and on some winter nights an aurora.
+- Late at night there are few cars and the street is much quieter. Crickets come forward in spring and autumn, and cicadas go on softly in summer.
 - The sound button turns the street sound on and off. Most sounds are made in the browser; Korean field recordings come in now and then, different ones each time. Small sounds such as cats, dishes or footsteps have their own place and get clearer when you zoom in on them.
 - Late at night three cats play in front of the store, then trot off into the food alley.
 - Tap "내 캐릭터 추가" at the top left to make a character of your own; from then on the button calls it into the street and opens its menu. It lives there by itself, with a small light over its head. Tap a place in the street and it walks there, waiting for the green light; tap the store or the café and it goes in. It is kept on your device only.
@@ -26,6 +28,7 @@ The street, the shops and their signs are invented. The station entrance only bo
 - `pics/`: rendered light layers
 - `me/`: the character maker, loaded only when it is used (`p/` detailed parts for the maker, `r/` light parts for the street)
 - `ui/`: the controls. `ui.js` draws their glass into the picture and holds the menus, `album.js` the album. When one of these files changes, raise its `?v=` wherever it is named
+- `sky/`: `sky.js` draws the clouds, rainbow, stars, aurora, geese and airliner, `wild.js` plays insects and geese. When one of them changes, raise its `?v=` in `index.html`
 - `snd/`: recordings, loaded only after the sound is switched on
 
 To run it on your own computer, start `python3 -m http.server` in this folder and open `http://localhost:8000`.
