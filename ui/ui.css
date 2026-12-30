@@ -65,7 +65,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #strip i{position:absolute;top:0;bottom:0;left:0;border-radius:11px;box-shadow:inset 0 0 0 2.5px #fff,0 0 0 400px rgba(10,10,28,.30)}
 /* everything put away but the way back */
 #ui.off::before,#ui.off #now,#ui.off .g:not(#g-top){opacity:0;pointer-events:none}#ui.off :is(#now,.g:not(#g-top)) *{pointer-events:none!important;visibility:hidden}
-#ui.off #g-top{opacity:.5}#ui.off :is(#b-sound,#b-lang){display:none}
+#ui.off #g-top{opacity:.5}#ui.off :is(#b-sound,#b-lang){display:none!important}
 #note{position:fixed;left:50%;bottom:calc(var(--b) + 68px);transform:translateX(-50%);width:max-content;max-width:min(calc(100vw - 164px),440px);margin:0;padding:10px 20px;border-radius:24px;font:560 15px/1.45 var(--font);text-align:center;word-break:keep-all;text-wrap:balance;color:#fff;pointer-events:none}
 #me-name{position:fixed;left:0;top:0;padding:4px 13px 5px;border-radius:16px;font:620 15px/1.35 var(--font);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s ease;color:#fff}
 #me-name.on{opacity:1}
