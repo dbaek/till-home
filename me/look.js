@@ -5,7 +5,7 @@ export const CLOTH=['#f3efe6','#d9cdb8','#bfa27a','#8a6a4a','#5a4a3c','#2f3034',
 export const SETS={
  nose:[['button','동그란 코'],['small','작은 코'],['soft','부드러운 코'],['long','긴 코'],['strong','뚜렷한 코'],['broad','넓은 코']],
  eyes:[['s','작은 눈'],['m','보통 눈'],['l','큰 눈']],
- brow:[['soft','부드럽게'],['flat','일자'],['arch','아치'],['thick','진하게'],['bushy','짙게'],['worry','처진 눈썹']],
+ brow:[['soft','부드럽게'],['flat','일자'],['arch','아치'],['thick','진하게'],['bushy','짙게'],['worry','치켜뜬 눈썹']],
  mouth:[['smile','미소'],['flat','담담하게'],['side','한쪽 미소'],['small','작게'],['big','활짝']],
  beard:[['','없음'],['stub','수염 자국'],['stache','콧수염'],['walrus','풍성한 콧수염'],['chin','턱 끝'],['circle','입 둘레'],['goatee','염소수염'],['short','짧은 수염'],['full','덥수룩하게'],['long','긴 수염']],
  glasses:[['','없음'],['round','둥근 테'],['square','네모 테'],['thin','얇은 테'],['big','큰 테']],

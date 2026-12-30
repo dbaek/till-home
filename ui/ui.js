@@ -1,5 +1,6 @@
 // The controls over the street: glass that bends the picture behind it, menus, the strip of the street and the button for moments.
 // The glass is drawn into the picture itself, not with CSS filters, so it looks the same in Safari and costs little: only the pixels under the controls.
+import {kr} from './lang.js?v=1';
 const $=i=>document.getElementById(i);
 export const ICON={
  bag:'<path d="M6 8.500h12l.9 10.200a1.500 1.500 0 0 1-1.500 1.600H6.600a1.500 1.500 0 0 1-1.500-1.600zM9 11V7a3 3 0 0 1 6 0v4"/>',
@@ -12,8 +13,12 @@ export const ICON={
  treat:'<path d="M4 12c2.200-3.200 5-4.500 8-4.500s5 1.500 6 3l2.500-2v7l-2.500-2c-1 1.500-3 3-6 3s-5.800-1.300-8-4.500zM8 11.500h.01"/>',
  hand:'<path d="M8 12.500V6.200a1.500 1.500 0 0 1 3 0V11M11 11V4.700a1.500 1.500 0 0 1 3 0V11M14 11V6.200a1.500 1.500 0 0 1 3 0v8.300a6 6 0 0 1-6 6c-2.600 0-4-1.200-5.200-3.200L3.900 14a1.500 1.500 0 0 1 2.500-1.600L8 14.500"/>',
  hug:'<path d="M12 20S4 15.300 4 9.700A4.200 4.200 0 0 1 12 7.900a4.200 4.200 0 0 1 8 1.800C20 15.300 12 20 12 20z"/>',
- eye:'<path d="M2.800 12S6 5.800 12 5.800 21.200 12 21.200 12 18 18.200 12 18.200 2.800 12 2.800 12z"/><circle cx="12" cy="12" r="2.800"/>',
- noeye:'<path d="M9.800 6.100A9 9 0 0 1 12 5.800c6 0 9.200 6.200 9.200 6.200a15 15 0 0 1-2.500 3.200M6.400 7.700A14.600 14.600 0 0 0 2.800 12S6 18.200 12 18.200a9 9 0 0 0 4.300-1.100M10 10a2.800 2.800 0 0 0 4 4M4 4l16 16"/>',
+ wide:'<path d="M14 4h6v6M20 4l-6.500 6.500M10 20H4v-6M4 20l6.500-6.500"/>',
+ narrow:'<path d="M20 10h-6V4M14 10l6.500-6.500M4 14h6v6M10 14l-6.500 6.500"/>',
+ undo:'<path d="M9 5.500L4.500 10 9 14.500M5 10h9a5 5 0 0 1 0 10h-3.500"/>',
+ dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.600 8.600h.01M15.400 8.600h.01M12 12h.01M8.600 15.400h.01M15.400 15.400h.01" stroke-width="2.6"/>',
+ body:'<circle cx="12" cy="4.900" r="2.400"/><path d="M7.500 14.500V11.700A2.700 2.700 0 0 1 10.200 9h3.600a2.700 2.700 0 0 1 2.700 2.700v2.800M9.700 9.500V21M14.300 9.500V21M12 15v6"/>',
+ face:'<circle cx="12" cy="12" r="8.500"/><path d="M9 10.200h.01M15 10.200h.01" stroke-width="2.6"/><path d="M8.600 14.400c1.900 2.100 4.900 2.100 6.800 0"/>',
  camera:'<path d="M4 8.500A1.800 1.800 0 0 1 5.800 6.700h2L9.300 4.500h5.400l1.500 2.200h2A1.800 1.800 0 0 1 20 8.500v8.700a1.800 1.800 0 0 1-1.800 1.800H5.800A1.800 1.800 0 0 1 4 17.200z"/><circle cx="12" cy="12.600" r="3.400"/>',
  album:'<rect x="4" y="8" width="16" height="12" rx="2.500"/><path d="M6.500 5h11M4.500 17l4-4 3.500 3 3-2.500 4.500 3.700"/>',
  person:'<circle cx="12" cy="8" r="3.700"/><path d="M4.800 20c.6-4 3.300-6 7.200-6s6.600 2 7.200 6"/>',
@@ -75,8 +80,8 @@ void main(){vec2 q=p-vB.xy;float d=sd(q),A=vQ.y;float sh=.09*exp(-max(sd(q+vec2(
 
 // ---------- a menu beside a point or a button; the same one for shops, cats and the own character ----------
 let openMenu=null;
-export function menu({at,by,title,items,closed}){openMenu?.();const from=document.activeElement,veil=document.createElement('div'),m=document.createElement('div');veil.className='veil';m.className='menu css-glass';m.setAttribute('role','menu');if(title){m.setAttribute('aria-label',title);const h=document.createElement('h2');h.textContent=title;m.append(h)}
- for(const it of items){const b=document.createElement('button');b.setAttribute('role','menuitem');b.innerHTML=svg(it.icon);const s=document.createElement('span');s.textContent=it.label;b.append(s);if(it.note!=null){const n=document.createElement('small');n.textContent=it.note;b.append(n)}b.onclick=()=>{close(true);it.go?.()};m.append(b)}
+export function menu({at,by,title,items,closed}){openMenu?.();const from=document.activeElement,veil=document.createElement('div'),m=document.createElement('div');veil.className='veil';m.className='menu css-glass';m.setAttribute('role','menu');if(title){title=kr(title);m.setAttribute('aria-label',title);const h=document.createElement('h2');h.textContent=title;m.append(h)}
+ for(const it of items){const b=document.createElement('button');b.setAttribute('role','menuitem');b.innerHTML=svg(it.icon);const s=document.createElement('span');s.textContent=kr(it.label);b.append(s);if(it.note!=null){const n=document.createElement('small');n.textContent=kr(String(it.note));b.append(n)}b.onclick=()=>{close(true);it.go?.()};m.append(b)}
  document.body.append(veil,m);const w=m.offsetWidth,h=m.offsetHeight,vw=innerWidth,vh=innerHeight,g=12,r=by?by.getBoundingClientRect():{left:at.x-1,right:at.x+1,top:at.y-1,bottom:at.y+1};
  const cx=(r.left+r.right)/2,x=by?(cx<vw/2?r.left:r.right-w):r.right+18+w<vw-g?r.right+18:r.left-18-w>g?r.left-18-w:cx-w/2,y=by?(r.top>vh/2?r.top-h-10:r.bottom+10):r.right+18+w<vw-g||r.left-18-w>g?(r.top+r.bottom)/2-h/2:r.top>vh/2?r.top-h-90:r.bottom+90,X=Math.max(g,Math.min(vw-w-g,x)),Y=Math.max(g,Math.min(vh-h-g,y));
  m.style.left=X+'px';m.style.top=Y+'px';m.style.transformOrigin=`${cx-X}px ${(r.top+r.bottom)/2-Y}px`;
@@ -93,4 +98,4 @@ export function strip({W,move}){const box=$('g-strip'),el=$('strip'),mark=el.que
  box.addEventListener('pointerdown',e=>{down=true;try{box.setPointerCapture(e.pointerId)}catch{}go(e)});box.addEventListener('pointermove',e=>{if(down)go(e)});for(const n of['pointerup','pointercancel'])box.addEventListener(n,()=>down=false);
  let mid=0;el.addEventListener('keydown',e=>{const d={ArrowLeft:-1.5,ArrowRight:1.5,Home:-99,End:99}[e.key];if(d){e.preventDefault();move(mid+d)}});
  return{canvas:cv,get on(){return on},show(v){if(v!==on){on=v;box.hidden=!v}},
-  at(a,b){mid=(a+b)/2;const l=Math.max(0,(a+W)/(2*W)),r=Math.min(1,(b+W)/(2*W)),w=el.clientWidth||1,s=`${(l*w).toFixed(1)} ${((r-l)*w).toFixed(1)}`;if(s===last)return;last=s;mark.style.transform=`translateX(${(l*w).toFixed(1)}px)`;mark.style.width=Math.max(14,(r-l)*w).toFixed(1)+'px';const v=Math.round((mid+W)/(2*W)*100);el.setAttribute('aria-valuenow',Math.max(0,Math.min(100,v)));el.setAttribute('aria-valuetext',v<38?'왼쪽 골목':v>62?'오른쪽 골목':'편의점 앞')}}}
+  at(a,b){mid=(a+b)/2;const l=Math.max(0,(a+W)/(2*W)),r=Math.min(1,(b+W)/(2*W)),w=el.clientWidth||1,s=`${(l*w).toFixed(1)} ${((r-l)*w).toFixed(1)}`;if(s===last)return;last=s;mark.style.transform=`translateX(${(l*w).toFixed(1)}px)`;mark.style.width=Math.max(14,(r-l)*w).toFixed(1)+'px';const v=Math.round((mid+W)/(2*W)*100);el.setAttribute('aria-valuenow',Math.max(0,Math.min(100,v)));el.setAttribute('aria-valuetext',v<38?kr('왼쪽 골목','Left part of the street'):v>62?kr('오른쪽 골목','Right part of the street'):kr('편의점 앞','In front of the corner shop'))}}}
