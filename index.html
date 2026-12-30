@@ -792,12 +792,15 @@ const inside=(x,z,a)=>ZONES.some(q=>(!q[4]||(q[4]===2?a.xr:a.pal))&&x>=q[0]&&x<=
 function clampTo(a){if(inside(a.x,a.z,a)||Math.abs(a.x)>29)return;let b=1e9,bx=0,bz=0;for(const q of ZONES){if(q[4]&&!(q[4]===2?a.xr:a.pal))continue;const x=Math.max(q[0],Math.min(q[1],a.x)),z=Math.max(q[2],Math.min(q[3],a.z)),d=LEN(x-a.x,z-a.z);if(d<b){b=d;bx=x;bz=z}}a.x=bx;a.z=bz}
 const turnTo=(a,r,dt,k=5)=>{let d=(r-a.r)%6.28318;if(d>3.14159)d-=6.28318;if(d<-3.14159)d+=6.28318;const m=k*dt;a.r+=Math.max(-m,Math.min(m,d))};
 function stepOne(a,dt){
+  // somebody the own character wants to talk to stops, as soon as it is off the road, and turns round
+  if(a.talk){const m=a.talk.me;if(!a.on||!agents.includes(m))a.talk=null;else if(a.talk.on||offRoad(a)){a.talk.on=true;a.goal=null;a.since=now;a.stuck=0;a.face=a.life?.sit&&a.here?a.life.r:Math.atan2(m.x-a.x,m.z-a.z);steer(a,dt);return}}
   let guard=0;while(guard++<12){if(a.i>=a.list.length){if(!may(a.n)){a.on=false;a.goal=null;a.vx=a.vz=0;return}if(a.o0.on&&!a.on)Object.assign(a,{x:a.o0.x,z:a.o0.z,on:true});a.list=a.plan(a);a.i=0;a.wait=0}const s=a.list[a.i];
     if(s.act){s.act();a.i++;continue}
     if(s.til){if(s.til()){a.i++;continue}a.goal=null;a.face=s.face;break}
     if(s.stay!==undefined){a.wait+=dt;if(a.wait>=s.stay){a.wait=0;a.i++;continue}a.goal=null;a.face=s.face;break}
     if(s.at&&!s.go)s.go=s.at();const d=LEN(s.go[0]-a.x,s.go[1]-a.z);if(s!==a.leg){a.leg=s;a.best=d;a.since=now}else if(d<a.best-.08){a.best=d;a.since=now}if(d<(s.soft?a.z>-10.6&&!a.free&&!a.st?.42:.24:Math.abs(s.go[0])>19||a.st===-1&&s.go[0]<-10?.9:.07)||!(a.xr&&a.x<-4)&&(d<1.5&&now-a.since>1.1||d<4&&now-a.since>7)){a.i++;a.stuck=0;continue}if(a.goal!==s.go){a.sx=a.x;a.sz=a.z}a.goal=s.go;a.soft=s.soft;a.dist=d;break}
   steer(a,dt)}
+const offRoad=a=>!!a.free||!a.st&&(a.z<-8.15&&a.z>-26&&Math.abs(a.x)<19.5||a.z>-1.72);
 const tight=a=>!!a.goal&&a.since!==undefined&&now-a.since>2.2;
 // corners behind the bench, the shelves and the planters: nobody cuts through there unless that is where they are going
 const NOOK=[[-4.4,-2.2,-9.98],[-6.7,-4.3,-10.12],[.5,2.7,-10.1],[5.2,7.1,-10.2],[11.1,12.2,-10.55]],nook=(x,z)=>z>-11&&NOOK.some(q=>x>q[0]&&x<q[1]&&z<q[2]),
@@ -805,12 +808,14 @@ const NOOK=[[-4.4,-2.2,-9.98],[-6.7,-4.3,-10.12],[.5,2.7,-10.1],[5.2,7.1,-10.2],
 // Walking is a heading and a speed, never a push sideways. Six times a second everybody looks up to four seconds ahead, tries a fan of slightly
 // different ways and speeds, and takes the one that stays clear of the others with the smallest turn; the body then turns there softly.
 const FAN=[0,-.14,.14,-.28,.28,-.45,.45,-.68,.68,-1.0,1.0,-1.4,1.4],PACE_=[1,.72,.4,.08],wrap=d=>{d%=6.2831853;return d>3.1415927?d-6.2831853:d<-3.1415927?d+6.2831853:d};
-function choose(a,g,d,sp){let best=1e9,bo=0,bs=sp;const pal=a.pal,near_=[];const wait_=Math.min(3,Math.max(0,now-(a.since??now)-.8)),jam=wait_>1.4,halt=1.7+.9*wait_;
-  if(!a.free){for(const o of agents)if(o!==a&&o.on&&!o.free&&o.n!==pal){const px=o.x-a.x,pz=o.z-a.z,l=LEN(px,pz);if(l<6.5)near_.push([px,pz,o.vx,o.vz,(a.rad+o.rad)*(jam?.80:1)+(jam?0:.13),4,l])}
+const room_=a=>a.free==='roof'?3:a.z<-11.45&&!(a.x>2.5&&a.x<5.05)&&a.x>-11.6?a.x>3?2:1:0;
+function choose(a,g,d,sp){let best=1e9,bo=0,bs=sp;const pal=a.pal,near_=[];const wait_=Math.min(3,a.free?(a.stuck||0)*1.6:Math.max(0,now-(a.since??now)-.8)),jam=wait_>1.4,halt=1.7+.9*wait_,rm=room_(a),far_=a.free?1.8:6.5;
+  for(const o of agents)if(o!==a&&o.on&&o.n!==pal&&room_(o)===rm&&!(a.free&&wait_>2.6)){const px=o.x-a.x,pz=o.z-a.z,l=LEN(px,pz);if(l<far_)near_.push([px,pz,o.vx,o.vz,(a.rad+o.rad)*(jam?.86:1)+(jam||a.free?0:.13),4,l])}
+  if(!a.free){
     for(const o of stills){const px=o.x-a.x,pz=o.z-a.z,l=LEN(px,pz);if(l<3.6)near_.push([px,pz,0,0,a.rad*.9+o.rad+.05,2.6,l,1])}
     if(!nook(a.x,a.z))for(const o of FIX){const px=o[0]-a.x,pz=o[1]-a.z,l=LEN(px,pz);if(l<3.4&&l<d+.6)near_.push([px,pz,0,0,a.rad*.8+o[2]+.03,2.4,l,1])}}
   const off=Math.abs(a.x)>28.5||a.free||!clear_(a.x,a.z,a);
-  for(const o of FAN){const h=g+o,sx=Math.sin(h),sz=Math.cos(h);let wall=0;
+  for(const o of FAN){if(a.free&&Math.abs(o)>.7)continue;const h=g+o,sx=Math.sin(h),sz=Math.cos(h);let wall=0;
     if(!off)for(const q of[.32,.75,1.3]){const r=Math.min(q,d);if(!clear_(a.x+sx*r,a.z+sz*r,a)){wall=q<.4?4.5:2.2-q;break}}
     for(const k of PACE_){const s=sp*k,vx=sx*s,vz=sz*s;let c=.62*Math.abs(o)+.55*Math.abs(wrap(h-a.r))+(o>0?.05:0)+halt*(1-k)*(1-k*.35)+wall*(k<.1?.2:1);
       for(const n of near_){const wx=vx-n[2],wz=vz-n[3],w2=wx*wx+wz*wz,pw=n[0]*wx+n[1]*wz;if(pw<=0||w2<1e-4){continue}const t=pw/w2;let tt=Math.min(t,n[5]);if(!n[2]&&!n[3]&&s*tt>d+.15)tt=(d+.15)/Math.max(s,.05);const m=LEN(n[0]-wx*tt,n[1]-wz*tt),R=n[4];if(m<R)c+=Math.min(1,.06+(1-m/R)*(n[7]?2.4:1.7))*(1.18-tt/(n[5]+.6))*(n[6]<R?1.5:4.6)}
@@ -848,10 +853,12 @@ function steer(a,dt){if(!a.on){a.o_=0;a.vx=a.vz=0;a.sp=0;return}
 function people(dt){now+=dt;
   for(const a of agents)stepOne(a,dt);
   for(const a of agents){if(!isFinite(a.vx+a.vz+a.r+a.x+a.z)){a.vx=a.vz=a.r=a.sp=a.hw=0;if(!isFinite(a.x+a.z)){a.x=a.sx||0;a.z=a.sz||-9.5}}a.ox=a.x;a.oz=a.z;if(a.on){a.x+=a.vx*dt;a.z+=a.vz*dt}}
-  // the last resort, when two do touch: they give way gently, not at once
+  // the last resort, when two do touch: they give way gently, not at once. Whoever sits, waits or works stays where it is, the one who walks goes round
   const mv=(a,x,z,u=0)=>{const cap=(.45+u)*dt,l=LEN(x,z);if(l>cap){x*=cap/l;z*=cap/l}a.x+=x;a.z+=z};
-  for(let i=0;i<agents.length;i++){const a=agents[i];if(!a.on||a.free)continue;
-    for(let j=i+1;j<agents.length;j++){const b=agents[j];if(!b.on||b.free)continue;const R=a.pal===b.n?.54:(a.rad+b.rad)*(tight(a)||tight(b)?.72:.88);let dx=b.x-a.x,dz=b.z-a.z,d=LEN(dx,dz);if(d>=R)continue;if(d<1e-3){dx=.01;dz=0;d=.01}const p=(R-d)/d,u=Math.min(1.3,Math.max(0,R-d-.10)*6),wa=a.goal?1:.12,wb=b.goal?1:.12,s=wa+wb;mv(a,-dx*p*wa/s,-dz*p*wa/s,u);mv(b,dx*p*wb/s,dz*p*wb/s,u)}
+  for(let i=0;i<agents.length;i++){const a=agents[i];if(!a.on)continue;const rm=room_(a);
+    for(let j=i+1;j<agents.length;j++){const b=agents[j];if(!b.on)continue;let dx=b.x-a.x,dz=b.z-a.z,d=LEN(dx,dz);if(d>.7||room_(b)!==rm)continue;const fr=a.free||b.free,wa=a.goal?1:a.free?0:.12,wb=b.goal?1:b.free?0:.12,s=wa+wb;if(!s)continue;
+      const R=a.pal===b.n?(a.rad+b.rad<.52?.54:.60):(a.rad+b.rad)*(tight(a)||tight(b)?.82:.95)*(fr?(a.stuck>1.6||b.stuck>1.6?.70:.92):1);if(d>=R)continue;if(d<1e-3){dx=.01;dz=0;d=.01}const p=(R-d)/d,u=Math.min(1.3,Math.max(0,R-d-.07)*7);mv(a,-dx*p*wa/s,-dz*p*wa/s,u);mv(b,dx*p*wb/s,dz*p*wb/s,u)}
+    if(a.free)continue;
     for(const o of stills){const R=a.rad+o.rad-.03,dx=a.x-o.x,dz=a.z-o.z,d=LEN(dx,dz)||.01;if(d<R)mv(a,dx/d*(R-d),dz/d*(R-d))}
     if(!(a.goal&&nook(a.x,a.z)))for(const o of FIX){const R=a.rad*.8+o[2],dx=a.x-o[0],dz=a.z-o[1],d=LEN(dx,dz)||.01;if(d<R)mv(a,dx/d*(R-d),dz/d*(R-d))}}
   for(const a of agents)if(a.on&&!a.free){if(a.goal&&nook(a.x,a.z)&&!nook(a.ox,a.oz)&&!nook(a.goal[0],a.goal[1])){if(!nook(a.x,a.oz))a.z=a.oz;else{a.x=a.ox;a.z=a.oz}}clampTo(a)}
@@ -1069,7 +1076,7 @@ function life(n,o,todo){const p=PEOPLE[n],h={x:o.x,z:o.z,r:o.r};
 // one frame of somebody with a life of their own
 const ONLYHOME={cup:1,mug:1,book:1};
 function living(a,p,dt){const o=a.life,w=p.w,home=a.here&&!a.mv;for(const k in ONLYHOME)if(p.held[k])p.held[k].on=home;
-  if(home){IDLE[a.n](p,clock,a);if(o.sit)w.sit=1}else if(a.mv)underway(p,a);else if(a.act)DOES[a.act](p,now-a.t0,a);else ease_(p,a);
+  if(a.talk?.on){a.talk.pose(p,a);if(o.sit&&a.here)w.sit=1}else if(home){IDLE[a.n](p,clock,a);if(o.sit)w.sit=1}else if(a.mv)underway(p,a);else if(a.act)DOES[a.act](p,now-a.t0,a);else ease_(p,a);
   if(o.always)o.always(p,a)}
 let meLife;
 {const L=BACK,lane=(x,z)=>a=>{const s=Math.sign(x-a.x)||1,l=-9.2-.55*rnd(),d=Math.abs(x-a.x);return d<2.5?[[x,z]]:[[a.x+s*.8,(a.z+l)/2],[a.x+s*1.8,l],[x-s*1.3,l],[x,z]]},toOf=(b,dx,dz)=>()=>{const q=WALKERS[b];return Math.atan2(q.x-dx,q.z-dz)};
@@ -1142,6 +1149,8 @@ function traffic(){const n=Math.floor(clock/T),t=clock-n*T;busT=bus.visible?t:-1
   carsTo(clock);
   const u=(t-(V8?23:26)-(n%2)*2)/15;if(u>0&&u<1&&may('cyc')&&crowd.v>.5)bike.ride(-28+56*u,-2.72+.05*S(clock*.8),1,clock);else bike.visible=PEOPLE.cyc.visible=false}
 let ran=-1;
+const beside=(a,p)=>{let g=0,sd=0;const rm=room_(a),c=Math.cos(a.r),n=Math.sin(a.r);for(const o of agents){if(o===a||!o.on||o.n===a.pal||!a.mv&&!o.mv)continue;const x=o.x-a.x,z=o.z-a.z,d=LEN(x,z);if(d>1.05||d<.01||room_(o)!==rm)continue;const l=x*c-z*n,k=Math.min(1,(1.05-d)/.45)*Math.min(1,Math.abs(l)/d*1.3);if(k>g){g=k;sd=l>0?1:-1}}
+  if(!g)return;const w=p.w,i=sd>0?1:0;w.twist+=sd*(a.mv?.52:.34)*g;w.swing[i]*=1-.9*g;w.swing[1-i]*=1-.35*g};
 const tv=new Vector3(),BUYFISH_T={see:BUYFISH.see,say:{...BUYFISH.say,f:(w,u,q,p)=>{p.gaze(.72,1.5,-13.95);w.H[1]={at:[.16,1.10+.03*S(u*4),.33],d:[-.1,.05,1],n:[-.3,-.9,0]}}},wait:{...BUYFISH.wait,to:[[2,'wait'],[1,'pay']]},pay:{t:[1.2,1.8],f:w=>{w.pitch=.40;w.lean=.08;w.H[1]={at:[.08,1.10,.47],d:[0,-.05,1],n:[0,-1,0]}},to:'wait'}};
 function street(dt){POSE.dt=dt;if(crowdTick(wish().h,dt,location.hash==='#test'))refill();traffic();if(ran<0){ran=0;now=clock-60;for(let i=0;i<900;i++)people(1/15);}
   let s=dt;while(s>1e-4){const h=Math.min(1/30,s);people(h);s-=h}
@@ -1149,7 +1158,8 @@ function street(dt){POSE.dt=dt;if(crowdTick(wish().h,dt,location.hash==='#test')
     if(a.life){living(a,p,dt);p.sh.visible=true}else{
      if(p.held.sack&&a.n.startsWith('visit'))p.held.sack.on=!!a.bag;if(p.held.paper)p.held.paper.on=!!a.fish;
      const pal=a.pal&&agents.find(b=>b.n===a.pal),by=pal&&pal.on?LEN(pal.x-a.x,pal.z-a.z):9;
-     if(quiet&&a.act)DOES[a.act](p,now-a.t0,a);
+     if(quiet&&a.talk?.on)a.talk.pose(p,a);
+     else if(quiet&&a.act)DOES[a.act](p,now-a.t0,a);
      else if(quiet&&by<1.25&&(a.n==='on0'||a.n==='on1')){if((clock+3*(a.n==='on1'))%19<3.2)p.gaze(a.x+12,1.4,-5.2);else chatTo(p,'stop',+(a.n==='on1'),a.pal)}
      else if(quiet&&a.n==='shopper')mind(p,'browse',BROWSE,clock)
      else if(quiet&&a.n.startsWith('visit')&&a.z<-12){p.till=a.z>-12.7;mind(p,p.till?'till':'browse',p.till?BUYFISH_T:BROWSE,clock)}
@@ -1160,7 +1170,7 @@ function street(dt){POSE.dt=dt;if(crowdTick(wish().h,dt,location.hash==='#test')
      // grandfather and grandchild go hand in hand
      if(by<.95&&a.n.startsWith('off')){const q=PEOPLE[a.pal],kid=PEOPLE.off1;tv.set(pal.x,1,pal.z);p.toBody(tv);const i=tv.x>0?1:0;w.H[i]={w:1,at:[(a.x+pal.x)/2,kid.position.y+kid.J[9].y*.86,(a.z+pal.z)/2],e:[SG[i]*.3,-.7,-.7],v:16}}
      if(a.mv)p.till=false}
-    if(wn==='me')ME.move(p,a,dt);shelter(wn,a.x,wn==='me'&&(a.in_&&a.in_!=='roof'||a.act==='meramen'||a.act==='mesit'||a.act==='mehold')?-14:a.z);p.step(dt)}
+    a.wn=wn;if(p.M.sit<.05)beside(a,p);if(wn==='me')ME.move(p,a,dt);shelter(wn,a.x,wn==='me'&&(a.in_&&a.in_!=='roof'||a.act==='meramen'||a.act==='mesit'||a.act==='mehold')?-14:a.z);p.step(dt)}
   for(const n in IDLE){if(WALKERS[n])continue;const p=PEOPLE[n],was=p.visible;p.visible=may(n);if(!p.visible)continue;if(!was)p.fresh();IDLE[n](p,clock);p.step(dt)}
   let open=0;for(const a of agents)if(a.on&&Math.abs(a.x-DX)<1.6)open=Math.max(open,Math.min(1,Math.max(0,(1.7-LEN((a.x-DX)*1.3,a.z+11.6))/.8)));doorO+=(open-doorO)*(dt?1-Math.exp(-dt*7):1);door.position.x=1.18*doorO*doorO*(3-2*doorO);slideD(dt);
   slide(dt);monetDay(dt);outside();if(window.after_)after_({cat,CATS,MON_,FW,CITYn,PEOPLE,agents,WALKERS,SPOT,DOES,living,clock,now,WARDROBE,cur,CARS5,carAt,T,crowd});romp(dt);BIRDS.go(clock,dt);SEASON.go(clock,dt)}
@@ -1675,7 +1685,9 @@ const canopy=c=>{const l=[],g=new THREE.SphereGeometry(.80,16,5,0,6.2832,0,.86);
 for(const n in BRO){const p=PEOPLE[n];p.bro=new THREE.Mesh(canopy(BRO[n][0]),paint);p.bro.visible=false;p.add(p.bro)}
 const OUTDOOR=(x,z)=>!(x<-7.0&&z>-.40)&&(z>-11.2||x>2.5&&x<5||x<-11.7),hv=new Vector3();
 function shelter(n,x,z){const p=PEOPLE[n];if(!p.bro)return;const on=cur.rain>.3&&p.visible&&OUTDOOR(x,z);p.bro.visible=on;if(!on){const q=p.held.paper;if(q?.o){q.at=q.o.at;q.b=q.o.b}return}const pb=p.held.paper;if(pb){pb.o||={at:pb.at,b:pb.b};const g=p.G.R.g;pb.b=14;pb.at=pb.o.r||=TF(g.x,g.y-.09,g.z+.01)}p.w.H[0]={at:[-.115,1.13,.235],d:[.55,.05,.83],n:[.83,0,-.55],e:[-.42,-.95,-.35],v:7};
-  p.after=()=>{p.after=null;p.grip(0,hv);const sx=-hv.x*.30-.02,sz=-.10;p.bro.position.copy(hv);p.bro.rotation.set(sz,0,sx)}}
+  let up=0,tx=0,tz=0;for(const m in PEOPLE){const q=PEOPLE[m];if(q===p||!q.visible||!q.bro?.visible)continue;const ax=q.position.x-x,az=q.position.z-z,d=LEN(ax,az);if(d>1.45||d<.01||Math.abs(q.position.y-p.position.y)>.6)continue;const g=ease(Math.min(1,(1.45-d)/.6)),c=Math.cos(p.rotation.y),v=Math.sin(p.rotation.y);if((p.J[2].y-q.J[2].y||(m<n?1:-1)*.001)>0)up=Math.max(up,g);tx-=(ax*v+az*c)/d*g*.17;tz+=(ax*c-az*v)/d*g*.17}
+  const bt=p.brt||(p.brt=[0,0,0]),bk=1-Math.exp(-(POSE.dt||.03)*7);bt[0]+=(up-bt[0])*bk;bt[1]+=(Math.max(-.2,Math.min(.2,tx))-bt[1])*bk;bt[2]+=(Math.max(-.2,Math.min(.2,tz))-bt[2])*bk;p.w.H[0].at[1]+=.21*bt[0];
+  p.after=()=>{p.after=null;p.grip(0,hv);const sx=-hv.x*.30-.02,sz=-.10;p.bro.position.copy(hv);p.bro.rotation.set(sz+bt[1],0,sx+bt[2])}}
 const RAIN_IN=['roof2','vend','laundry','sweep'];
 function outside(){const d=LU.uSd.value,s=lumA(L.sun)*.66,k=cl01((s-.03)*12)*.80*s*d.y/(s*d.y+lumA([LU.uA1.value.x,LU.uA1.value.y,LU.uA1.value.z])*.9);sunU.uSk.value=k;sunU.uSv.value.set(-d.x/d.y,-d.z/d.y);const len=Math.min(3.4,Math.hypot(d.x,d.z)/d.y*1.68),an=Math.atan2(-d.x,-d.z);
   const wetOut=cur.rain>.3;for(const n of RAIN_IN)if(wetOut||n==='roof2'&&cur.snow>.4)PEOPLE[n].visible=false;if(wetOut||cur.snow>.5){bike.visible=PEOPLE.cyc.visible=false}
@@ -2337,9 +2349,9 @@ const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=nu
     const e=near&&a.z<-.6&&a.x>7.3&&a.x<11.5?(a.x>9.4?11.6:7.2):a.x,out=far?[go1(a.x,-9.45)]:e!==a.x?[go1(e,a.z),go1(e,-.1)]:[go1(a.x,a.z<-.6?-.1:-.5)];
     a.list.splice(a.i,0,act(()=>{a.free='out'}),...out,act(()=>{a.free=undefined}))};
   const KIT={THREE,world,agents,PEOPLE,WALKERS,PROP,DOES,SHAPES,DATA,DX,FIX,stills,STALL,SPOT,LU,SG,BACK,cur,kr,en,PICK,paint,seaMat,plane,TF,Bx,Cy,rodG,ell,join,LEN,ease,mid,rnd,mind,sip,holdCup,cupH,onTable,follow,free,ease_,stepY,groundY,footAt,svg,
-    act,stay,til,go,go1,do_,rest_,has,add,send,then,menu:menu_,closeMenu,note:(s,ms=4500)=>{note(s);clearTimeout(KIT.nt);KIT.nt=setTimeout(()=>note(''),ms)},inside_,outside_,leave_,over,ORDER,pay,outShop,free_,back_,HOLD,scr,corners,limit,frame,squat,knees,bite,chew,enter,THINGS,FLOOR,FRONT,cat,MON_,CATS,mark:(x,z)=>{mark.position.set(x,groundY(x,z)+.03,z);markT=0},
+    act,stay,til,go,go1,do_,rest_,has,add,send,then,menu:menu_,closeMenu,note:(s,ms=4500)=>{note(s);clearTimeout(KIT.nt);KIT.nt=setTimeout(()=>note(''),ms)},inside_,outside_,leave_,over,ORDER,pay,outShop,free_,back_,HOLD,scr,corners,limit,frame,squat,knees,bite,chew,enter,chat,snap,bus,wrap,UPSTAIRS,offRoad,THINGS,FLOOR,FRONT,cat,MON_,CATS,mark:(x,z)=>{mark.position.set(x,groundY(x,z)+.03,z);markT=0},
     get p(){return p},get a(){return a},get clock(){return clock},get now(){return now},get PET(){return PET},set PET(v){PET=v},get late(){return LU.uLate.value>.4},get rain(){return cur.rain},get INV(){return INV},get cam(){return cam},get vw(){return vw},get vh(){return vh}};
-  const MORE=['more'];let more_=null;const loadMore=()=>more_??=Promise.all(MORE.map(f=>import(`./me/${f}.js?v=1`).then(m=>m.default(KIT)).catch(e=>console.warn(f,e))));
+  const MORE=['more','talk'];let more_=null;const loadMore=()=>more_??=Promise.all(MORE.map(f=>import(`./me/${f}.js?v=1`).then(m=>m.default(KIT)).catch(e=>console.warn(f,e))));
   const it={get rescues(){return res.n||0},rescue,get busy(){return busy},get on(){return!!p&&a.on&&p.visible},get p(){return p},get a(){return a},get look(){return S},put:put_,
     // the fall and the soft landing, laid over whatever it would be doing
     move(p,a,dt){if(fade<1)fade=Math.min(1,fade+dt*1.4);if(down<0)return;down+=dt;const w=p.w,t=down;a.vx=a.vz=0;
