@@ -14,6 +14,4 @@ export function wild(AC,to){
   return s=>{const T=AC.currentTime,[spring,summer,autumn]=s.sea,dry=cl01(1-s.rain*4)*cl01(1-s.snow*4)*(1-.4*s.fog),n=s.dark*dry,late=s.still||0,zoom=1-.25*cl01((s.zoom-1)/2);
     near_(.54*n*zoom*(autumn*(1.15+1.05*late)+spring*(.80+.95*late)+summer*(.45+.10*late)),1.5);far_(.54*n*(autumn*(.55+.60*late)+spring*(.55+.55*late)+summer*.20),1.5);
     cic(n*summer*(1.05-.35*late),2);
-    if(!GEESE)return;const q=s.geese;gg.gain.setTargetAtTime(q?1:0,T,.6);if(s.sea[2]>.5&&s.h>16&&s.h<20)file(GEESE);if(q&&T>call){const h=held[GEESE];if(h?.b){const l=Math.min(mid(3,6),h.b.duration-.1);call=piece(h.b,gg,l,.5,Math.max(-.7,Math.min(.7,q.x*.6)),mid(.96,1.03),R0()*Math.max(0,h.b.duration-l-.1),.25+.75*q.k)+mid(-.2,1.6)}}}}
-// the recording of the geese; empty while there is none
-const GEESE='';
+    const q=s.geese;gg.gain.setTargetAtTime(q?1.9:0,T,.6);if(s.sea[2]>.5&&s.h>16&&s.h<20)file('geese');if(q&&T>call){const h=held['geese'];if(h?.b){const l=Math.min(mid(3,6),h.b.duration-.1);call=piece(h.b,gg,l,.5,Math.max(-.7,Math.min(.7,q.x*.6)),mid(.96,1.03),R0()*Math.max(0,h.b.duration-l-.1),.25+.75*q.k)+mid(-.8,1.4)}}}}
