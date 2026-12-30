@@ -18,8 +18,10 @@ export const ICON={
  treat:'<path d="M4 12c2.200-3.200 5-4.500 8-4.500s5 1.500 6 3l2.500-2v7l-2.500-2c-1 1.500-3 3-6 3s-5.800-1.300-8-4.500zM8 11.500h.01"/>',
  hand:'<path d="M8 12.500V6.200a1.500 1.500 0 0 1 3 0V11M11 11V4.700a1.500 1.500 0 0 1 3 0V11M14 11V6.200a1.500 1.500 0 0 1 3 0v8.300a6 6 0 0 1-6 6c-2.600 0-4-1.200-5.200-3.200L3.900 14a1.500 1.500 0 0 1 2.500-1.600L8 14.500"/>',
  hug:'<path d="M12 20S4 15.300 4 9.700A4.200 4.200 0 0 1 12 7.900a4.200 4.200 0 0 1 8 1.800C20 15.300 12 20 12 20z"/>',
- wide:'<path d="M14 4h6v6M20 4l-6.500 6.500M10 20H4v-6M4 20l6.500-6.500"/>',
- narrow:'<path d="M20 10h-6V4M14 10l6.500-6.500M4 14h6v6M10 14l-6.500 6.500"/>',
+ globe:'<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.400 3.700 5.200 3.700 8.500s-1.200 6.100-3.700 8.500c-2.500-2.400-3.700-5.200-3.700-8.500s1.200-6.100 3.700-8.500z"/>',
+ check:'<path d="M5 12.500l4.700 4.700L19 7.500"/>',
+ eye:'<path d="M2.800 12S6 5.800 12 5.800 21.200 12 21.200 12 18 18.200 12 18.200 2.800 12 2.800 12z"/><circle cx="12" cy="12" r="2.800"/>',
+ noeye:'<path d="M9.800 6.100A9 9 0 0 1 12 5.800c6 0 9.200 6.200 9.200 6.200a15 15 0 0 1-2.500 3.200M6.400 7.700A14.600 14.600 0 0 0 2.800 12S6 18.200 12 18.200a9 9 0 0 0 4.300-1.100M10 10a2.800 2.800 0 0 0 4 4M4 4l16 16"/>',
  undo:'<path d="M9 5.500L4.500 10 9 14.500M5 10h9a5 5 0 0 1 0 10h-3.500"/>',
  dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.600 8.600h.01M15.400 8.600h.01M12 12h.01M8.600 15.400h.01M15.400 15.400h.01" stroke-width="2.6"/>',
  body:'<circle cx="12" cy="4.900" r="2.400"/><path d="M7.500 14.500V11.700A2.700 2.700 0 0 1 10.200 9h3.600a2.700 2.700 0 0 1 2.700 2.700v2.800M9.700 9.500V21M14.300 9.500V21M12 15v6"/>',
@@ -86,7 +88,7 @@ void main(){vec2 q=p-vB.xy;float d=sd(q),A=vQ.y;float sh=.09*exp(-max(sd(q+vec2(
 // ---------- a menu beside a point or a button; the same one for shops, cats and the own character ----------
 let openMenu=null;
 export function menu({at,by,title,items,closed}){openMenu?.();const from=document.activeElement,veil=document.createElement('div'),m=document.createElement('div');veil.className='veil';m.className='menu css-glass';m.setAttribute('role','menu');if(title){title=kr(title);m.setAttribute('aria-label',title);const h=document.createElement('h2');h.textContent=title;m.append(h)}
- for(const it of items){const b=document.createElement('button');b.setAttribute('role','menuitem');b.innerHTML=svg(it.icon);const s=document.createElement('span');s.textContent=kr(it.label);b.append(s);if(it.note!=null){const n=document.createElement('small');n.textContent=kr(String(it.note));b.append(n)}b.onclick=()=>{close(true);it.go?.()};m.append(b)}
+ for(const it of items){const b=document.createElement('button');b.setAttribute('role',it.on==null?'menuitem':'menuitemradio');if(it.on!=null)b.setAttribute('aria-checked',it.on);b.innerHTML=svg(it.on==null?it.icon:it.on?'check':'');const s=document.createElement('span');s.textContent=it.lang?it.label:kr(it.label);if(it.lang)s.lang=it.lang;b.append(s);if(it.note!=null){const n=document.createElement('small');n.textContent=kr(String(it.note));b.append(n)}b.onclick=()=>{close(true);it.go?.()};m.append(b)}
  document.body.append(veil,m);const w=m.offsetWidth,h=m.offsetHeight,vw=innerWidth,vh=innerHeight,g=12,r=by?by.getBoundingClientRect():{left:at.x-1,right:at.x+1,top:at.y-1,bottom:at.y+1};
  const cx=(r.left+r.right)/2,x=by?(cx<vw/2?r.left:r.right-w):r.right+18+w<vw-g?r.right+18:r.left-18-w>g?r.left-18-w:cx-w/2,y=by?(r.top>vh/2?r.top-h-10:r.bottom+10):r.right+18+w<vw-g||r.left-18-w>g?(r.top+r.bottom)/2-h/2:r.top>vh/2?r.top-h-90:r.bottom+90,X=Math.max(g,Math.min(vw-w-g,x)),Y=Math.max(g,Math.min(vh-h-g,y));
  m.style.left=X+'px';m.style.top=Y+'px';m.style.transformOrigin=`${cx-X}px ${(r.top+r.bottom)/2-Y}px`;
@@ -95,7 +97,7 @@ export function menu({at,by,title,items,closed}){openMenu?.();const from=documen
  const close=picked=>{if(openMenu!==close)return;openMenu=null;veil.remove();m.remove();hid.forEach(e=>e.classList.remove('under'));removeEventListener('resize',close0);if(!picked)from?.focus?.({preventScroll:true});closed?.()},close0=()=>close();openMenu=close;addEventListener('resize',close0);
  veil.addEventListener('pointerdown',e=>{e.preventDefault();close()});veil.addEventListener('contextmenu',e=>e.preventDefault());
  m.addEventListener('keydown',e=>{const l=[...m.querySelectorAll('button')],i=l.indexOf(document.activeElement);if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();e.stopPropagation();close()}const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();l[(i+d+l.length)%l.length].focus()}});
- m.querySelector('button').focus({preventScroll:true});return close}
+ (m.querySelector('[aria-checked=true]')||m.querySelector('button')).focus({preventScroll:true});return close}
 
 // ---------- the whole street as a strip: where one is, and a way to slide along it ----------
 export function strip({W,move}){const box=$('g-strip'),el=$('strip'),mark=el.querySelector('i'),cv=el.querySelector('canvas');let on=null,down=false,last='';

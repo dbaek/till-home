@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c1a26">
-<link rel="stylesheet" href="ui/ui.css?v=5">
-<link rel="modulepreload" href="ui/ui.js?v=5"><link rel="modulepreload" href="ui/lang.js?v=1"><link rel="modulepreload" href="ui/words.js?v=1"><link rel="modulepreload" href="ui/pick.js?v=1"><link rel="modulepreload" href="sky/sky.js?v=1"><link rel="modulepreload" href="sky/wild.js?v=1">
+<link rel="stylesheet" href="ui/ui.css?v=6">
+<link rel="modulepreload" href="ui/ui.js?v=6"><link rel="modulepreload" href="ui/lang.js?v=1"><link rel="modulepreload" href="ui/words.js?v=1"><link rel="modulepreload" href="ui/pick.js?v=1"><link rel="modulepreload" href="sky/sky.js?v=1"><link rel="modulepreload" href="sky/wild.js?v=1">
 <style>
 *{--paper:#fbf0d9}
 *{box-sizing:border-box;min-width:0}
@@ -56,7 +56,7 @@ body{margin:0;background:#1c1a26;color:var(--paper);font:16px/1.5 "Apple SD Goth
       <div class="src"><span id="u-src"></span><button id="b-cred" aria-controls="p-cred" data-en="Sound credits">소리 출처</button></div></div>
   </section>
   <div id="g-me" class="g" data-glass><button id="b-me" class="ask" aria-label="내 캐릭터 추가"><i data-i="add"></i><span>내 캐릭터 추가</span></button></div>
-  <div id="g-top" class="g" data-glass><button id="b-lang" lang="ko"><b>KO</b><b>EN</b></button><button id="b-sound" aria-pressed="false" aria-label="소리 켜기" title="소리 켜기"><i data-i="mute"></i></button><button id="b-hide" aria-pressed="false" aria-label="풍경만 보기" title="풍경만 보기"><i data-i="wide"></i></button></div>
+  <div id="g-top" class="g" data-glass><button id="b-lang" aria-haspopup="menu"><i data-i="globe"></i></button><button id="b-sound" aria-pressed="false" aria-label="소리 켜기" title="소리 켜기"><i data-i="mute"></i></button><button id="b-hide" aria-pressed="false" aria-label="풍경만 보기" title="풍경만 보기"><i data-i="eye"></i></button></div>
   <div id="g-moment" class="g" data-glass><button id="b-moment" aria-haspopup="menu" aria-label="순간 담기와 사진첩" title="순간 담기와 사진첩" data-en-label="Keep this moment, album"><i data-i="camera"></i></button></div>
   <div id="g-strip" class="g wait" data-glass hidden><div id="strip" tabindex="0" role="slider" aria-label="골목 좌우로 보기" data-en-label="Move along the street" aria-valuemin="0" aria-valuemax="100"><canvas width="600" height="104"></canvas><i></i></div></div>
   <div id="g-view" class="g" data-glass><button id="b-center" class="gone" aria-label="정면으로" title="정면으로" data-en-label="Back to the middle"><i data-i="center"></i></button><button id="b-gyro" hidden aria-label="폰을 기울여 보기" title="폰을 기울여 보기" data-en-label="Look around by tilting the phone"><i data-i="tilt"></i></button><button id="b-block" aria-label="디오라마로 보기" title="디오라마로 보기"><i data-i="cube"></i></button></div>
@@ -279,7 +279,7 @@ try{
 }catch(e){console.error(e);bar.classList.add('stop');$('l-text').textContent=e.message==='file:'?kr('이 장면은 웹 주소로 열어야 보입니다. 파일을 바로 열면 그림을 읽지 못합니다.','This scene opens from a web address only, not as a file.'):kr('장면을 열지 못했습니다. 새로고침하거나 다른 브라우저에서 열어 주세요.','The scene could not be opened. Reload the page or try another browser.')}
 
 async function start(scene_,pre){
-const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE,{glass,menu,strip,svg,ICON}=await import('./ui/ui.js?v=5'),{picker}=await import('./ui/pick.js?v=1'),ALBUM=()=>import('./ui/album.js?v=5');window.UI={menu,kr,en};const[SKYM,{wild:WILD}]=await Promise.all([import('./sky/sky.js?v=1'),import('./sky/wild.js?v=1')]);THREE.ColorManagement.enabled=false;
+const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE,{glass,menu,strip,svg,ICON}=await import('./ui/ui.js?v=6'),{picker}=await import('./ui/pick.js?v=1'),ALBUM=()=>import('./ui/album.js?v=5');window.UI={menu,kr,en};const[SKYM,{wild:WILD}]=await Promise.all([import('./sky/sky.js?v=1'),import('./sky/wild.js?v=1')]);THREE.ColorManagement.enabled=false;
 const canvas=$('c'),R=new THREE.WebGLRenderer({canvas,antialias:false});R.outputColorSpace=THREE.LinearSRGBColorSpace;
 const DPR=Math.min(devicePixelRatio,2);R.setPixelRatio(DPR);R.autoClear=true;
 const scene=new THREE.Scene(),world=new THREE.Group();scene.add(world);world.rotation.x=13*Math.PI/180;world.position.set(0,0,-3.2);world.updateMatrixWorld();
@@ -1989,9 +1989,10 @@ let clock=60,blockB=0;const yaw={v:0,goal:0},tilt={v:32,goal:32},T0=new Matrix4(
 // ---------- the controls: always there in the corners; the eye puts them away and brings them back ----------
 const ui=$('ui');let uiOn=true,uiLive=0,frozen=false;const wake=(ms=700)=>{uiLive=performance.now()+ms};
 const label_=(b,ic,label)=>{label=kr(label);if(b.title===label)return;b.title=label;b.setAttribute('aria-label',label);b.querySelector('i').innerHTML=svg(ic)};
-const hideUI=on=>{uiOn=!on;ui.classList.toggle('off',on);shut();note('');wake();$('b-hide').setAttribute('aria-pressed',on);label_($('b-hide'),on?'narrow':'wide',on?'버튼 다시 보기':'풍경만 보기')};$('b-hide').onclick=()=>hideUI(uiOn);
-const showLang=()=>{const b=$('b-lang'),e=lang()==='en';b.title=e?'한국어로 보기':'View in English';b.lang=e?'ko':'en';b.setAttribute('aria-label',b.title);b.firstChild.classList.toggle('on',!e);b.lastChild.classList.toggle('on',e)};showLang();$('b-lang').onclick=()=>setLang(lang()==='en'?'ko':'en');
-onLang(()=>{showLang();for(const b of['b-hide','b-sound','b-block'])$(b).title='';hideUI(!uiOn);showSound();tell();ME.sync()});
+const hideUI=on=>{uiOn=!on;ui.classList.toggle('off',on);shut();note('');wake();$('b-hide').setAttribute('aria-pressed',on);label_($('b-hide'),on?'noeye':'eye',on?'버튼 다시 보기':'풍경만 보기')};$('b-hide').onclick=()=>hideUI(uiOn);
+const showLang=()=>label_($('b-lang'),'globe',kr('언어','Language'));showLang();
+$('b-lang').onclick=()=>menu({by:$('b-lang'),title:kr('언어','Language'),items:[['ko','한국어'],['en','English']].map(([l,label])=>({label,lang:l,on:lang()===l,go:()=>setLang(l)}))});
+onLang(()=>{for(const b of['b-lang','b-hide','b-sound','b-block'])$(b).title='';showLang();hideUI(!uiOn);showSound();tell();ME.sync()});
 for(const n of['pointerdown','pointerup','click','keydown','transitionstart'])document.addEventListener(n,()=>wake(),{passive:true});
 $('b-block').onclick=()=>{touched=true;hint(false);glide.v=0;want.z=want.z<1?1:ZMIN;want.x=want.y=0};
 $('b-center').addEventListener('click',()=>{yaw.goal=0;tilt.goal=32});

@@ -21,7 +21,6 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #g-me::before,#g-me::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:0 0 0 2px var(--warm),0 0 22px 3px rgba(255,200,120,.55)}
 #g-me:has(.ask)::before,#g-me:has(.ask)::after{animation:pulse 2.6s ease-out 14}#g-me:has(.ask)::after{animation-delay:.55s}
 @keyframes pulse{0%{opacity:.95;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.22,1.5)}}
-#ui #g-top #b-lang{width:auto;padding:0 6px 0 16px;display:flex;align-items:center;gap:7px;font-size:14px;letter-spacing:.01em}#b-lang b{font-weight:600;opacity:.6}#b-lang b.on{font-weight:760;opacity:1}
 /* the hour, the day and the weather */
 #now{position:absolute;left:50%;transform:translateX(-50%);top:var(--t);display:grid;justify-items:center;gap:10px;width:min(calc(100vw - var(--l) - var(--r)),450px);transition:opacity .3s ease}
 #ui #b-card{display:flex;align-items:center;gap:14px;padding:0 4px;border-radius:18px;transition:transform .45s var(--ease);text-shadow:0 0 12px rgba(8,10,28,.20);font-variant-numeric:tabular-nums}#ui #b-card:active{transform:scale(1.03)}
@@ -104,7 +103,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .flash{position:fixed;inset:0;z-index:13;background:#fff;pointer-events:none;animation:flash .5s ease-out forwards}@keyframes flash{from{opacity:.85}to{opacity:0}}
 .fly{position:fixed;z-index:13;left:0;top:0;pointer-events:none;object-fit:cover;border-radius:26px;box-shadow:0 4px 18px rgba(6,6,22,.2);transform-origin:0 0}
 @media(min-width:760px) and (min-height:481px){#g-strip{width:300px}}
-@media(max-width:400px){#ui #g-top button{width:44px}#ui #g-top #b-lang{width:auto;padding:0 3px 0 13px;gap:5px;font-size:13px}#ui #b-me.ask{padding:0 14px 0 11px;font-size:15px;gap:6px}}
+@media(max-width:400px){#ui #g-top button{width:44px}#ui #b-me.ask{padding:0 14px 0 11px;font-size:15px;gap:6px}}
 @media(max-width:700px) and (min-height:481px){#now{top:calc(var(--t) + 62px)}#u-time{font-size:60px}}
 @media(max-height:480px){#u-time{font-size:50px}#u-side{font-size:16px;gap:0}#p-all{max-height:calc(100dvh - 90px);min-height:0}}
 @media(prefers-reduced-motion:reduce){#ui,.g,.g *,#now,.pane,#me-name,#pick-name,#u-more{transition:none!important}.menu,.win[open],.flash{animation:none}.flash{display:none}#cue{animation:none}#now.cue #b-card::before{animation:none;opacity:.8}#g-me:has(.ask)::before{animation:none;opacity:.8}#g-me:has(.ask)::after{animation:none}}
