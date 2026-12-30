@@ -17,5 +17,5 @@ en({
  // places, animals, things
  '편의점':'Corner shop','어디야 카페':'Eodiya café','카페 옥상':'Café rooftop','동학과학':'Donghak model shop','붕어빵':'Fish-shaped pastry','군고구마':'Roasted sweet potatoes','모네':'Monet','한옥 골목':'Hanok lane',
  // what one can do
- '물건 사기':'Buy a few things','라면 사서 먹기':'Buy and eat instant noodles','그냥 나오기':'Just leave','간식 주기':'Give a treat','쓰다듬기':'Stroke','안아 주기':'Hold','내 캐릭터':'My character','모습 바꾸기':'Change the look','집에 들여보내기':'Send home'
+ '물건 사기':'Buy a few things','라면 사서 먹기':'Buy and eat instant noodles','그냥 나오기':'Just leave','간식 주기':'Give a treat','쓰다듬기':'Stroke','안아 주기':'Hold','내 캐릭터':'My character','음악 듣기':'Listen to music','재생 중':'Playing','모습 바꾸기':'Change the look','집에 들여보내기':'Send home'
 });
