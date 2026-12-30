@@ -33,6 +33,7 @@ To run it on your own computer, start `python3 -m http.server` in this folder an
 - 3D in the browser: [three.js](https://threejs.org/) (MIT)
 - Surface materials: [ambientCG](https://ambientcg.com/) (CC0)
 - All people, bus passengers included, and the cats are drawn for this project
+- Walking: recordings of real people, averaged and fitted to the figures. The data used in this project was obtained from [mocap.cs.cmu.edu](http://mocap.cs.cmu.edu/). The database was created with funding from NSF EIA-0196217. BVH conversion by Bruce Hahne.
 - Lettering on the signs: Nanum fonts (SIL Open Font License)
 
 ### Sound recordings
