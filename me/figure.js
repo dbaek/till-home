@@ -1,5 +1,5 @@
 // builds one light figure of the street from a look: the worn pieces become one skin on fifteen bones
-import {wearing,colourOf,faceColours,rgb} from './look.js';
+import {wearing,colourOf,faceColours,rgb} from './look.js?v=2';
 const BASE=new URL('./',import.meta.url).href,files={};
 const load=n=>files[n]??=fetch(BASE+'r/'+n+'.json').then(r=>{if(!r.ok)throw Error(n+' '+r.status);return r.json()}).then(j=>{const s=atob(j.data),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);let o=0;
  return{hc:j.hc,J:j.J,parts:j.parts.map(([name,ck,g,mt,nv,ni,lo,sz,ex])=>{const q={name,ck,g,mt,nv,ni,lo,sz,p:new Uint16Array(u.buffer,o,nv*4)};o+=nv*8;q.n=new Int8Array(u.buffer,o,nv*4);o+=nv*4;q.b=new Uint8Array(u.buffer,o,nv*4);o+=nv*4;if(ex){q.w=new Uint8Array(u.buffer,o,nv*4);o+=nv*4}q.i=new Uint16Array(u.buffer,o,ni);o+=ni*2+(ni*2%4);return q})}}).catch(e=>{delete files[n];throw e});
