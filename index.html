@@ -623,7 +623,7 @@ async function shape(m){const n=m.nv,g=new THREE.BufferGeometry(),[a,b,c,d,e]=aw
   const G=new Uint8Array(n);let i=0;for(let k=0;k<m.g.length;k+=2){G.fill(m.g[k],i,i+m.g[k+1]);i+=m.g[k+1]}g.setAttribute('grp0',new THREE.BufferAttribute(G,1));g.sk=skinOf(c4,w4,n);return g}
 async function human(name,k=1){const m=DATA.people[name];if(!SHAPES.has(m))SHAPES.set(m,shape(m));const g=await SHAPES.get(m);
   const B=Array.from({length:15},()=>new Matrix4());
-  const mat=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uInv,uEyeW,uTrim,...LU,uB:{value:B},uVis:SHIFT[name]?CROWD:ALWAYS,uLay:{value:1},uOv:{value:new Vector4(1,1,1,0)},uTi:{value:new Vector4(1,1,1,0)},uHr:{value:new Vector3(1,1,1)},uSk:{value:new Vector3(1,1,1)},uCp:{value:new Vector3(1,1,1)},uJ:{value:BONE.map(q=>new Vector3(...m.J[q]))},uHip:{value:m.J.hips[1]},uSkin:{value:g.sk},uTop:{value:new Vector4(1,1,1,0)},uBot:{value:new Vector4(1,1,1,0)},uCut:{value:new Vector2(9,9)},uPat:{value:new Vector4()},uHat:{value:new Vector4(0,9,0,0)}},
+  const mat=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uInv,uEyeW,uTrim,...LU,uB:{value:B},uVis:SHIFT[name]?CROWD:ALWAYS,uLay:{value:1},uOv:{value:new Vector4(1,1,1,0)},uTi:{value:new Vector4(1,1,1,0)},uHr:{value:new Vector3(1,1,1)},uSk:{value:new Vector3(1,1,1)},uCp:{value:new Vector3(1,1,1)},uJ:{value:BONE.map(q=>new Vector3(...m.J[q]))},uHip:{value:m.J.hips[1]},uSkin:{value:g.sk},uTop:{value:new Vector4(1,1,1,0)},uBot:{value:new Vector4(1,1,1,0)},uCut:{value:new Vector2(9,9)},uPat:{value:new Vector4()},uHat:{value:new Vector4(0,9,0,0)},uMe:{value:name==='me'?1:0}},
    vertexShader:`uniform mat4 uInv,uB[15];uniform vec3 uJ[15];uniform float uHip,uLay;uniform vec2 uCut;uniform vec4 uHat;attribute vec4 tint,bone;attribute float grp0;varying vec3 vC,vN,vP,vR;varying vec2 vA;varying float vB,vG;
 float arm(float b){return(b>8.5&&b<10.5)||(b>11.5&&b<13.5)?1.:0.;}float hand(float b){return abs(b-11.)<.5||abs(b-14.)<.5?1.:0.;}float leg(float b){return b>2.5&&b<8.5?1.:0.;}
 // how far down a limb a point lies (0 shoulder or hip, 1 elbow or knee, 2 wrist or ankle) and the way out from its middle
@@ -633,7 +633,7 @@ void main(){vec3 po=position,no=normal,q;float grp=mod(grp0,16.),vis=mod(floor(f
  if(grp>1.5&&grp<3.5&&uCut.y<3.){float a=leg(bone.x)*k+leg(bone.y)*(1.-k);if(a>.45){float u=along(po,max(bone.x,bone.y)>5.5?6:3,q);vB=u-uCut.y;if(vB>0.){float s=u-1.;vec3 r=normalize(po-q);po=q+r*f*(s<0.?mix(.080,.054,u):s<.32?mix(.054,.058,smoothstep(0.,.32,s)):mix(.058,.047,smoothstep(.32,.75,s))+.007*smoothstep(.72,.90,s));no=normalize(mix(no,r,.8));}}}
  if(abs(bone.x-2.)<.5&&position.y>uHat.y-.01){vec3 h=vec3(uHat.x,uHat.y,uHat.z);float s=smoothstep(uHat.y-.01,uHat.y+.03,position.y);po=mix(po,h+(po-h)*vec3(.84,.74,.84),s);}
  vC=pow(tint.rgb,vec3(2.2));vA=vec2(tint.a,bone.w);vR=position;mat4 S=uB[int(bone.x+.5)]*k+uB[int(bone.y+.5)]*(1.-k);vec3 lp=(S*vec4(po,1.)).xyz,ln=mat3(S)*no;mat4 m=uInv*modelMatrix;vP=(m*vec4(lp,1.)).xyz;vN=(m*vec4(ln,0.)).xyz;gl_Position=vis<.5?vec4(2.,2.,2.,1.):projectionMatrix*modelViewMatrix*vec4(lp,1.);}`,
-   fragmentShader:`varying vec3 vR;varying vec2 vA;varying float vB,vG;uniform float uVis;uniform vec3 uSkin,uHr,uSk,uCp;uniform vec4 uTop,uBot,uOv,uTi,uPat;uniform vec2 uCut;`+LIGHT+`
+   fragmentShader:`varying vec3 vR;varying vec2 vA;varying float vB,vG;uniform float uVis,uMe;uniform vec3 uSkin,uHr,uSk,uCp;uniform vec4 uTop,uBot,uOv,uTi,uPat;uniform vec2 uCut;`+LIGHT+`
 float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float bar(float v,float e){float f=abs(fract(v)-.5);return smoothstep(.25+e,.25-e,f);}
@@ -642,11 +642,15 @@ void main(){if(uCut.x<3.&&vG>7.5&&vG<9.5)discard;trim();if(uVis<1.&&fract(52.982
  if(vB>0.){c=uSkin*uSk;m=0.;ao=max(ao,.72);}
  else if(m>.5&&m<2.5){vec4 w=vG>10.5&&vG<11.5?uOv:vG<1.5||(vG>7.5&&vG<9.5)?uTop:vG<4.5?uBot:vec4(0.);if(w.w>0.&&vG>.5){float l=clamp(dot(vC,vec3(.2126,.7152,.0722))*w.w,.35,1.6);c=min(w.rgb*l,vec3(.80));
    if(vG<1.5&&uPat.w>.5){float e=min(.25,px*9.);if(uPat.w<1.5)c=mix(c,uPat.rgb*l,bar(vR.y*15.,min(.25,px*7.)));else if(uPat.w<2.5)c=mix(c,uPat.rgb*l,(bar(vR.y*19.,e)+bar(vR.x*19.+vR.z*7.,e))*.42);else c=mix(c,uPat.rgb*l,smoothstep(.02,.0,abs(vR.y-uHip_())-.055));}}}
+ vec3 c0=c;
  if(m<.5){float f=pow(1.-max(dot(N,V),0.),2.);vec3 E=lit(normalize(N+vec3(0.,.12,0.)),ao);c=c*(E*vec3(.90,.84,.82)+vec3(.050,.016,.010)*(.4+f)*(dot(uA1+uSc*.4,vec3(1.6))+uLp*.2))+gloss(N)*.035;}
  else if(m<2.5){float w=n3(vR*34.),t=n3(vR*vec3(230.,230.,230.));c*=.92+.13*w+(t-.5)*.16*fine;if(m>1.5)c=mix(c,c*1.55+.012,smoothstep(.45,.85,n3(vR*vec3(9.,5.,9.)+3.))*.45);float r=pow(1.-max(dot(N,V),0.),3.);c=c*lit(N,ao)*.86+(c+.02)*r*(uA1*.55+.01)*ao;}
  else if(m<3.5){float s=n3(vec3(atan(vR.x,vR.z)*42.,vR.y*7.,1.));c*=.55+.9*s*fine+.35*(1.-fine);c=c*lit(N,ao)*.9+gloss(normalize(N+(s-.5)*.5))*.05*ao;}
  else if(m<4.5)c=c*lit(N,ao)*.85+gloss(N)*.05;else c=c*lit(N,ao)*.9+gloss(N)*.22;
- c*=mix(.72,1.,smoothstep(0.,.4,vP.y-(vP.y>3.4?3.4:0.)));gl_FragColor=vec4(c,1.);}`.replace('uHip_()',(m.J.chest[1]+.10).toFixed(3))});
+ c*=mix(.72,1.,smoothstep(0.,.4,vP.y-(vP.y>3.4?3.4:0.)));
+ // the small light over the own character shines on it, so that dark clothes and dark skin can still be told apart at night
+ if(uMe>.5)c+=(c0+.022)*(.35+.65*ao)*(.10+.62*uLp)*vec3(1.,.90,.74)*(.30+.45*max(dot(N,V),0.)+.35*max(N.y,0.))*mix(.6,1.,smoothstep(0.,1.5,vR.y));
+ gl_FragColor=vec4(c,1.);}`.replace('uHip_()',(m.J.chest[1]+.10).toFixed(3))});
   const p=new THREE.Group(),body=new THREE.Mesh(g,mat);body.frustumCulled=false;p.add(body);p.sh=patch(p,.72,.56,.045);p.body_=g;p.mat_=mat;world.add(p);p.scale.setScalar(k);
   const J=BONE.map(q=>new Vector3(...m.J[q])),A=new Matrix4();
   p.nm_=name;const D=p.D=Array.from({length:15},()=>[0,0,0]);p.root=new Vector3();p.J=J;p.B=B;p.held={};
@@ -2232,7 +2236,7 @@ const ME=(()=>{const KEY='my-character',H0=5.6,FALL=1.15;let S=null,p=null,a=nul
   const glow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),seaMat('uniform float s,al;void main(){v=uv*2.-1.;vR=al;vN=vec3(0.,0.,1.);vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.);vP=(uInv*modelMatrix*vec4(0.,0.,0.,1.)).xyz;c.xy+=position.xy*s;gl_Position=projectionMatrix*c;}','void main(){trim();float d=length(v),core=smoothstep(.30,.20,d),halo=pow(max(0.,1.-d),2.2);gl_FragColor=vec4(mix(vec3(1.35,.74,.24),vec3(1.95,1.62,1.05),core),vR*max(core,halo*.62));}',{s:{value:.4},al:{value:0}},{transparent:true,depthWrite:false}));glow.renderOrder=10;glow.visible=false;glow.frustumCulled=false;world.add(glow);
   const store=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}};
   const away_=()=>{if(!p)return;const i=agents.indexOf(a);if(i>=0)agents.splice(i,1);for(const k in SPOT)if(SPOT[k]===a)delete SPOT[k];delete WALKERS.me;delete PEOPLE.me;delete IDLE.me;world.remove(p,p.cs);SHAPES.delete(DATA.people.me);p.body_.dispose();p.mat_.dispose();p=a=null;glow.visible=false};
-  const put_=async(look,drop)=>{const n=++turn,{figure}=await import('./me/figure.js'),{g,m}=await figure(look,THREE);if(n!==turn)return;away_();DATA.people.me=m;SHAPES.set(m,Promise.resolve(g));const q=await human('me');if(n!==turn){world.remove(q);return}
+  const put_=async(look,drop)=>{const n=++turn,{figure}=await import('./me/figure.js?v=2'),{g,m}=await figure(look,THREE);if(n!==turn)return;away_();DATA.people.me=m;SHAPES.set(m,Promise.resolve(g));const q=await human('me');if(n!==turn){world.remove(q);return}
     q.mat_.uniforms.uVis=seen;q.lay=m.lay;q.top=m.top;q.cs=new THREE.Mesh(plane,figM);q.cs.renderOrder=1;q.cs.visible=false;world.add(q.cs);q.bro=new THREE.Mesh(canopy(BRO.student[0]),paint);q.bro.visible=false;q.add(q.bro);q.take('phone','R',1);q.held.phone.on=false;q.visible=false;
     IDLE.me=(p,t,a)=>Math.floor((clock-a.h0)/13)%3===1?mind(p,'mephone',PHONE,clock):ease_(p,a);PEOPLE.me=q;p=q;a=meLife();a.first=false;a.h0=clock;S=look;tall=m.top;tag.textContent=look.name;fade=drop?1:0;down=drop&&!calm?0:-1;a.jump=1;q.fresh()};
   const scr=(x,y,z)=>{v.set(x,y,z).applyMatrix4(world.matrixWorld).project(cam);return[(v.x+1)/2*vw,(1-v.y)/2*vh]};
