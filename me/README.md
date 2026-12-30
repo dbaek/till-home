@@ -2,6 +2,7 @@
 
 - `figure.js`, `look.js`, `maker.js`: how it looks and how it is made.
 - `more.js`: things it can do. Each file here with actions exports one function; its name stands in `MORE` in `index.html` (search for `const MORE=`). Files load together with the figure. Raise `?v=` there when a file changes.
+- `talk.js`: talking to people. Somebody who is spoken to has `a.talk={t,me,on,pose}` and stands still until it is removed.
 
 ## One more thing to do
 
