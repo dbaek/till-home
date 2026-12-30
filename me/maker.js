@@ -1,5 +1,6 @@
 // the character maker: opens over the page, gives back the chosen look
-import {SKIN,HAIRC,CLOTH,SETS,FIRST,clean,hanbok as hanbok_,wearing,colourOf as colour_,faceColours} from './look.js';
+import {SKIN,HAIRC,CLOTH,SETS,FIRST,clean,hanbok as hanbok_,wearing,colourOf as colour_,faceColours} from './look.js?v=2';
+import {kr,en} from '../ui/lang.js?v=1';import {svg} from '../ui/ui.js?v=4';import './words.js?v=1';
 const BASE=new URL('./',import.meta.url).href,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const TABS=[
  ['name','이름'],
@@ -29,6 +30,8 @@ h1{position:absolute;left:26px;top:22px;margin:0;font-size:26px;line-height:1.15
 #tag.off{opacity:0}
 .tools{position:absolute;right:16px;top:18px;display:grid;gap:8px}
 .tools button,#shut{min-height:44px;padding:0 17px;border-radius:22px;background:var(--fill);box-shadow:inset .5px .5px .5px rgba(255,255,255,.4),inset -.5px -.5px .5px rgba(255,255,255,.2);font-weight:620;font-size:15px}
+svg.i{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#stage .tools button{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}
 .tools button:disabled{opacity:.42;cursor:default}
 #panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-left:1px solid var(--line)}
 #tabs{display:flex;overflow-x:auto;gap:2px;padding:14px 12px 8px;scrollbar-width:none}
@@ -60,34 +63,34 @@ h1{position:absolute;left:26px;top:22px;margin:0;font-size:26px;line-height:1.15
 @media(prefers-reduced-motion:reduce){#tag{transition:none}:host,#all{animation:none}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#all{background:#26263e;-webkit-backdrop-filter:none;backdrop-filter:none}}
 [hidden]{display:none!important}
-`,HTML=`<main id="stage"><h1>내 캐릭터 <br>만들기</h1><div id="tag" hidden></div><div id="wait" role="status">부품을 불러오는 중</div><div id="dot" hidden></div>
-<div class="tools"><button id="undo" disabled>되돌리기</button><button id="mix">섞기</button><button id="zoom">얼굴 보기</button></div></main>
-<section id="panel" aria-label="고르기"><div id="tabs" role="tablist"></div><div id="opts"></div><div id="foot"><button id="shut">닫기</button><button id="save">거리에 내려놓기</button><div id="say" role="status">고르는 대로 바로 바뀝니다.</div></div></section>`;
+`,HTML=()=>`<main id="stage"><h1>${kr('내 캐릭터 <br>만들기','Make your <br>character')}</h1><div id="tag" hidden></div><div id="wait" role="status">${kr('부품을 불러오는 중')}</div><div id="dot" hidden></div>
+<div class="tools"><button id="undo" disabled aria-label="${kr('되돌리기')}" title="${kr('되돌리기')}">${svg('undo')}</button><button id="mix" aria-label="${kr('섞기')}" title="${kr('섞기')}">${svg('dice')}</button><button id="zoom"></button></div></main>
+<section id="panel" aria-label="${kr('고르기')}"><div id="tabs" role="tablist"></div><div id="opts"></div><div id="foot"><button id="shut">${kr('닫기')}</button><button id="save">${kr('거리에 내려놓기')}</button><div id="say" role="status">${kr('고르는 대로 바로 바뀝니다.')}</div></div></section>`;
 // start: the look that is saved, or null; done(look) when it is finished, null when closed
 export async function open({start,done}){
-const host=document.createElement('div'),root=host.attachShadow({mode:'open'}),$=i=>root.getElementById(i);host.id='maker';host.setAttribute('role','dialog');host.setAttribute('aria-modal','true');host.setAttribute('aria-label','내 캐릭터 만들기');root.innerHTML=`<style>${CSS}</style><div id="all">${HTML}</div>`;host.style.setProperty('--th',`url(${BASE}thumbs.jpg)`);document.body.append(host);
+const host=document.createElement('div'),root=host.attachShadow({mode:'open'}),$=i=>root.getElementById(i);host.id='maker';host.setAttribute('role','dialog');host.setAttribute('aria-modal','true');host.setAttribute('aria-label',kr('내 캐릭터 만들기'));root.innerHTML=`<style>${CSS}</style><div id="all">${HTML()}</div>`;host.style.setProperty('--th',`url(${BASE}thumbs.jpg)`);document.body.append(host);
 const DRAFT='my-character-draft';let S=clean(start),alive=true;const past=[],hanbok=()=>hanbok_(S),colourOf=ck=>colour_(S,ck);
-try{const o=JSON.parse(localStorage.getItem(DRAFT));if(o){S=clean(o);$('say').textContent='지난번에 고르던 모습입니다.'}}catch{}
+try{const o=JSON.parse(localStorage.getItem(DRAFT));if(o){S=clean(o);$('say').textContent=kr('지난번에 고르던 모습입니다.')}}catch{}
 // ---------- the panel ----------
 let tab='name',thumbs=null;
 const pic=(k,v)=>{const n=thumbs?.[k+':'+v];if(n===undefined)return'<i class="none"></i>';const c=n%12,r=Math.floor(n/12),R=Math.ceil(thumbs.n/12);return`<i style="background-position:${c/11*100}% ${R>1?r/(R-1)*100:0}%"></i>`};
-const colours=(k,list)=>{const own=!list.includes(S[k]);return`<div class="cols">${list.map(c=>`<button data-k="${k}" data-v="${c}" aria-pressed="${S[k]===c}" aria-label="색 ${c}"><span style="background:${c}"></span></button>`).join('')}<label ${own?'aria-pressed="true"':''} title="다른 색"><span ${own?`style="background:${esc(S[k])}"`:''}></span><input type="color" id="c-${k}" data-c="${k}" value="${esc(S[k])}" aria-label="다른 색 고르기"></label></div>`};
+const colours=(k,list)=>{const own=!list.includes(S[k]);return`<div class="cols">${list.map(c=>`<button data-k="${k}" data-v="${c}" aria-pressed="${S[k]===c}" aria-label="${kr('색')} ${c}"><span style="background:${c}"></span></button>`).join('')}<label ${own?'aria-pressed="true"':''} title="${kr('다른 색')}"><span ${own?`style="background:${esc(S[k])}"`:''}></span><input type="color" id="c-${k}" data-c="${k}" value="${esc(S[k])}" aria-label="${kr('다른 색 고르기')}"></label></div>`};
 const row=([t,k,title,list])=>{
  if(t==='c'&&((k==='overc'&&(!S.over||hanbok()))||(k==='hatc'&&!S.hat)||(k==='scarfc'&&!S.scarf)||(k==='bagc'&&!S.bag)))return'';
- const h=`<h2>${title}</h2>`;
+ const h=`<h2>${kr(title)}</h2>`;
  if(t==='c')return h+colours(k,list);
- if(t==='s')return h+`<div class="shapes">${SETS[k].map(([v,n])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${pic(k,v)}${n}</button>`).join('')}</div>`;
- if(t==='t')return h+`<div class="pair">${[[0,'없음'],[1,'있음']].map(([v,n])=>`<button data-k="${k}" data-n="${v}" aria-pressed="${S[k]===v}">${n}</button>`).join('')}</div>`;
- return h+`<div class="pair">${list.map(([v,n])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${n}</button>`).join('')}</div>`};
+ if(t==='s')return h+`<div class="shapes">${SETS[k].map(([v,n])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${pic(k,v)}${kr(n)}</button>`).join('')}</div>`;
+ if(t==='t')return h+`<div class="pair">${[[0,'없음'],[1,'있음']].map(([v,n])=>`<button data-k="${k}" data-n="${v}" aria-pressed="${S[k]===v}">${kr(n)}</button>`).join('')}</div>`;
+ return h+`<div class="pair">${list.map(([v,n])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${kr(n)}</button>`).join('')}</div>`};
 function panel(keep){
  const o=$('opts'),y=o.scrollTop;
- $('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('');
- if(tab==='name')o.innerHTML=`<h2><label for="name">이름</label></h2><input id="name" maxlength="12" autocomplete="off" placeholder="이름이나 별명" value="${esc(S.name)}"><p style="margin-top:10px">평소에는 머리 위에 작은 빛이 떠 있고, 캐릭터를 누르면 이름이 나타납니다.</p>`;
- else{let h=TABS.find(q=>q[0]===tab)[2].map(row).join('');if(hanbok()&&tab==='over')h='<p>한복에는 겉옷을 겹쳐 입지 않습니다. 상의에서 다른 옷을 고르면 겉옷을 입힐 수 있습니다.</p>';if(hanbok()&&tab==='legs')h='<p>한복은 치마나 바지가 한 벌입니다. 여기서는 색만 바꿀 수 있습니다.</p>'+row(['c','legsc','색',CLOTH]);o.innerHTML=h}
+ $('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${kr(n)}</button>`).join('');
+ if(tab==='name')o.innerHTML=`<h2><label for="name">${kr('이름')}</label></h2><input id="name" maxlength="12" autocomplete="off" placeholder="${kr('이름이나 별명')}" value="${esc(S.name)}"><p style="margin-top:10px">${kr('평소에는 머리 위에 작은 빛이 떠 있고, 캐릭터를 누르면 이름이 나타납니다.')}</p>`;
+ else{let h=TABS.find(q=>q[0]===tab)[2].map(row).join('');if(hanbok()&&tab==='over')h='<p>'+kr('한복에는 겉옷을 겹쳐 입지 않습니다. 상의에서 다른 옷을 고르면 겉옷을 입힐 수 있습니다.')+'</p>';if(hanbok()&&tab==='legs')h='<p>'+kr('한복은 치마나 바지가 한 벌입니다. 여기서는 색만 바꿀 수 있습니다.')+'</p>'+row(['c','legsc','색',CLOTH]);o.innerHTML=h}
  o.scrollTop=keep?y:0;$('undo').disabled=!past.length}
 const keepIt=()=>{try{localStorage.setItem(DRAFT,JSON.stringify(S))}catch{}};
 const push=()=>{past.push({...S});if(past.length>60)past.shift()};
-const set=(k,v,quiet)=>{if(S[k]===v)return;if(!quiet)push();S={...S,[k]:v};keepIt();$('say').textContent='고르는 대로 바로 바뀝니다.';wear();if(k==='name')tagT=clock;if(!quiet)panel(true)};
+const set=(k,v,quiet)=>{if(S[k]===v)return;if(!quiet)push();S={...S,[k]:v};keepIt();$('say').textContent=kr('고르는 대로 바로 바뀝니다.');wear();if(k==='name')tagT=clock;if(!quiet)panel(true)};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;panel();$('tabs').querySelector('[aria-selected=true]').scrollIntoView({inline:'center',block:'nearest'});look({face:'face',hair:'face',hat:'face',shoe:'feet'}[tab]||'all')};
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){set(b.dataset.k,b.dataset.n?+b.dataset.n:b.dataset.v);$('opts').querySelector(`button[data-k="${b.dataset.k}"][aria-pressed=true]`)?.focus({preventScroll:true})}});
 let picking=null;
@@ -96,14 +99,14 @@ $('opts').addEventListener('change',e=>{picking=null;if(e.target.dataset.c)panel
 $('undo').onclick=()=>{const o=past.pop();if(!o)return;S=o;picking=null;keepIt();wear();panel(true)};
 const any=a=>a[Math.floor(Math.random()*a.length)],val=k=>any(SETS[k])[0];
 $('mix').onclick=()=>{push();const n={...S};for(const k of['nose','brow','mouth','hair','top','over','legs','shoe'])n[k]=val(k);n.eyes=any(['m','m','s','l']);n.skin=any(SKIN);n.hairc=any(HAIRC.slice(0,8));for(const k of['topc','overc','legsc','shoec','hatc','scarfc','bagc'])n[k]=any(CLOTH);
- n.beard=n.body==='a'&&Math.random()<.4?val('beard'):'';n.glasses=Math.random()<.35?val('glasses'):'';n.hat=Math.random()<.2?val('hat'):'';n.bag=Math.random()<.35?val('bag'):'';n.scarf=+(Math.random()<.3);n.phones=0;n.ear=+(Math.random()<.2);S=n;keepIt();wear();panel(true);$('say').textContent='고르는 대로 바로 바뀝니다.'};
+ n.beard=n.body==='a'&&Math.random()<.4?val('beard'):'';n.glasses=Math.random()<.35?val('glasses'):'';n.hat=Math.random()<.2?val('hat'):'';n.bag=Math.random()<.35?val('bag'):'';n.scarf=+(Math.random()<.3);n.phones=0;n.ear=+(Math.random()<.2);S=n;keepIt();wear();panel(true);$('say').textContent=kr('고르는 대로 바로 바뀝니다.')};
 panel();
 // ---------- the figure ----------
 const wait=$('wait');let wear=()=>{},look=()=>{},tagT=-9,clock=0,bye=()=>{};
 // ---------- the end ----------
 const close=o=>{if(!alive)return;alive=false;bye();host.remove();removeEventListener('keydown',esc_);done(o)},esc_=e=>{if(e.key==='Escape')close(null)};addEventListener('keydown',esc_);
 $('shut').onclick=()=>close(null);host.addEventListener('pointerdown',e=>{if(e.composedPath()[0]===host)close(null)});
-$('save').onclick=()=>{if(!S.name.trim()){tab='name';panel();look('all');$('say').textContent='이름을 먼저 적어 주세요.';$('name').focus();return}try{localStorage.removeItem(DRAFT)}catch{}close(clean(S))};
+$('save').onclick=()=>{if(!S.name.trim()){tab='name';panel();look('all');$('say').textContent=kr('이름을 먼저 적어 주세요.');$('name').focus();return}try{localStorage.removeItem(DRAFT)}catch{}close(clean(S))};
 try{
 const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js');if(!alive)return;
 const box=$('stage'),R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.AgXToneMapping;R.toneMappingExposure=1.35;box.prepend(R.domElement);
@@ -121,7 +124,7 @@ const mat=(ck,kd,w)=>{const k=ck+kd+(w?1:0),m=mats[k]??=new T.MeshStandardMateri
 const facePaint=p=>{const a=p.g.attributes.color;a.array.set(faceColours(S,p.w));a.needsUpdate=true};
 let turn=0,eyes=null,top_=1.8,hc=[0,1.6,0],busy=0;
 wear=async()=>{const n=++turn,Q=wearing(S),F=Q.body,things=Q.things,carry=Q.carry,want=Q.face,b=S.body+'-';
- const late=setTimeout(()=>{if(n===turn){wait.hidden=false;wait.textContent='부품을 불러오는 중'}},250);
+ const late=setTimeout(()=>{if(n===turn){wait.hidden=false;wait.textContent=kr('부품을 불러오는 중')}},250);
  try{const L=[...F,'head',...(Q.hair?[Q.hair]:[]),...(carry?[carry]:[])],D=Object.fromEntries(await Promise.all(L.map(async k=>[k,await load(k)])));clearTimeout(late);if(n!==turn)return;
   BODY.clear();HEAD.clear();const put=(g,p)=>{if(p.w)facePaint(p);const m=new T.Mesh(p.g,mat(p.ck,p.kd,p.w));m.castShadow=m.receiveShadow=true;m.name=p.name;g.add(m);return m};
   for(const k of F)for(const p of D[k].parts)put(BODY,p);
@@ -130,11 +133,11 @@ wear=async()=>{const n=++turn,Q=wearing(S),F=Q.body,things=Q.things,carry=Q.carr
   if(S.hair)for(const p of D[Q.hair].parts)if(p.name.endsWith('~')===!!S.hat)put(HEAD,p);
   hc=D[b+'skin'].hc;HEAD.position.set(...hc);const q=new T.Box3();top_=0;for(const m of HEAD.children){m.geometry.boundingBox||m.geometry.computeBoundingBox();top_=Math.max(top_,m.geometry.boundingBox.max.y)}
   G.scale.setScalar(+S.size);wait.hidden=true;aim()}
- catch(e){clearTimeout(late);if(n===turn){wait.hidden=false;wait.textContent='부품 하나를 불러오지 못했습니다. 다시 골라 주세요.'}}};
+ catch(e){clearTimeout(late);if(n===turn){wait.hidden=false;wait.textContent=kr('부품 하나를 불러오지 못했습니다. 다시 골라 주세요.')}}};
 // ---------- the view ----------
 let yaw=.35,tilt=.05,view='all',now={y:.9,h:2.4},goal={y:.9,h:2.4},vw=1,vh=1;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const aim=()=>{vw=box.clientWidth||1;vh=box.clientHeight||1;R.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix();const k=+S.size,all=view==='all',h=view==='face'?.62:view==='feet'?.75:2.2;goal={y:view==='face'?hc[1]*k+.03:view==='feet'?.27:1.02*k,h:Math.max(h,(all?.92:view==='face'?.42:.6)*vh/vw)}};
-look=v=>{view=v;$('zoom').textContent=v==='face'?'전신 보기':'얼굴 보기';aim()};$('zoom').onclick=()=>look(view==='face'?'all':'face');
+look=v=>{view=v;{const z=$('zoom'),f=v==='face',l=kr(f?'전신 보기':'얼굴 보기');z.innerHTML=svg(f?'body':'face');z.title=l;z.setAttribute('aria-label',l)}aim()};$('zoom').onclick=()=>look(view==='face'?'all':'face');
 let calm=false;let drag=null,moved=0;box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=[e.clientX,e.clientY];moved=0;box.setPointerCapture(e.pointerId)});
 box.addEventListener('pointermove',e=>{if(!drag)return;const x=e.clientX-drag[0],y=e.clientY-drag[1];moved+=Math.abs(x)+Math.abs(y);yaw+=x*.011;tilt=Math.max(-.05,Math.min(.6,tilt+y*.004));drag=[e.clientX,e.clientY]});
 for(const x of['pointerup','pointercancel'])box.addEventListener(x,()=>{if(drag&&moved<6)tagT=clock;drag=null});
@@ -146,6 +149,7 @@ const frame=t=>{if(!alive)return;requestAnimationFrame(frame);t/=1000;const dt=M
  const on=!!S.name.trim()&&!dot.hidden&&clock-tagT<4;tag.hidden=!S.name.trim()||dot.hidden;if(!tag.hidden){if(tag.textContent!==S.name)tag.textContent=S.name;const w=tag.offsetWidth,h=tag.offsetHeight,[x,y]=at(.16);tag.style.transform=`translate(${x-w/2}px,${Math.max(6,y-h-14)}px)`;tag.classList.toggle('off',!on)}};
 const ro=new ResizeObserver(aim);ro.observe(box);wear();requestAnimationFrame(frame);
 bye=()=>{ro.disconnect();R.dispose();R.forceContextLoss?.()};self.MAKER={set:o=>{S=clean({...S,...o});return wear()},ready:()=>wait.hidden,root,look:()=>S};
-}catch(e){console.warn(e);wait.hidden=false;wait.textContent='3D를 불러오지 못했습니다. 닫고 다시 열어 주세요.'}
+}catch(e){console.warn(e);wait.hidden=false;wait.textContent=kr('3D를 불러오지 못했습니다. 닫고 다시 열어 주세요.')}
+{const z=$('zoom');if(!z.firstChild){z.innerHTML=svg('face');z.title=kr('얼굴 보기');z.setAttribute('aria-label',z.title)}}
 fetch(BASE+'thumbs.json').then(r=>r.json()).then(j=>{thumbs={n:j.length};j.forEach((k,i)=>thumbs[k]=i);if(root.activeElement?.id!=='name')panel(true)}).catch(()=>{});
 }

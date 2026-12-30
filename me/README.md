@@ -3,6 +3,12 @@
 - `figure.js`, `look.js`, `maker.js`: how it looks and how it is made.
 - `more.js`: things it can do. Each file here with actions exports one function; its name stands in `MORE` in `index.html` (search for `const MORE=`). Files load together with the figure. Raise `?v=` there when a file changes.
 
+## Words and the line round a chosen thing
+
+- Write everything in Korean and add the English once: `K.en({'의자에 앉기':'Sit on the chair'})`. Menus, `K.note()` and names find it by themselves. For a sentence put together from pieces: `K.kr('모네와 '+n+'분','…')`, called when it is shown, not at the start.
+- What was tapped gets a warm line round it and its name. That happens by itself for every action: `front` draws the shop front, `frame` a frame on the screen. Better for anything made of meshes: add `obj:t=>theGroup, h:1.8` (its height) and the line follows its real outline. `name:'벤치'` if the name differs from `title`.
+- By hand: `K.PICK.show({obj,h,name})`, `K.PICK.show({rect:[z,x0,x1,y0,y1],name})`, `K.PICK.off()`.
+
 ## One more thing to do
 
     export default function(K){const{add,go1,go,stay,act,do_,rest_,BACK}=K;
