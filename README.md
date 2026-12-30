@@ -14,7 +14,7 @@ A small Korean convenience store street, shown as a miniature. The light and the
 - In winter, from 11:00 to 22:30, a stall sells fish-shaped pastry and roasted sweet potatoes across from the coffee shop.
 - The sound button turns the street sound on and off. Most sounds are made in the browser; Korean field recordings come in now and then, different ones each time. Small sounds such as cats, dishes or footsteps have their own place and get clearer when you zoom in on them.
 - Late at night three cats play in front of the store, then trot off into the food alley.
-- Tap "내 캐릭터" in the menu to make a character of your own. It drops into the street and lives there by itself, with a small light over its head. Tap it to see its name. It is kept on your device only.
+- Tap "내 캐릭터" in the menu to make a character of your own. It drops into the street and lives there by itself, with a small light over its head. Tap it to see its name. Tap a place in the street and it walks there, waiting for the green light; tap the store or the café and it goes in. Tap the sky for the menu. It is kept on your device only.
 - People go about their own errands, dress for the season, and come and go through the station entrance.
 
 The street, the shops and their signs are invented. The station entrance only borrows the name Gyeongbokgung and the colour of line 3.
