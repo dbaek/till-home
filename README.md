@@ -4,8 +4,8 @@ A small Korean convenience store street, shown as a miniature. The light and the
 
 **Open it:** https://dbaek.github.io/till-home/
 
-- Drag or tilt to look around. Pinch to zoom. Tap once for the menu.
-- In the menu, tap the card with the time and the weather to preview another hour, season or kind of weather, thunderstorms included.
+- Drag or tilt to look around. Pinch to zoom. On a phone, swipe sideways to walk along the street, or use the strip at the bottom. The eye button hides all controls.
+- Tap the big clock to preview another hour, season or kind of weather, thunderstorms included.
 - People, shops, trees, traffic and sounds change with the hour and the season. People wait at the crossing and walk when the light turns green.
 - In winter the street trees wear warm lights and the cafe has a Christmas tree.
 - On spring evenings from eight to ten there are fireworks at irregular moments, now and then two or three together, and people in the street look up.
@@ -14,7 +14,8 @@ A small Korean convenience store street, shown as a miniature. The light and the
 - In winter, from 11:00 to 22:30, a stall sells fish-shaped pastry and roasted sweet potatoes across from the coffee shop.
 - The sound button turns the street sound on and off. Most sounds are made in the browser; Korean field recordings come in now and then, different ones each time. Small sounds such as cats, dishes or footsteps have their own place and get clearer when you zoom in on them.
 - Late at night three cats play in front of the store, then trot off into the food alley.
-- Tap "내 캐릭터" in the menu to make a character of your own. It drops into the street and lives there by itself, with a small light over its head. Tap it to see its name. Tap a place in the street and it walks there, waiting for the green light; tap the store or the café and it goes in. Tap the sky for the menu. It is kept on your device only.
+- Tap "내 캐릭터 추가" at the top left to make a character of your own; from then on the button calls it into the street and opens its menu. It lives there by itself, with a small light over its head. Tap a place in the street and it walks there, waiting for the green light; tap the store or the café and it goes in. It is kept on your device only.
+- The camera button keeps the moment as a picture in an album on your device. Nothing is uploaded.
 - People go about their own errands, dress for the season, and come and go through the station entrance.
 
 The street, the shops and their signs are invented. The station entrance only borrows the name Gyeongbokgung and the colour of line 3.
@@ -24,6 +25,7 @@ The street, the shops and their signs are invented. The station entrance only bo
 - `street.gz`: geometry and people (compressed)
 - `pics/`: rendered light layers
 - `me/`: the character maker, loaded only when it is used (`p/` detailed parts for the maker, `r/` light parts for the street)
+- `ui/`: the controls. `ui.js` draws their glass into the picture and holds the menus, `album.js` the album. When one of these files changes, raise its `?v=` wherever it is named
 - `snd/`: recordings, loaded only after the sound is switched on
 
 To run it on your own computer, start `python3 -m http.server` in this folder and open `http://localhost:8000`.

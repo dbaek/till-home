@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>실사 미니어처 편의점</title>
+<title>Till You're Home</title>
 <meta name="claude:search" content="블렌더로 만들고 빛을 계산한 실사풍 동네 편의점 거리. 서울의 지금 시간과 날씨에 따라 새벽, 낮, 노을, 밤, 비, 눈, 안개로 바뀐다. 시간과 날씨를 골라 미리 볼 수 있고, 오므리면 네모난 디오라마가 된다.">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c1a26">
+<link rel="stylesheet" href="ui/ui.css?v=1">
+<link rel="modulepreload" href="ui/ui.js?v=1">
 <style>
-:root{color-scheme:light;--ink:#2b2a4c;--paper:#fbf0d9}
+*{--paper:#fbf0d9}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#1c1a26;color:var(--paper);font:16px/1.5 "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow:hidden}
@@ -13,49 +16,6 @@ body{margin:0;background:#1c1a26;color:var(--paper);font:16px/1.5 "Apple SD Goth
 #c:active{cursor:grabbing}
 #c:focus-visible{outline:3px solid var(--paper);outline-offset:-3px}
 #msg{position:fixed;left:16px;right:16px;top:40%;text-align:center;pointer-events:none}
-#ui{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease}
-#ui.on{opacity:1}
-.glass{background:rgba(48,34,46,.34);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.24);box-shadow:0 8px 30px rgba(20,10,24,.22),inset 0 1px 0 rgba(255,255,255,.22);color:#fffaf3}
-#now{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-10px);transition:transform .35s ease;display:grid;justify-items:center;gap:10px;width:min(94vw,430px)}
-#ui.on #now{transform:translate(-50%,0)}
-#ui.on #now button,#ui.on #now input,#ui.on .pane{pointer-events:auto}
-#now button{all:unset;box-sizing:border-box;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
-#now button:focus-visible,#u-range:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-#now .card{display:flex;padding:6px;border-radius:28px;white-space:nowrap}
-#now .cell{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:60px}
-#now .card[aria-expanded=true]{background:rgba(70,52,66,.52)}
-.card svg{width:31px;height:31px;flex:none}
-.cell>span{display:grid}
-.card small{font-size:12px;line-height:1.35;opacity:.88}
-#u-time{font-size:24px;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-#u-temp{font-size:20px;line-height:1.15;font-weight:600}
-#now .sky>span{grid-auto-flow:column;align-items:center;gap:10px}
-.pane{width:100%;padding:12px;border-radius:26px}
-.chips{display:flex;gap:4px;justify-content:space-between}
-#now .chips button{flex:1 1 0;min-height:44px;border-radius:16px;font-size:14px;display:grid;place-items:center;align-content:center;gap:4px;text-align:center}
-#now .chips.tall button{min-height:64px;font-size:13px}.chips svg{width:26px;height:26px}
-#now .chips button[aria-pressed=true]{background:rgba(255,250,243,.9);color:#33242c;text-shadow:none}
-#u-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:8px 0 0;background:none;cursor:pointer;border-radius:18px}
-#u-range::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#131a3a 0 22%,#7a5b83 30%,#e8a878 34%,#8fc0ea 44% 62%,#eeb266 70%,#d86a4a 73%,#4a3a72 78%,#131a3a 90%)}
-#u-range::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#131a3a 0 22%,#7a5b83 30%,#e8a878 34%,#8fc0ea 44% 62%,#eeb266 70%,#d86a4a 73%,#4a3a72 78%,#131a3a 90%)}
-#u-range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fffaf3;box-shadow:0 2px 8px rgba(20,10,24,.45)}
-#u-range::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fffaf3;box-shadow:0 2px 8px rgba(20,10,24,.45)}
-.ends{display:flex;justify-content:space-between;font-size:12px;opacity:.8;padding:0 3px}
-#now #b-now{background:rgba(48,34,46,.34);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.24);min-height:44px;padding:0 20px;border-radius:22px;font-size:14px;display:grid;place-items:center}
-.glass{text-shadow:0 1px 3px rgba(20,10,24,.35)}[aria-pressed=true]{text-shadow:none}
-#tools{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);transition:transform .35s ease;display:flex;gap:2px;padding:7px;border-radius:30px}
-#ui.on #tools{transform:translate(-50%,0)}
-#ui.on #tools button{pointer-events:auto}
-#tools button{all:unset;box-sizing:border-box;cursor:pointer;width:min(72px,calc((100vw - 38px)/6));min-height:58px;display:grid;justify-items:center;align-content:center;gap:3px;border-radius:23px;color:#fffaf3;font-size:12px;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-#tools button:active{background:rgba(255,255,255,.2)}
-@media(hover:hover){#tools button:hover{background:rgba(255,255,255,.13)}}
-#tools button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-#tools svg{width:25px;height:25px}
-svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
-#note{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:min(88vw,440px);margin:0;border-radius:18px;padding:9px 16px;font-size:14px;text-align:center;pointer-events:none;background:rgba(38,26,34,.42)}
-#me-name{position:fixed;left:0;top:0;padding:4px 13px 5px;border-radius:16px;font-size:15px;font-weight:600;line-height:1.35;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .35s ease;background:rgba(38,26,34,.62)}
-#me-name.on{opacity:1}
-@media(prefers-reduced-motion:reduce){#ui,#now,#tools,#me-name{transition:none}}
 
 #load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#1c1a26;color:#fffaf3;transition:opacity .8s ease;text-align:center;padding:24px}
 #load.gone{opacity:0;pointer-events:none}
@@ -66,17 +26,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 #load.stop #l-track,#load.stop #l-pct{display:none}
 @media(prefers-reduced-motion:reduce){#load,#l-fill{transition:none}}
 [hidden]{display:none!important}
-#tools button[aria-pressed=true]{background:rgba(255,255,255,.17)}
-@media(max-width:400px){#now .cell{padding:8px 10px;gap:8px}.card svg{width:27px;height:27px}#u-time{font-size:21px}#u-temp{font-size:18px}#now .sky>span{gap:7px}}
-
-.chips.row{border-top:1px solid rgba(255,255,255,.18);padding-top:8px;margin-top:8px}
-#now .chips button{min-width:0;letter-spacing:-.02em}
-#p-all{max-height:calc(100dvh - 254px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
-@media(max-height:480px){#now{width:min(94vw,560px)}#p-all{max-height:calc(100dvh - 96px)}#ui:has(#b-card[aria-expanded=true]) #tools{opacity:0;pointer-events:none}#now .chips.tall button{min-height:52px}}
-#now #b-cred{font-size:12px;min-height:44px;padding:0 14px;display:grid;place-items:center;text-decoration:underline;text-underline-offset:3px;text-shadow:0 1px 4px rgba(20,10,24,.7)}
-#p-cred{width:min(92vw,440px);max-height:78dvh;overflow-y:auto;border-radius:26px;padding:20px;font-size:14px;background:rgba(48,34,46,.86)}
-#p-cred::backdrop{background:rgba(20,12,20,.35)}#p-cred h2{margin:0 0 6px;font-size:18px}#p-cred p{margin:0 0 10px}#p-cred ul{margin:0 0 14px;padding-left:18px}#p-cred li{margin:5px 0}#p-cred a{color:inherit}
-#p-cred button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;width:100%;text-align:center;line-height:44px;border-radius:16px;background:rgba(255,250,243,.16)}#p-cred :focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style></head><body>
 <canvas id="c" aria-label="실제 모형처럼 만든 동네 편의점 거리. 마을버스, 카페, 골목, 멀리 산과 탑. 서울의 시간과 날씨에 따라 빛이 바뀝니다. 드래그하거나 화살표 키로 시점을 옮깁니다." tabindex="0"></canvas>
 <div id="load"><h1>편의점 앞 골목</h1><div id="l-track" role="progressbar" aria-label="장면 불러오기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="l-fill"></div></div><p id="l-text" role="status">거리를 불러오는 중 <span id="l-pct">0%</span></p></div>
@@ -92,30 +41,27 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 <symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9.500v5h3.200L12 18.500v-13L7.200 9.500zM15.300 9a4.200 4.200 0 0 1 0 6M17.800 6.500a7.800 7.800 0 0 1 0 11"/></symbol>
 <symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9.500v5h3.200L12 18.500v-13L7.200 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
 </defs></svg>
-<p id="note" class="glass" role="status" hidden></p>
+<p id="note" data-glass role="status" hidden></p>
 <div id="ui" inert>
   <section id="now" aria-label="서울의 시간, 계절과 날씨">
-    <button id="b-card" class="card glass" aria-expanded="false" aria-controls="p-all" aria-label="시간, 계절, 날씨 고르기"><span class="cell"><svg id="t-icon" viewBox="0 0 24 24" aria-hidden="true"></svg><span><small id="u-day"></small><b id="u-time"></b></span></span><span class="cell sky"><svg id="u-icon" viewBox="0 0 24 24" aria-hidden="true"></svg><span><b id="u-temp"></b><small><span id="u-sky"></span><br><span id="u-src"></span></small></span></span></button>
-    <div id="p-all" class="pane glass" hidden>
+    <button id="b-card" aria-expanded="false" aria-controls="p-all" aria-label="시간, 계절, 날씨 고르기"><span id="u-day"></span><b id="u-time"></b><span id="u-line"><svg class="i" id="u-icon" viewBox="0 0 24 24" aria-hidden="true"></svg><span id="u-temp"></span><span id="u-sky"></span></span></button>
+    <button id="b-now" data-glass hidden>지금 서울로 돌아가기</button>
+    <div id="p-all" class="pane" data-glass="thick" hidden>
       <div class="chips" role="group" aria-label="시간"><button data-h="now" aria-pressed="false">지금</button><button data-h="dawn" aria-pressed="false">새벽</button><button data-h="morning" aria-pressed="false">출근길</button><button data-h="noon" aria-pressed="false">낮</button><button data-h="gold" aria-pressed="false">노을</button><button data-h="blue" aria-pressed="false">퇴근길</button><button data-h="night" aria-pressed="false">밤</button><button data-h="deep" aria-pressed="false">심야</button></div>
       <input id="u-range" type="range" min="0" max="23.95" step="0.05" aria-label="하루 중 시간">
       <div class="ends" aria-hidden="true"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div>
       <div class="chips tall row" role="group" aria-label="계절"><button data-s="now" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="6" width="15" height="13.500" rx="2.500"/><path d="M4.500 10.500h15M8.500 4v3.500M15.500 4v3.500"/></svg>오늘</button><button data-s="spring" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.600"/><path d="M12 10.400c-2.600-2.200-2-5.600 0-6.400 2 .8 2.600 4.200 0 6.400zM13.500 11.500c1.300-3.200 4.700-3.600 6.100-2-.2 2.200-3.200 3.800-6.100 2zM13 13.300c3.400.2 4.900 3.300 3.800 5.200-2.100.4-4.600-1.900-3.800-5.200zM11 13.300c.8 3.300-1.700 5.600-3.800 5.200-1.100-1.900.4-5 3.800-5.200zM10.500 11.500c-2.900 1.800-5.900.2-6.100-2 1.400-1.600 4.800-1.200 6.100 2z"/></svg>봄</button><button data-s="summer" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C4 10 10 5 19.500 5 20 14 15 20 7 17.500M5 19c2-5 5-8 9.500-9.500"/></svg>여름</button><button data-s="autumn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-5M12 3.500l1.900 3.600 2.500-1.100-.5 4.300 4.600-.9-1.500 2.700 1.500 1.300-4.300 2.900.3 1.600L12 16l-4.500 1.900.3-1.600L3.500 13.400 5 12.100 3.500 9.400l4.600.9L7.600 6l2.500 1.100z"/></svg>가을</button><button data-s="winter" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500v17M4.600 7.750l14.800 8.500M19.400 7.750l-14.800 8.500M9.800 5l2.200 2 2.200-2M9.800 19l2.200-2 2.200 2"/></svg>겨울</button></div>
-      <div class="chips tall row" role="group" aria-label="날씨"><button data-w="now" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg>지금</button><button data-w="clear" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-sun"/></svg>맑음</button><button data-w="cloudy" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-cloud"/></svg>흐림</button><button data-w="rain" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-rain"/></svg>비</button><button data-w="storm" aria-pressed="false" aria-label="비와 천둥번개"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-bolt"/></svg>천둥</button><button data-w="snow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-snow"/></svg>눈</button><button data-w="fog" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-fog"/></svg>안개</button></div></div>
-    <button id="b-cred" class="cred" aria-expanded="false" aria-controls="p-cred" hidden>소리 출처</button>
-    <button id="b-now" class="glass" hidden>지금 서울로 돌아가기</button>
+      <div class="chips tall row" role="group" aria-label="날씨"><button data-w="now" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg>지금</button><button data-w="clear" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-sun"/></svg>맑음</button><button data-w="cloudy" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-cloud"/></svg>흐림</button><button data-w="rain" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-rain"/></svg>비</button><button data-w="storm" aria-pressed="false" aria-label="비와 천둥번개"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-bolt"/></svg>천둥</button><button data-w="snow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-snow"/></svg>눈</button><button data-w="fog" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#w-fog"/></svg>안개</button></div>
+      <div class="src"><span id="u-src"></span><button id="b-cred" aria-controls="p-cred">소리 출처</button></div></div>
   </section>
-  <nav id="tools" class="glass" aria-label="보기 도구">
-    <button id="b-sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-off"/></svg><span>소리 켜기</span></button>
-    <button id="b-gyro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2" transform="rotate(14 12 12)"/><path d="M3.500 9.500c-.7 1.800-.7 3.700 0 5.500M20.500 9.500c.7 1.800.7 3.700 0 5.500"/></svg><span>기울이기</span></button>
-    <button id="b-center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="2.200"/></svg><span>정면</span></button>
-    <button id="b-bus"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.500" width="16" height="12.500" rx="2.500"/><path d="M4 12h16M12 4.500V12M7 17v2M17 17v2M7.500 14.500h.01M16.500 14.500h.01"/></svg><span>버스</span></button>
-    <button id="b-block"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4.200v7.600L12 20l-8-4.200V8.200zM4 8.200l8 4.200 8-4.200M12 12.400V20"/></svg><span>디오라마</span></button>
-    <button id="b-me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="3.200"/><path d="M5.500 20.500c.5-3.800 3-5.800 6.500-5.800s6 2 6.500 5.800M12 3.200v.01"/></svg><span>내 캐릭터</span></button>
-  </nav>
+  <div id="g-me" class="g" data-glass><button id="b-me" class="ask" aria-label="내 캐릭터 추가"><i data-i="add"></i><span>내 캐릭터 추가</span></button></div>
+  <div id="g-top" class="g" data-glass><button id="b-sound" aria-pressed="false" aria-label="소리 켜기" title="소리 켜기"><i data-i="mute"></i></button><button id="b-hide" aria-pressed="false" aria-label="버튼 감추기" title="버튼 감추기"><i data-i="eye"></i></button></div>
+  <div id="g-moment" class="g" data-glass><button id="b-moment" aria-haspopup="menu" aria-label="순간 담기와 사진첩" title="순간 담기와 사진첩"><i data-i="camera"></i></button></div>
+  <div id="g-strip" class="g wait" data-glass hidden><div id="strip" tabindex="0" role="slider" aria-label="골목 좌우로 보기" aria-valuemin="0" aria-valuemax="100"><canvas width="600" height="104"></canvas><i></i></div></div>
+  <div id="g-view" class="g" data-glass><button id="b-center" class="gone" aria-label="정면으로" title="정면으로"><i data-i="center"></i></button><button id="b-gyro" hidden aria-label="폰을 기울여 보기" title="폰을 기울여 보기"><i data-i="tilt"></i></button><button id="b-block" aria-label="디오라마로 보기" title="디오라마로 보기"><i data-i="cube"></i></button></div>
 </div>
-<div id="me-name" class="glass" role="status"></div>
-<dialog id="p-cred" class="glass" aria-labelledby="h-cred"><h2 id="h-cred">소리 출처</h2><p>공유마당에서 받은 녹음을 자르고 음량을 맞춰 썼습니다. 나머지 소리는 브라우저에서 만듭니다.</p><ul><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13372186&amp;menuNo=200020" target="_blank" rel="noopener">한옥마을_버스정류장</a> JICA, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287532&amp;menuNo=200020" target="_blank" rel="noopener">교통_도로_광장시장앞_저녁_공간음</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287682&amp;menuNo=200020" target="_blank" rel="noopener">주거_골목길_오후_공간음_환풍기</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287523&amp;menuNo=200020" target="_blank" rel="noopener">교통_공구사골목_저녁_공간음</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13252849&amp;menuNo=200020" target="_blank" rel="noopener">골목 밤 앰비언스1</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13252850&amp;menuNo=200020" target="_blank" rel="noopener">골목 밤 앰비언스2</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220793&amp;menuNo=200020" target="_blank" rel="noopener">사거리 횡단보도에서 듣는 도시의 소음</a> 한국저작권위원회, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220792&amp;menuNo=200020" target="_blank" rel="noopener">비 내리는 횡단보도 앞</a> 한국저작권위원회, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287549&amp;menuNo=200020" target="_blank" rel="noopener">교통_전철역_플랫폼_공간음_소나기</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220768&amp;menuNo=200020" target="_blank" rel="noopener">뜨거운 무더위 속 매미 울음 소리</a> 한국저작권위원회, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220766&amp;menuNo=200020" target="_blank" rel="noopener">밤새 우는 귀뚜라미 소리</a> 한국저작권위원회, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287588&amp;menuNo=200020" target="_blank" rel="noopener">상업_편의점_실내_야간_공간음_01</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282228&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (945)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13253083&amp;menuNo=200020" target="_blank" rel="noopener">냉장고 문 열고 닫는2</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13281414&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (131)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13281413&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (130)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13281410&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (127)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282426&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (1143)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282367&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (1084)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13371929&amp;menuNo=200020" target="_blank" rel="noopener">가축_고양이_성묘 암컷이 애교를 부리며 내는 울음 소리</a> JICA, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287390&amp;menuNo=200020" target="_blank" rel="noopener">전통사물_비닐우산_펼치다_접다_천천히</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li></ul><button id="x-cred">닫기</button></dialog>
+<div id="me-name" data-glass role="status"></div>
+<dialog id="p-cred" class="win css-glass" aria-labelledby="h-cred"><h2 id="h-cred">소리 출처</h2><p>공유마당에서 받은 녹음을 자르고 음량을 맞춰 썼습니다. 나머지 소리는 브라우저에서 만듭니다.</p><ul><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13372186&amp;menuNo=200020" target="_blank" rel="noopener">한옥마을_버스정류장</a> JICA, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287532&amp;menuNo=200020" target="_blank" rel="noopener">교통_도로_광장시장앞_저녁_공간음</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287682&amp;menuNo=200020" target="_blank" rel="noopener">주거_골목길_오후_공간음_환풍기</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287523&amp;menuNo=200020" target="_blank" rel="noopener">교통_공구사골목_저녁_공간음</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13252849&amp;menuNo=200020" target="_blank" rel="noopener">골목 밤 앰비언스1</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13252850&amp;menuNo=200020" target="_blank" rel="noopener">골목 밤 앰비언스2</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220793&amp;menuNo=200020" target="_blank" rel="noopener">사거리 횡단보도에서 듣는 도시의 소음</a> 한국저작권위원회, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220792&amp;menuNo=200020" target="_blank" rel="noopener">비 내리는 횡단보도 앞</a> 한국저작권위원회, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287549&amp;menuNo=200020" target="_blank" rel="noopener">교통_전철역_플랫폼_공간음_소나기</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220768&amp;menuNo=200020" target="_blank" rel="noopener">뜨거운 무더위 속 매미 울음 소리</a> 한국저작권위원회, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13220766&amp;menuNo=200020" target="_blank" rel="noopener">밤새 우는 귀뚜라미 소리</a> 한국저작권위원회, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287588&amp;menuNo=200020" target="_blank" rel="noopener">상업_편의점_실내_야간_공간음_01</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282228&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (945)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13253083&amp;menuNo=200020" target="_blank" rel="noopener">냉장고 문 열고 닫는2</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13281414&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (131)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13281413&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (130)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13281410&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (127)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282426&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (1143)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13282367&amp;menuNo=200020" target="_blank" rel="noopener">K드라마 효과음 (1084)</a> 김용배, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13371929&amp;menuNo=200020" target="_blank" rel="noopener">가축_고양이_성묘 암컷이 애교를 부리며 내는 울음 소리</a> JICA, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li><li><a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287390&amp;menuNo=200020" target="_blank" rel="noopener">전통사물_비닐우산_펼치다_접다_천천히</a> (재)전주정보문화산업진흥원, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01" target="_blank" rel="noopener">공공누리 1유형</a></li></ul><button id="x-cred">닫기</button></dialog>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
 <script type="module">
 // meshoptimizer decoder (MIT), Arseny Kapoulkine
@@ -331,7 +277,7 @@ try{
 }catch(e){console.error(e);bar.classList.add('stop');$('l-text').textContent=e.message==='file:'?'이 장면은 웹 주소로 열어야 보입니다. 파일을 바로 열면 그림을 읽지 못합니다.':'장면을 열지 못했습니다. 새로고침하거나 다른 브라우저에서 열어 주세요.'}
 
 async function start(scene_,pre){
-const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE;THREE.ColorManagement.enabled=false;
+const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE,{glass,menu,strip,svg}=await import('./ui/ui.js?v=1'),ALBUM=()=>import('./ui/album.js?v=1');window.UI={menu};THREE.ColorManagement.enabled=false;
 const canvas=$('c'),R=new THREE.WebGLRenderer({canvas,antialias:false});R.outputColorSpace=THREE.LinearSRGBColorSpace;
 const DPR=Math.min(devicePixelRatio,2);R.setPixelRatio(DPR);R.autoClear=true;
 const scene=new THREE.Scene(),world=new THREE.Group();scene.add(world);world.rotation.x=13*Math.PI/180;world.position.set(0,0,-3.2);world.updateMatrixWorld();
@@ -1756,7 +1702,7 @@ const soft=(v,m)=>m*Math.tanh(v/m),aim=(x,y)=>{goal.x=soft(x,10);goal.y=soft(y,5
 let touched=false,gyro=false,q0=null,lastQ=null;const drag={on:false,x:0,y:0,ox:0,oy:0},manual={x:0,y:0};
 const lean={x:0,y:0},both=()=>{touched=true;aim(lean.x+manual.x,lean.y+manual.y)};
 const setManual=(x,y)=>{manual.x=Math.max(-10,Math.min(10,x));manual.y=Math.max(-6,Math.min(6,y));both()};
-canvas.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(e.key===' '||e.key==='Enter'){e.preventDefault();showUI(!uiOn)}if(e.key==='+'||e.key==='='||e.key==='-'){const p={x:vw/2,y:vh/2};wheelZ(p,want.z<1&&e.key!=='-'?1:want.z*(e.key==='-'?.8:1.25))}if(d){e.preventDefault();if(want.z<1){yaw.goal=Math.max(-52,Math.min(52,yaw.goal+d[0]*6));tilt.goal=Math.max(16,Math.min(58,tilt.goal+d[1]*4));return};setManual(manual.x+d[0],manual.y+d[1])}});
+canvas.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(e.key===' '||e.key==='Enter'){e.preventDefault();hideUI(uiOn)}if(e.key==='+'||e.key==='='||e.key==='-'){const p={x:vw/2,y:vh/2};wheelZ(p,want.z<1&&e.key!=='-'?1:want.z*(e.key==='-'?.8:1.25))}if(d){e.preventDefault();if(want.z<1){yaw.goal=Math.max(-52,Math.min(52,yaw.goal+d[0]*6));tilt.goal=Math.max(16,Math.min(58,tilt.goal+d[1]*4));return};setManual(manual.x+d[0],manual.y+d[1])}});
 const note=s=>{$('note').textContent=s;$('note').hidden=!s};
 // one finger turns the model, two fingers slide along the street, a pinch goes closer
 const near={x:0,y:0,z:1},want={x:0,y:0,z:1},ZMAX=4.6,ZMIN=.45,SLIDE=.8,SINK=.394,GX=1-SLIDE*SINK;
@@ -1765,20 +1711,24 @@ function keep(){const f=frameNow();want.z=Math.max(ZMIN,Math.min(ZMAX,want.z));i
 // the spot under (a) stays under the fingers when they arrive at (b)
 function grip(a,b,z1){const f=frameNow(),z0=Math.max(1,want.z);z1=Math.max(ZMIN,Math.min(ZMAX,z1));if(z1<1){want.z=z1;keep();touched=true;hint(false);return}const ox=a.x/vw-.5,oy=.5-a.y/vh,px=b.x/vw-.5,py=.5-b.y/vh;
   want.x+=(ox*f.w/z0-px*f.w/z1)/GX;want.y+=oy*f.h/z0-py*f.h/z1;want.z=z1;keep();touched=true;hint(false)}
-const hint=on=>{let own=false;try{own=!!localStorage.getItem('my-character')||/^#me=/.test(location.hash)}catch{}if(on)note(own?'거리나 가게를 누르면 내 캐릭터가 갑니다. 메뉴는 하늘을 누르세요.':matchMedia('(pointer:coarse)').matches?'한 번 터치하면 메뉴, 오므리면 디오라마, 벌리면 확대':'한 번 클릭하면 메뉴, 드래그는 각도, 휠은 확대와 디오라마');else if(hint.on)note('');hint.on=on};
-const fingers=new Map();let pair=null,tap={t:0,x:0,y:0},moved=0;
+const slides=()=>frameNow().w/2/Math.max(1,want.z)<12.6;
+const hint=on=>{let own=false;try{own=!!localStorage.getItem('my-character')||/^#me=/.test(location.hash)}catch{}if(on)note(own&&ME.on?'거리나 가게를 누르면 내 캐릭터가 갑니다':matchMedia('(pointer:coarse)').matches?(slides()?'옆으로 밀면 골목이 이어집니다':'벌리면 가까이, 오므리면 디오라마'):'드래그하면 둘러보고, 휠을 굴리면 가까이 봅니다');else if(hint.on)note('');hint.on=on};
+const glide={v:0,t:0};const fingers=new Map();let pair=null,tap={t:0,x:0,y:0},moved=0;
 const both2=()=>{const[a,b]=[...fingers.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y))}};
 const rest=()=>{const f=[...fingers.values()][0];pair=fingers.size>1?both2():null;if(pair)pair.k=want.z/pair.d;if(f&&fingers.size===1)Object.assign(drag,{on:true,x:f.x,y:f.y,ox:manual.x,oy:manual.y});else drag.on=false};
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 for(const n of['gesturestart','gesturechange'])canvas.addEventListener(n,e=>e.preventDefault());
-canvas.addEventListener('pointerdown',e=>{fingers.set(e.pointerId,{x:e.clientX,y:e.clientY,slide:e.button>0||e.shiftKey});if(fingers.size===1)moved=0;else moved=99;try{canvas.setPointerCapture(e.pointerId)}catch{}rest()});
+canvas.addEventListener('pointerdown',e=>{glide.v=0;glide.t=performance.now();fingers.set(e.pointerId,{x:e.clientX,y:e.clientY,slide:e.button>0||e.shiftKey});if(fingers.size===1)moved=0;else moved=99;try{canvas.setPointerCapture(e.pointerId)}catch{}rest()});
 canvas.addEventListener('pointermove',e=>{const f=fingers.get(e.pointerId);if(!f)return;const a={x:f.x,y:f.y};f.x=e.clientX;f.y=e.clientY;moved+=Math.hypot(f.x-a.x,f.y-a.y);
   if(fingers.size>1){const p=both2();p.k=pair.k;grip(pair,p,p.k*p.d);pair=p;return}
   if(f.slide){grip(a,f,want.z);return}
-  if(moved<4)return;hint(false);touched=true;if(want.z<1){yaw.goal=Math.max(-52,Math.min(52,yaw.goal+(f.x-a.x)*.22));tilt.goal=Math.max(16,Math.min(58,tilt.goal+(f.y-a.y)*.14));return}const k=16/Math.min(vw,600);setManual(drag.ox-(f.x-drag.x)*k,drag.oy+(f.y-drag.y)*k)});
-for(const n of['pointerup','pointercancel'])canvas.addEventListener(n,e=>{if(!fingers.delete(e.pointerId))return;rest();
+  if(moved<4)return;hint(false);touched=true;
+  // on a narrow screen one finger slides along the street, up and down still changes the height of the eye
+  if(e.pointerType==='touch'&&want.z>=1&&slides()){const t=performance.now(),x0=want.x;if(want.z>1.3)grip(a,f,want.z);else{grip({x:a.x,y:0},{x:f.x,y:0},want.z);setManual(manual.x,manual.y+(f.y-a.y)*16/Math.min(vw,600))}glide.v=glide.v*.6+.4*(want.x-x0)/Math.max(.004,(t-glide.t)/1000);glide.t=t;return}
+  if(want.z<1){yaw.goal=Math.max(-52,Math.min(52,yaw.goal+(f.x-a.x)*.22));tilt.goal=Math.max(16,Math.min(58,tilt.goal+(f.y-a.y)*.14));return}const k=16/Math.min(vw,600);setManual(drag.ox-(f.x-drag.x)*k,drag.oy+(f.y-drag.y)*k)});
+for(const n of['pointerup','pointercancel'])canvas.addEventListener(n,e=>{if(!fingers.delete(e.pointerId))return;rest();if(performance.now()-glide.t>90||fingers.size)glide.v=0;
   if(n==='pointerup'&&!fingers.size&&moved<8){const p={x:e.clientX,y:e.clientY},t=performance.now();clearTimeout(tap.id);
-    if(t-tap.t<300&&Math.hypot(p.x-tap.x,p.y-tap.y)<30){grip(p,p,want.z<1?1:want.z>1.3?1:2.2);tap.t=0}else if(ME.hit(p)){ME.say();tap={t,...p,id:0}}else{tap={t,...p,id:setTimeout(()=>{hint(false);if(!ME.tap(p))showUI(!uiOn)},300)}}}});
+    if(t-tap.t<300&&Math.hypot(p.x-tap.x,p.y-tap.y)<30){grip(p,p,want.z<1?1:want.z>1.3?1:2.2);tap.t=0}else tap={t,...p,id:setTimeout(()=>{hint(false);if(ME.hit(p)){ME.say();ME.menu({at:p})}else ME.tap(p)},300)}}});
 let wh=0;const wheelZ=(p,z)=>{fingers.set(-1,{x:p.x,y:p.y});clearTimeout(wh);wh=setTimeout(()=>fingers.delete(-1),260);grip(p,p,z)};
 canvas.addEventListener('wheel',e=>{e.preventDefault();const p={x:e.clientX,y:e.clientY},u=e.deltaMode?16:1;if(!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY))grip(p,{x:p.x-e.deltaX*u,y:p.y},want.z);else wheelZ(p,want.z*Math.exp(-e.deltaY*u*(e.ctrlKey?.012:.0018)))},{passive:false});
 const rad=Math.PI/180,q=new Quaternion(),eu=new Euler(),rel=new Quaternion();
@@ -1805,7 +1755,7 @@ $('b-gyro').onclick=async()=>{
   setTimeout(()=>{if(!gyro)note(OPEN)},1500)};
 let permsReady=null;const stateOf=async p=>{try{return await p.state('motion')}catch{return null}};
 window.claude?.use?.('permissions').then(p=>{permsReady=p}).catch(()=>{});
-$('b-center').onclick=recentre;
+$('b-center').onclick=()=>{glide.v=0;recentre()};$('b-gyro').hidden=!matchMedia('(pointer:coarse)').matches;
 
 
 // ---------- lens: shallow focus and bloom, as when a small model is photographed ----------
@@ -1828,6 +1778,7 @@ const pOut=pass(`vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)
 vec3 tone(vec3 x){x*=1.18;float m=max(x.r,max(x.g,x.b))+1e-4;vec3 q=mix(aces(x),x/m*aces(vec3(m)).r,.42);return mix(vec3(dot(q,vec3(.3,.59,.11))),q,.93);}
 void main(){vec3 c=mist(texture2D(tC,v).rgb,viewZ(v));vec4 d=vec4(0.);for(int i=0;i<4;i++)d+=texture2D(tD,v+(vec2(mod(float(i),2.),floor(float(i)*.5))-.5)*uPx*1.7)*.25;c=mix(c,d.rgb,smoothstep(.015,.09,d.a)*uBk);
  c+=texture2D(tB,v).rgb*uBl;c=pow(tone(c),vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.28);vec2 q=v-.5;c*=1.-dot(q,q)*.42;c+=(texture2D(tN,gl_FragCoord.xy/uDpr/256.).r-.5)*.03;gl_FragColor=vec4(c,1.);}`);
+const GLASS=glass({THREE,R,src:rtS});
 function run(m,t){quad.material=m;R.setRenderTarget(t);R.render(qs,qc)}
 
 // ---------- what falls: streaks of rain, flakes of snow ----------
@@ -1986,7 +1937,7 @@ function fit(){vw=innerWidth;vh=innerHeight;R.setSize(vw,vh,false);const a=vw/vh
 let LV=0,ratio=DPR;const LEVEL=[[2,4],[1.5,4],[1.25,2],[1,2]];
 function level(n){n=Math.max(0,Math.min(3,n));LV=n;const[r,s]=LEVEL[n];ratio=Math.min(DPR,r);R.setPixelRatio(ratio);if(main.samples!==s){main.samples=s;main.dispose()}pu.uBk.value=n>2?0:1;pu.uDpr.value=ratio;for(const f of THIN)f(n>1?.55:1);fit()}
 const RAF=[],LATE_=[];let hz=16.7,liveT=0,drawn=0;
-const lively=t=>{if(fingers.size||goal2||Math.abs(want.z-near.z)>.004||Math.hypot(want.x-near.x,want.y-near.y)>.01||touched&&Math.hypot(goal.x-eye.x,goal.y-eye.y)>.12||want.z<1&&Math.hypot(yaw.goal-yaw.v,tilt.goal-tilt.v)>.1)liveT=t+400;return t<liveT};
+const lively=t=>{if(fingers.size||t<uiLive||Math.abs(glide.v)>.05||goal2||Math.abs(want.z-near.z)>.004||Math.hypot(want.x-near.x,want.y-near.y)>.01||touched&&Math.hypot(goal.x-eye.x,goal.y-eye.y)>.12||want.z<1&&Math.hypot(yaw.goal-yaw.v,tilt.goal-tilt.v)>.1)liveT=t+400;return t<liveT};
 // true when this refresh of the screen should get a new picture
 function due(t,ms){if(ms>0&&ms<200){RAF.push(ms);if(RAF.length>=40){hz=RAF.sort((a,b)=>a-b)[10];RAF.length=0}}
   // time since the last picture, not a count of refreshes, so that the pace stays even on 60, 75, 120 and 144 Hz screens
@@ -1995,13 +1946,31 @@ function pace(ms){if(FIXED!==null||LV>2||performance.now()<calmFrom)return;if(ms
 let calmFrom=performance.now()+3000;
 const FIXED=(q=>q===null?null:Math.max(0,Math.min(3,+q||0)))(new URLSearchParams(location.search).get('light'));
 let clock=60,blockB=0;const yaw={v:0,goal:0},tilt={v:32,goal:32},T0=new Matrix4(),v3=new Vector3();
-// ---------- one tap shows the time, the weather and the buttons; another tap hides them ----------
-const ui=$('ui');let uiOn=false,uiT=0;const showUI=(on,s=0)=>{uiOn=on;ui.classList.toggle('on',on);ui.inert=!on;clearTimeout(uiT);if(!on)shut();if(on&&s)uiT=setTimeout(()=>showUI(false),s*1000)};
-const jump=()=>{const n=Math.floor(clock/T),t=clock-n*T;if(t>6&&t<27)return;clock=(t<=6?n:n+1)*T+6;now=clock};
-$('b-bus').onclick=()=>{jump();if(want.z<1)return;grip({x:vw/2,y:vh/2},{x:vw/2,y:vh/2},1)};
-$('b-block').onclick=()=>{touched=true;hint(false);want.z=want.z<1?1:ZMIN;want.x=want.y=0};
+// ---------- the controls: always there in the corners; the eye puts them away and brings them back ----------
+const ui=$('ui');let uiOn=true,uiLive=0,frozen=false;const wake=(ms=700)=>{uiLive=performance.now()+ms};
+const label_=(b,ic,label)=>{if(b.title===label)return;b.title=label;b.setAttribute('aria-label',label);b.querySelector('i').innerHTML=svg(ic)};
+const hideUI=on=>{uiOn=!on;ui.classList.toggle('off',on);shut();note('');wake();$('b-hide').setAttribute('aria-pressed',on);label_($('b-hide'),on?'noeye':'eye',on?'버튼 다시 보기':'버튼 감추기')};$('b-hide').onclick=()=>hideUI(uiOn);
+for(const n of['pointerdown','pointerup','click','keydown','transitionstart'])document.addEventListener(n,()=>wake(),{passive:true});
+$('b-block').onclick=()=>{touched=true;hint(false);glide.v=0;want.z=want.z<1?1:ZMIN;want.x=want.y=0};
 $('b-center').addEventListener('click',()=>{yaw.goal=0;tilt.goal=32});
-setInterval(()=>{const s=$('b-block').querySelector('span'),t=want.z<1?'거리로':'디오라마';if(s.textContent!==t)s.textContent=t},250);
+// the street as a strip: painted from the scene itself now and then, never kept
+const SW=13.2,STRIP=strip({W:SW,move:x=>{hint(false);touched=true;glide.v=0;want.x=x;keep()}});let stripT=0,stripDue=0;
+const paintStrip=()=>{if(blockB>0||goal2||fingers.size||busy&&!$('g-strip').classList.contains('wait')||Math.abs(glide.v)>.05||Math.hypot(want.x-near.x,(goal.x-eye.x)*.3)>.4)return;const k=[BASE,{...near},{...want},{...eye},{...goal}];BASE=[-SW,SW,3.05,7.6];Object.assign(near,{x:0,y:0,z:1});Object.assign(want,near);eye.x=eye.y=0;goal.x=goal.y=0;
+  try{plainPicture=true;draw(0);const c=STRIP.canvas;c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);stripDue=performance.now()+(busy?6000:240000);$('g-strip').classList.remove('wait')}finally{plainPicture=false;BASE=k[0];Object.assign(near,k[1]);Object.assign(want,k[2]);Object.assign(eye,k[3]);Object.assign(goal,k[4]);draw(0)}};
+let plainPicture=false;
+setInterval(()=>{label_($('b-block'),want.z<1?'street':'cube',want.z<1?'거리로 돌아가기':'디오라마로 보기');const off=want.z>1.04||Math.abs(want.x)>.8||Math.abs(manual.x)>1.2||Math.abs(manual.y)>1.2||want.z<1&&(Math.abs(yaw.goal)>4||Math.abs(tilt.goal-32)>4);if($('b-center').classList.contains('gone')===off){$('b-center').classList.toggle('gone',!off);$('b-center').tabIndex=off?0:-1;wake()}
+  ui.classList.toggle('block',want.z<1);{const c=want.z>1.3;if(ui.classList.contains('close')!==c){ui.classList.toggle('close',c);wake()}}
+  STRIP.show(want.z>=1&&slides());if(goal2)stripDue=0;if(STRIP.on&&uiOn&&!frozen&&!ME.busy&&performance.now()>stripDue)paintStrip()},250);
+// ---------- moments: the street as it looks now, kept in the album on this device ----------
+const picture=()=>{plainPicture=true;try{draw(0);const c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;c.getContext('2d').drawImage(canvas,0,0);return c}finally{plainPicture=false;draw(0)}};
+const moment=async()=>{if(frozen||ME.busy)return;hint(false);const c=picture(),t=Date.now(),{keep}=await ALBUM(),fl=document.createElement('div');fl.className='flash';document.body.append(fl);setTimeout(()=>fl.remove(),600);
+  const m={t,h:cur.h,preview:pick.h!==null||!!pick.w||!!pick.s,day:$('u-day').textContent.replace(/,? 오[전후]$/,''),time:$('b-card').dataset.time,sky:[$('u-temp').textContent,$('u-sky').textContent].filter(Boolean).join(' '),me:ME.on&&ME.look?.name||''};
+  if(!calm&&uiOn){c.className='fly';document.body.append(c);const r=$('b-moment').getBoundingClientRect(),s=Math.min(vw,vh)/44;c.style.cssText=`width:${vw}px;height:${vh}px`;c.animate([{transform:'none',opacity:1},{transform:'translate('+vw*.09+'px,'+vh*.09+'px) scale(.82)',opacity:1,offset:.3,easing:'cubic-bezier(.5,0,.2,1)'},{transform:`translate(${r.x+4}px,${r.y+4}px) scale(${44/vw},${44/vh})`,opacity:.6}],{duration:780}).onfinish=()=>c.remove()}
+  try{const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('blob')),'image/jpeg',.92));await keep({...m,blob});say_('순간을 담았습니다')}catch(e){console.warn(e);say_('순간을 담지 못했습니다. 비공개 창이라면 일반 창에서 열어 주세요.')}};
+let sayT=0;const say_=s=>{clearTimeout(sayT);note(s);sayT=setTimeout(()=>note(''),2600)};
+const album=async()=>{if(frozen)return;frozen=true;try{const{open}=await ALBUM();await open({capture:()=>setTimeout(moment,60),closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('사진첩을 열지 못했습니다. 다시 눌러 주세요.')}};
+const MOMENTS=()=>[{icon:'camera',label:'지금 순간 담기',go:moment},{icon:'album',label:'담은 순간 보기',go:album}];
+$('b-moment').onclick=()=>menu({by:$('b-moment'),title:'순간',items:MOMENTS()});ALBUM().then(a=>a.badge()).catch(()=>{});
 // ---------- small sounds with a place of their own: the closer one looks, the better they are heard ----------
 // The ear stands where the view is centred. From far away everything is faint and dull; zoom in and what is there comes forward.
 const earAt=(e,x,z)=>{const zoom=e.zoom||1,back=zoom<1?12+16*(1-zoom):12/Math.pow(zoom,1.35),d=Math.hypot(x-e.x,(z-e.z)*.8,back);return Math.min(2.1,Math.pow(6/d,1.25+.35*Math.max(0,zoom-1)))};
@@ -2180,7 +2149,7 @@ let AC=null,scape=null,loud=false,earT=0;const foot0=new Map();
 const heard=dt=>{const h=cur.h,q=hourState(h),feet=[];for(const a of agents){const o=foot0.get(a.n),g=o&&a.on?Math.hypot(a.x-o[0],a.z-o[1]):0;foot0.set(a.n,[a.x,a.z]);if(a.on&&a.mv&&g>0&&g<.6)feet.push({n:a.n,x:a.x,z:a.z,go:g})}
   return{ex:0,ear:EARP,near:closeBy(),h,door:doorO,doorX:DX,zoom:near.z,day:cl01(1.15-q.lamp),dawn:Math.max(0,1-Math.abs(h-SUN.up-.4)/1.3),dark:cl01((q.lamp-.8)*6)*(h<U_-.2||h>W_+.3?1:0),cloud:cur.cloud,sea:cur.sea,booms:FW.booms.splice(0),bolts:STORM.said.splice(0),storm:cur.storm,birds:BIRDS.on,rain:cur.rain,snow:cur.snow,fog:cur.fog,bus:{on:bus.visible,x:bus.position.x,t:busT},bike:{on:bike.visible,x:bike.position.x},cars:Object.fromEntries(['v1','v2','v3'].map(k=>{let b=null;for(const c of Object.values(CARS5))if((c.kind===k||k==='v2'&&c.big)&&c.on&&(!b||Math.abs(c.position.x-near.x)<Math.abs(b.position.x-near.x)))b=c;return[k,{on:!!b,x:b?b.position.x:60}]})),feet}};
 function listen(dt,ex){if(!loud||!scape)return;earT+=dt;if(earT<.1)return;earT=0;const s=heard();s.ex=ex*.5+near.x;try{scape.follow(s)}catch(e){console.warn(e)}}
-const showSound=()=>{const b=$('b-sound');b.setAttribute('aria-pressed',loud);b.querySelector('use').setAttribute('href',loud?'#i-on':'#i-off');b.querySelector('span').textContent=loud?'소리 끄기':'소리 켜기'};
+const showSound=()=>{const b=$('b-sound');b.setAttribute('aria-pressed',loud);label_(b,loud?'on':'mute',loud?'소리 끄기':'소리 켜기')};
 $('b-sound').onclick=async()=>{try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();scape=soundscape(AC)}loud=!loud;showSound();if(loud){if(navigator.audioSession)navigator.audioSession.type='playback';await AC.resume();scape.on(true)}else{scape.on(false);setTimeout(()=>{if(!loud)AC.suspend()},700)}}catch(e){console.warn(e);loud=false;showSound();note('이 브라우저에서는 소리를 켤 수 없습니다')}};
 document.addEventListener('visibilitychange',()=>{if(!AC||!loud)return;document.hidden?AC.suspend():AC.resume()});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -2213,26 +2182,26 @@ const fmt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'numeric',
 const clockText=h=>{const m=Math.round(h*60)%1440,H=Math.floor(m/60);return`${H<12?'오전':'오후'} ${H%12||12}:${String(m%60).padStart(2,'0')}`};
 const icon=(e,i)=>{const n='#w-'+i;if(e.dataset.i!==n){e.dataset.i=n;e.innerHTML=`<use href="${n}"/>`}};
 function tell(){const h=wish().h,sn=sunIn(seaPick()),dark=h<sn.up||h>sn.down,s=pick.w?SAY[pick.w]:away()?SAY.clear:[realSky()[1],realSky()[2]],ic=dark&&s[1]==='sun'?'moon':s[1];
-  $('u-day').textContent=(pick.s?SEASAY[pick.s]+' ':'')+(pick.h===null&&!pick.s?day.format(new Date()):'미리 보기');$('u-time').textContent=pick.h===null?fmt.format(new Date()):clockText(pick.h);icon($('t-icon'),dark?'moon':'sun');icon($('u-icon'),ic);
-  const own=pick.w||away();$('u-temp').textContent=own?s[0]:`${Math.round(real.temp)}°`;$('u-sky').textContent=own?'미리 보기':'서울 '+s[0];$('u-src').textContent=own?'':real.live?'Open-Meteo':'예시 날씨';
+  const[ap,ck]=(pick.h===null?fmt.format(new Date()):clockText(pick.h)).split(' '),nowish=pick.h===null&&!pick.s;$('u-day').textContent=(nowish?day.format(new Date()):[pick.s?SEASAY[pick.s]:'','미리 보기'].filter(Boolean).join(' '))+(nowish?' ':', ')+ap;if($('u-time').textContent!==ck){$('u-time').textContent=ck;wake(300)}$('b-card').dataset.time=ap+' '+ck;icon($('u-icon'),ic);
+  const own=pick.w||away();$('u-temp').textContent=own?'':`${Math.round(real.temp)}°`.replace('-','−');$('u-sky').textContent=s[0]+(own||real.live?'':' (예시)');$('u-src').textContent=real.live?'날씨: Open-Meteo':'날씨를 받지 못해 예시를 보여 줍니다';
   for(const b of document.querySelectorAll('[data-h]'))b.setAttribute('aria-pressed',b.dataset.h==='now'?pick.h===null:pick.h!==null&&Math.abs(HOURS[b.dataset.h][1]-pick.h)<.02);
   for(const b of document.querySelectorAll('[data-w]'))b.setAttribute('aria-pressed',b.dataset.w==='now'?!own:(pick.w||(away()?'clear':''))===b.dataset.w);
   for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',b.dataset.s==='now'?!pick.s:pick.s===b.dataset.s);
   if(document.activeElement!==$('u-range')||pick.h===null)$('u-range').value=h;$('u-range').setAttribute('aria-valuetext',clockText(h));$('b-now').hidden=pick.h===null&&!pick.w&&!pick.s}
-const pane=()=>{open_=open_?'':'all';$('p-all').hidden=$('b-cred').hidden=!open_;$('b-card').setAttribute('aria-expanded',!!open_);clearTimeout(uiT);hold(!!open_)};
+const pane=()=>{open_=open_?'':'all';$('p-all').hidden=!open_;$('b-card').setAttribute('aria-expanded',!!open_);wake();if(open_)note('');hold(!!open_)};
 $('b-card').onclick=pane;
-$('b-cred').onclick=()=>{$('p-cred').showModal();clearTimeout(uiT)};$('x-cred').onclick=()=>$('p-cred').close();
-$('p-all').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{h,s:q,w}=b.dataset;if(h){pick.k=h==='now'?null:h;pick.h=h==='now'?null:HOURS[h][1]}else if(q){pick.s=q==='now'?null:q;hoursOf()}else if(w)pick.w=w==='now'?null:w;move();tell()});
+$('b-cred').onclick=()=>$('p-cred').showModal();$('x-cred').onclick=()=>$('p-cred').close();
+$('p-all').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id)return;const{h,s:q,w}=b.dataset;if(h){pick.k=h==='now'?null:h;pick.h=h==='now'?null:HOURS[h][1]}else if(q){pick.s=q==='now'?null:q;hoursOf()}else if(w)pick.w=w==='now'?null:w;move();tell()});
 $('b-now').onclick=()=>{pick.h=pick.w=pick.s=pick.k=null;hoursOf();move();tell()};
 $('u-range').addEventListener('input',e=>{pick.h=+e.target.value;pick.k=null;goal2={from:{...cur,sun:{...SUN}},d:((pick.h-cur.h+36)%24)-12,w:wish(),t:0,len:.12};tell()});
-ui.addEventListener('pointerdown',()=>clearTimeout(uiT));
+canvas.addEventListener('pointerdown',()=>shut());
 const shut=()=>{if(open_)pane()};
-tell();setInterval(()=>{if(uiOn)tell()},5000);
+tell();setInterval(()=>{if(uiOn)tell()},2000);
 const ask=()=>askWeather().then(ok=>{if(ok){tell();if(!pick.w)move()}});
 if(location.hash!=='#test'){ask();setInterval(ask,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tell();if(pick.h===null)move()}})}
 
 // ---------- the own character: made in me/maker.js, kept on this device, dropped in at its place in front of the shop. A small light floats over its head; a tap shows the name ----------
-const ME=(()=>{const KEY='my-character',H0=5.6,FALL=1.15;let S=null,p=null,a=null,turn=0,fade=1,down=-1,said=-9,wide=0,tall=2,busy=false;const tag=$('me-name'),v=new Vector3(),w_=new Vector3(),seen={get value(){return CROWD.value*fade}};
+const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=null,p=null,a=null,turn=0,fade=1,down=-1,said=-9,wide=0,tall=2,busy=false;const tag=$('me-name'),v=new Vector3(),w_=new Vector3(),seen={get value(){return CROWD.value*fade}};
   const glow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),seaMat('uniform float s,al;void main(){v=uv*2.-1.;vR=al;vN=vec3(0.,0.,1.);vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.);vP=(uInv*modelMatrix*vec4(0.,0.,0.,1.)).xyz;c.xy+=position.xy*s;gl_Position=projectionMatrix*c;}','void main(){trim();float d=length(v),core=smoothstep(.30,.20,d),halo=pow(max(0.,1.-d),2.2);gl_FragColor=vec4(mix(vec3(1.35,.74,.24),vec3(1.95,1.62,1.05),core),vR*max(core,halo*.62));}',{s:{value:.4},al:{value:0}},{transparent:true,depthWrite:false}));glow.renderOrder=10;glow.visible=false;glow.frustumCulled=false;world.add(glow);
   const store=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}};
   const away_=()=>{if(!p)return;const i=agents.indexOf(a);if(i>=0)agents.splice(i,1);for(const k in SPOT)if(SPOT[k]===a)delete SPOT[k];delete WALKERS.me;delete PEOPLE.me;delete IDLE.me;world.remove(p,p.cs);SHAPES.delete(DATA.people.me);p.body_.dispose();p.mat_.dispose();p=a=null;glow.visible=false};
@@ -2280,19 +2249,24 @@ const ME=(()=>{const KEY='my-character',H0=5.6,FALL=1.15;let S=null,p=null,a=nul
       const j=p.J[2];w_.set(j.x,p.top,j.z).applyMatrix4(p.B[2]);p.updateMatrix();w_.applyMatrix4(p.matrix);if(p.bro.visible)w_.y=Math.max(w_.y,p.position.y+p.bro.position.y+.76);const ppm=vh/Math.max(.1,WIN[3]-WIN[2]);glow.visible=true;glow.position.set(w_.x,w_.y+.235+(calm?0:.022*Math.sin(clock*1.7)),w_.z);glow.material.uniforms.s.value=Math.max(.40,25/ppm);glow.material.uniforms.al.value=seen.value*(calm?1:.93+.07*Math.sin(clock*2.3));
       const on=performance.now()-said<4200&&!!S.name;tag.classList.toggle('on',on);if(on||performance.now()-said<5000){const[x,y]=scr(glow.position.x,glow.position.y+.16,glow.position.z),w=tag.offsetWidth,h=tag.offsetHeight;tag.style.transform=`translate(${Math.max(8,Math.min(vw-w-8,x-w/2)).toFixed(1)}px,${Math.max(8,y-h-4).toFixed(1)}px)`}},
     hit(q){if(!it.on)return false;const[x0,y0]=scr(p.position.x,p.position.y,p.position.z),[x1,y1]=scr(glow.position.x,glow.position.y+.1,glow.position.z),h=Math.abs(y0-y1),r=Math.max(24,h*.26);return q.x>Math.min(x0,x1)-r&&q.x<Math.max(x0,x1)+r&&q.y>Math.min(y0,y1)-12&&q.y<Math.max(y0,y1)+12},
-    tap(q){if(!it.on||uiOn)return false;const t=under(q);if(!t)return false;send(t);return true},under,send,snap,
+    tap(q){if(!it.on)return false;const t=under(q);if(!t)return false;send(t);return true},under,send,snap,
     home(){if(!a)return;a.in_=null;a.free=undefined;a.y0=undefined;a.told=false;a.pace=a.o0.pace;if(p.held.mug)p.held.mug.on=false;for(const k in SPOT)if(SPOT[k]===a)delete SPOT[k];Object.assign(a,{x:ME_HOME[0],z:ME_HOME[1],r:ME_HOME[2],vx:0,vz:0,sp:0,on:true,list:[],i:0,wait:0,goal:null,act:null,here:true,first:false,jump:1,h0:now})},
     say(){said=performance.now()},
     // closer to its place, so that the landing can be seen
     see(){recentre();Object.assign(near,want);yaw.v=0;tilt.v=32;eye.x=goal.x=eye.y=goal.y=0;draw(0);const[x,y]=scr(ME_HOME[0],1,ME_HOME[1]);grip({x,y},{x:vw/2,y:vh*.56},vw<vh?2:1.7);Object.assign(near,want)},
-    async edit(){if(busy)return;busy=true;showUI(false);let m;try{m=await import('./me/maker.js')}catch(e){console.warn(e);busy=false;note('캐릭터 만들기를 열지 못했습니다. 다시 눌러 주세요.');setTimeout(()=>note(''),4000);return}
-      m.open({start:S,done:async o=>{if(!o){busy=false;canvas.focus({preventScroll:true});return}store(o);note('거리로 가는 중입니다');try{await put_(o,true);it.see()}catch(e){console.warn(e);note('캐릭터를 불러오지 못했습니다. 다시 열어 주세요.');setTimeout(()=>note(''),4000);busy=false;return}note('거리나 가게를 누르면 그곳으로 갑니다. 하늘을 누르면 메뉴가 나옵니다.');setTimeout(()=>note(''),7000);busy=false;canvas.focus({preventScroll:true})}})},
+    async edit(){if(busy)return;busy=true;shut();note('');let m;try{m=await import('./me/maker.js?v=2')}catch(e){console.warn(e);busy=false;note('캐릭터 만들기를 열지 못했습니다. 다시 눌러 주세요.');setTimeout(()=>note(''),4000);return}
+      m.open({start:S||saved,done:async o=>{if(!o){busy=false;canvas.focus({preventScroll:true});return}store(o);note('거리로 가는 중입니다');try{await put_(o,true);it.see()}catch(e){console.warn(e);note('캐릭터를 불러오지 못했습니다. 다시 열어 주세요.');setTimeout(()=>note(''),4000);busy=false;return}it.sync();note('거리나 가게를 누르면 그곳으로 갑니다');setTimeout(()=>note(''),7000);busy=false;canvas.focus({preventScroll:true})}})},
     async init(){let o=null;const h=location.hash.match(/^#me=([\w-]+)$/);const{clean}=await import('./me/look.js').catch(()=>({}));if(!clean)return;
       if(h)try{o=clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));store(o);history.replaceState(null,'',location.pathname+location.search)}catch(e){console.warn(e)}
       if(!o)try{const q=JSON.parse(localStorage.getItem(KEY));if(q)o=clean(q)}catch{}
-      if(!o&&window.MY_LOOK)o=clean(window.MY_LOOK);if(o&&!busy)put_(o,!!h).catch(e=>console.warn(e))}};
-  $('b-me').onclick=()=>it.edit();return it})();
-function draw(dt){clock+=dt;if(!touched&&!calm&&want.z>=1)aim(Math.sin(clock*.5)*3,Math.sin(clock*.37)*.7);
+      if(!o&&window.MY_LOOK)o=clean(window.MY_LOOK);saved=o;it.sync();if(o&&h&&!busy)it.call()},
+    // the street starts without it: the button calls it in, and is its menu from then on
+    async call(){if(busy||!saved)return;busy=true;note('거리로 가는 중입니다');try{await put_(saved,true);it.see();note('거리나 가게를 누르면 그곳으로 갑니다')}catch(e){console.warn(e);note('캐릭터를 불러오지 못했습니다. 다시 눌러 주세요.')}busy=false;it.sync();setTimeout(()=>note(''),6000)},
+    leave(){turn++;away_();tag.classList.remove('on');it.sync()},
+    sync(){if(p)saved=S;const b=$('b-me'),l=p?'내 캐릭터 메뉴':saved?(saved.name||'내 캐릭터')+' 부르기':'내 캐릭터 추가';b.classList.toggle('ask',!p);b.querySelector('span').textContent=l;b.setAttribute('aria-label',l);if(p)b.setAttribute('aria-haspopup','menu');else b.removeAttribute('aria-haspopup');b.querySelector('i').innerHTML=svg(p||saved?'person':'add');wake()},
+    menu(o){menu({...o,title:S?.name||'내 캐릭터',items:[{icon:'shirt',label:'모습 바꾸기',go:()=>it.edit()},...MOMENTS(),{icon:'home',label:'집에 들여보내기',go:()=>it.leave()}]})}};
+  $('b-me').onclick=()=>p?it.menu({by:$('b-me')}):saved?it.call():it.edit();return it})();
+function draw(dt){clock+=dt;if(glide.v&&dt&&!fingers.size){want.x+=glide.v*dt;glide.v*=Math.exp(-dt*4.2);if(Math.abs(glide.v)<.05)glide.v=0;keep()}if(!touched&&!calm&&want.z>=1)aim(Math.sin(clock*.5)*3,Math.sin(clock*.37)*.7);
   const k=1-Math.exp(-dt*9);eye.x+=(goal.x-eye.x)*k;eye.y+=(goal.y-eye.y)*k;const lx=Math.max(-LIM,Math.min(LIM,eye.x)),ey=Math.max(-2.2,Math.min(4.2,eye.y));
   for(const i of['x','y','z'])near[i]+=(want[i]-near[i])*(dt?1-Math.exp(-dt*(i==='z'&&want.z<1||near.z<1?5:14)):1);
   if(want.z<1&&!fingers.size&&dt)want.z=want.z<.72?ZMIN:1;
@@ -2311,11 +2285,11 @@ function draw(dt){clock+=dt;if(!touched&&!calm&&want.z>=1)aim(Math.sin(clock*.5)
   const m=MOON.go();skyU.uMo.value=L.moon*MOON.up;v3.set(m[0],m[1]-EYEY,-D).applyMatrix4(new Matrix4().extractRotation(INV));skyU.uMoon.value.x=v3.x/-v3.z;skyU.uMoon.value.y=v3.y/-v3.z;skyU.uTime.value=clock;WU.uNow.value=clock;if(!moonOn)skyU.uMoon.value.x=99;
   R.setRenderTarget(main);R.render(scene,cam);const info=[R.info.render.calls,R.info.render.triangles];
   run(pHalf,rtS);if(LV<3)run(pBlur,rtD);run(pBright,rtB);for(const q of[1,2.6]){pu.tI.value=rtB.texture;pu.uDir.value.set(q/rtB.width,0);run(pGauss,rtC);pu.tI.value=rtC.texture;pu.uDir.value.set(0,q/rtB.height);run(pGauss,rtB)}
-  run(pOut,null);return info}
-level(FIXED??((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=2?1:0));addEventListener('resize',fit);hint(true);setTimeout(()=>hint(false),7000);if(location.hash!=='#test')showUI(true,7);LOAD.step=1;showLoad();// the rest of the pictures; the finest ones of the shops only ahead of time where there is room for them
+  run(pOut,null);if(!plainPicture){if(STRIP.on)STRIP.at(WIN[0],WIN[1]);GLASS.draw(vw,vh,ex2)}return info}
+level(FIXED??((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=2?1:0));addEventListener('resize',fit);hint(true);setTimeout(()=>hint(false),7000);ui.inert=false;ui.classList.add('on');wake(1500);LOAD.step=1;showLoad();// the rest of the pictures; the finest ones of the shops only ahead of time where there is room for them
 const REST=(async()=>{await CARV.load().catch(e=>console.warn(e));for(const g of ALLP)await g.rest();if(!SMALL&&LV<2&&!navigator.connection?.saveData)await still0.close()})().catch(e=>console.warn(e));
 let last=performance.now(),tick=last;
-R.setAnimationLoop(t=>{const ms=t-tick;tick=t;if(ME.busy){last=t;return}if(!due(t,ms))return;pace(t-last);draw(Math.min(.05,(t-last)/1000));last=t;drawn++});
+R.setAnimationLoop(t=>{const ms=t-tick;tick=t;if(ME.busy||frozen){last=t;return}if(!due(t,ms))return;pace(t-last);draw(Math.min(.05,(t-last)/1000));last=t;drawn++});
 ME.init();
 window.speed=()=>({level:LV,ratio,hz:+hz.toFixed(1),drawn,t:performance.now(),lively:performance.now()<liveT});
 if(location.hash==='#test'){window.ME_=ME;window.heard=heard;window.soundscape=soundscape;window.finer=still0.finer;window.level=level;window.rest=()=>REST;window.K={R,scene,world,main,still0,run,pHalf,pBright,rtS,rtB,cam,draw,fit};window.sim=async(h,w,z)=>{await REST;pick.s=z||null;hoursOf();setSun(sunIn(seaPick()).up,sunIn(seaPick()).down);Object.assign(cur,{h},SKIES[w||'clear'],{sea:only(seaPick())});pick.h=h;pick.w=w||'clear';goal2=null;light(cur);await settle();while(busy)await busy;apply(blockB);tell()};window.tick=h=>{clock+=h;street(h)};window.walk=(a,b,s)=>{const o=[];street(0);while(clock<b){const h=1/15;clock+=h;street(h);const k=Math.floor(clock/s)!==Math.floor((clock-h)/s);if(clock<a)continue;const c=carAt(clock);for(const q of agents)if(q.on&&q.xr&&q.z>-7.4&&q.z<-2.6&&c!=='red')o.push('!! '+q.n+' on the road while cars go '+clock.toFixed(1));for(const n in CARS5){const v=CARS5[n];if(v.on&&Math.abs(v.position.x-4.75)<v.len/2+.8&&c==='red'&&footAt(clock).go)o.push('!! car '+n+' on the crossing '+clock.toFixed(1))}if(k)o.push(clock.toFixed(0)+' ('+(clock%T).toFixed(1)+') '+(footAt(clock).go?'GO ':'-- ')+c+' now-clock '+(now-clock).toFixed(1)+' | '+agents.filter(q=>q.xr&&q.on).map(q=>q.n+' '+q.x.toFixed(1)+','+q.z.toFixed(1)+(q.goal?'':' waits')).join('; ')+' | bus '+(bus.visible?bus.position.x.toFixed(1):'-')+' cars '+Object.values(CARS5).filter(c=>c.on&&Math.abs(c.position.x)<15).map(c=>c.position.x.toFixed(1)+(c.v<.2?'s':'')).join(' '))}return o};window.info=()=>({trees:TREES.kinds.map(k=>k.n),fl:skyU.uFl.value.toArray(),fw:LU.uFw.value.toArray(),cur:{...cur},pick:{...pick},pins:pins.length,busy:!!busy,open_,real:{...real},tex:R.info.memory.textures,stale:pics.filter(p=>p.on&&p.ver!==ver).length});window.goalNow=()=>({...goal});window.wantNow=()=>({...want,b:blockB,yaw:yaw.goal,tilt:tilt.goal});window.agentsNow=()=>agents.map(a=>[a.n,a.on,a.x,a.z]);R.setAnimationLoop(null);
