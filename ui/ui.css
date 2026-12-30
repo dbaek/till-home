@@ -24,7 +24,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* the hour, the day and the weather */
 #now{position:absolute;left:50%;transform:translateX(-50%);top:var(--t);display:grid;justify-items:center;gap:10px;width:min(calc(100vw - var(--l) - var(--r)),450px);transition:opacity .3s ease}
 #ui #b-card{display:flex;align-items:center;gap:14px;padding:0 4px;border-radius:18px;transition:transform .45s var(--ease);text-shadow:0 1px 3px rgba(8,8,24,.5),0 0 16px rgba(8,8,24,.45);font-variant-numeric:tabular-nums}#ui #b-card:active{transform:scale(1.03)}
-#u-side{display:grid;justify-items:end;gap:3px;font-size:19px;font-weight:620;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+#u-side{display:grid;justify-items:start;gap:3px;font-size:19px;font-weight:620;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
 #u-time{font-size:72px;font-weight:620;line-height:.92;letter-spacing:-.045em}
 #u-line{display:flex;align-items:center;gap:6px}#u-line svg{width:24px;height:24px;filter:drop-shadow(0 1px 3px rgba(8,8,24,.5))}
 #ui.close::before{background:linear-gradient(rgba(8,10,28,.62),rgba(8,10,28,.42) 45%,transparent)}
