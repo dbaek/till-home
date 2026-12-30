@@ -50,7 +50,7 @@ export function glass({THREE,R,src}){
  const panes=new THREE.Mesh(geo,mat('attribute vec4 box,par;varying vec4 vB,vQ;varying vec2 p;uniform vec2 uV;void main(){vB=box;vQ=par;p=position.xy;gl_Position=vec4(p/uV*2.-1.,0.,1.);}',
 `varying vec4 vB,vQ;varying vec2 p;
 float sd(vec2 q){vec2 a=abs(q)-vB.zw+vQ.x;return min(max(a.x,a.y),0.)+length(max(a,0.))-vQ.x;}
-void main(){vec2 q=p-vB.xy;float d=sd(q),A=vQ.y;float sh=.26*exp(-max(sd(q+vec2(0.,3.)),0.)*.17);
+void main(){vec2 q=p-vB.xy;float d=sd(q),A=vQ.y;float sh=.09*exp(-max(sd(q+vec2(0.,1.5)),0.)*.20);
  if(d>1.){gl_FragColor=vec4(0.,0.,.03,1.)*sh*A;gl_FragColor.rgb*=.5;return;}
  vec2 n=normalize(vec2(sd(q+vec2(.7,0.))-sd(q-vec2(.7,0.)),sd(q+vec2(0.,.7))-sd(q-vec2(0.,.7)))+1e-5);
  float bz=min(min(vB.z,vB.w)*.62,20.),e=clamp(-d/bz,0.,1.),b=pow(1.-e,2.4),pull=bz*1.55*b;

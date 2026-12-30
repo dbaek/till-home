@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c1a26">
-<link rel="stylesheet" href="ui/ui.css?v=3">
-<link rel="modulepreload" href="ui/ui.js?v=2">
+<link rel="stylesheet" href="ui/ui.css?v=4">
+<link rel="modulepreload" href="ui/ui.js?v=3">
 <style>
 *{--paper:#fbf0d9}
 *{box-sizing:border-box;min-width:0}
@@ -277,7 +277,7 @@ try{
 }catch(e){console.error(e);bar.classList.add('stop');$('l-text').textContent=e.message==='file:'?'이 장면은 웹 주소로 열어야 보입니다. 파일을 바로 열면 그림을 읽지 못합니다.':'장면을 열지 못했습니다. 새로고침하거나 다른 브라우저에서 열어 주세요.'}
 
 async function start(scene_,pre){
-const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE,{glass,menu,strip,svg}=await import('./ui/ui.js?v=2'),ALBUM=()=>import('./ui/album.js?v=2');window.UI={menu};THREE.ColorManagement.enabled=false;
+const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE,{glass,menu,strip,svg}=await import('./ui/ui.js?v=3'),ALBUM=()=>import('./ui/album.js?v=3');window.UI={menu};THREE.ColorManagement.enabled=false;
 const canvas=$('c'),R=new THREE.WebGLRenderer({canvas,antialias:false});R.outputColorSpace=THREE.LinearSRGBColorSpace;
 const DPR=Math.min(devicePixelRatio,2);R.setPixelRatio(DPR);R.autoClear=true;
 const scene=new THREE.Scene(),world=new THREE.Group();scene.add(world);world.rotation.x=13*Math.PI/180;world.position.set(0,0,-3.2);world.updateMatrixWorld();
@@ -2255,7 +2255,7 @@ const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=nu
     say(){said=performance.now()},
     // closer to its place, so that the landing can be seen
     see(){recentre();Object.assign(near,want);yaw.v=0;tilt.v=32;eye.x=goal.x=eye.y=goal.y=0;draw(0);const[x,y]=scr(ME_HOME[0],1,ME_HOME[1]);grip({x,y},{x:vw/2,y:vh*.56},vw<vh?2:1.7);Object.assign(near,want)},
-    async edit(){if(busy)return;busy=true;shut();note('');let m;try{m=await import('./me/maker.js?v=2')}catch(e){console.warn(e);busy=false;note('캐릭터 만들기를 열지 못했습니다. 다시 눌러 주세요.');setTimeout(()=>note(''),4000);return}
+    async edit(){if(busy)return;busy=true;shut();note('');let m;try{m=await import('./me/maker.js?v=3')}catch(e){console.warn(e);busy=false;note('캐릭터 만들기를 열지 못했습니다. 다시 눌러 주세요.');setTimeout(()=>note(''),4000);return}
       m.open({start:S||saved,done:async o=>{if(!o){busy=false;canvas.focus({preventScroll:true});return}store(o);note('거리로 가는 중입니다');try{await put_(o,true);it.see()}catch(e){console.warn(e);note('캐릭터를 불러오지 못했습니다. 다시 열어 주세요.');setTimeout(()=>note(''),4000);busy=false;return}it.sync();note('거리나 가게를 누르면 그곳으로 갑니다');setTimeout(()=>note(''),7000);busy=false;canvas.focus({preventScroll:true})}})},
     async init(){let o=null;const h=location.hash.match(/^#me=([\w-]+)$/);const{clean}=await import('./me/look.js').catch(()=>({}));if(!clean)return;
       if(h)try{o=clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));store(o);history.replaceState(null,'',location.pathname+location.search)}catch(e){console.warn(e)}
