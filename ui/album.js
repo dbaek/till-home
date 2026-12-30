@@ -1,5 +1,5 @@
 // The album of moments: pictures of the street as it was, with the hour and the weather. They stay on this device (IndexedDB) and are never sent anywhere.
-import {svg} from './ui.js?v=4';import {kr} from './lang.js?v=1';
+import {svg} from './ui.js?v=5';import {kr} from './lang.js?v=1';
 const $=i=>document.getElementById(i),MARK='moments-last';
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('till-home',1);r.onupgradeneeded=()=>r.result.createObjectStore('moments',{keyPath:'t'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const run=async(mode,f)=>{const d=await db();try{return await new Promise((ok,no)=>{const t=d.transaction('moments',mode),r=f(t.objectStore('moments'));t.oncomplete=()=>ok(r?.result);t.onerror=t.onabort=()=>no(t.error)})}finally{d.close()}};

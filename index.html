@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c1a26">
 <link rel="stylesheet" href="ui/ui.css?v=5">
-<link rel="modulepreload" href="ui/ui.js?v=4"><link rel="modulepreload" href="ui/lang.js?v=1"><link rel="modulepreload" href="ui/words.js?v=1"><link rel="modulepreload" href="ui/pick.js?v=1"><link rel="modulepreload" href="sky/sky.js?v=1"><link rel="modulepreload" href="sky/wild.js?v=1">
+<link rel="modulepreload" href="ui/ui.js?v=5"><link rel="modulepreload" href="ui/lang.js?v=1"><link rel="modulepreload" href="ui/words.js?v=1"><link rel="modulepreload" href="ui/pick.js?v=1"><link rel="modulepreload" href="sky/sky.js?v=1"><link rel="modulepreload" href="sky/wild.js?v=1">
 <style>
 *{--paper:#fbf0d9}
 *{box-sizing:border-box;min-width:0}
@@ -279,7 +279,7 @@ try{
 }catch(e){console.error(e);bar.classList.add('stop');$('l-text').textContent=e.message==='file:'?kr('이 장면은 웹 주소로 열어야 보입니다. 파일을 바로 열면 그림을 읽지 못합니다.','This scene opens from a web address only, not as a file.'):kr('장면을 열지 못했습니다. 새로고침하거나 다른 브라우저에서 열어 주세요.','The scene could not be opened. Reload the page or try another browser.')}
 
 async function start(scene_,pre){
-const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE,{glass,menu,strip,svg,ICON}=await import('./ui/ui.js?v=4'),{picker}=await import('./ui/pick.js?v=1'),ALBUM=()=>import('./ui/album.js?v=4');window.UI={menu,kr,en};const[SKYM,{wild:WILD}]=await Promise.all([import('./sky/sky.js?v=1'),import('./sky/wild.js?v=1')]);THREE.ColorManagement.enabled=false;
+const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE,{glass,menu,strip,svg,ICON}=await import('./ui/ui.js?v=5'),{picker}=await import('./ui/pick.js?v=1'),ALBUM=()=>import('./ui/album.js?v=4');window.UI={menu,kr,en};const[SKYM,{wild:WILD}]=await Promise.all([import('./sky/sky.js?v=1'),import('./sky/wild.js?v=1')]);THREE.ColorManagement.enabled=false;
 const canvas=$('c'),R=new THREE.WebGLRenderer({canvas,antialias:false});R.outputColorSpace=THREE.LinearSRGBColorSpace;
 const DPR=Math.min(devicePixelRatio,2);R.setPixelRatio(DPR);R.autoClear=true;
 const scene=new THREE.Scene(),world=new THREE.Group();scene.add(world);world.rotation.x=13*Math.PI/180;world.position.set(0,0,-3.2);world.updateMatrixWorld();
@@ -2011,6 +2011,9 @@ const moment=async()=>{if(frozen||ME.busy)return;hint(false);const c=picture(),t
   try{const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('blob')),'image/jpeg',.92));await keep({...m,blob});say_('순간을 담았습니다')}catch(e){console.warn(e);say_('순간을 담지 못했습니다. 비공개 창이라면 일반 창에서 열어 주세요.')}};
 let sayT=0;const say_=s=>{clearTimeout(sayT);note(s);sayT=setTimeout(()=>note(''),2600)};
 const album=async()=>{if(frozen)return;frozen=true;try{const{open}=await ALBUM();await open({capture:()=>setTimeout(moment,60),closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('사진첩을 열지 못했습니다. 다시 눌러 주세요.')}};
+// ---------- music: the player and its list are loaded when the menu entry is first used, a track when it is played ----------
+let MUSIC=null;const music=async()=>{if(frozen)return;frozen=true;try{MUSIC=await import('./ui/music.js?v=1');await MUSIC.open({closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('음악을 열지 못했습니다. 다시 눌러 주세요.')}};
+const MUSIC_=()=>({icon:'music',label:'음악 듣기',note:MUSIC?.playing()?'재생 중':null,go:music});
 const MOMENTS=()=>[{icon:'camera',label:'지금 순간 담기',go:moment},{icon:'album',label:'담은 순간 보기',go:album}];
 $('b-moment').onclick=()=>menu({by:$('b-moment'),title:'순간',items:MOMENTS()});ALBUM().then(a=>a.badge()).catch(()=>{});
 // ---------- small sounds with a place of their own: the closer one looks, the better they are heard ----------
@@ -2389,9 +2392,9 @@ const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=nu
       if(!o&&window.MY_LOOK)o=clean(window.MY_LOOK);saved=o;it.sync();if(o&&h&&!busy)it.call()},
     // the street starts without it: the button calls it in, and is its menu from then on
     async call(){if(busy||!saved)return;busy=true;note('거리로 가는 중입니다');try{await put_(saved,true);it.see();note('거리나 가게를 누르면 그곳으로 갑니다')}catch(e){console.warn(e);note('캐릭터를 불러오지 못했습니다. 다시 눌러 주세요.')}busy=false;it.sync();setTimeout(()=>note(''),6000)},
-    leave(){turn++;closeMenu();PET=null;later=null;for(const j of[0,1])if(STALL.slot[j]===a)STALL.slot[j]=null;away_();tag.classList.remove('on');it.sync()},
+    leave(){turn++;closeMenu();MUSIC?.pause();PET=null;later=null;for(const j of[0,1])if(STALL.slot[j]===a)STALL.slot[j]=null;away_();tag.classList.remove('on');it.sync()},
     sync(){if(p)saved=S;const b=$('b-me'),l=p?kr('내 캐릭터 메뉴','My character'):saved?kr((saved.name||'내 캐릭터')+' 부르기','Call '+(saved.name||'my character')):kr('내 캐릭터 추가','My character');b.classList.toggle('ask',!p);b.querySelector('span').textContent=l;b.setAttribute('aria-label',l);if(p)b.setAttribute('aria-haspopup','menu');else b.removeAttribute('aria-haspopup');b.querySelector('i').innerHTML=svg(p||saved?'person':'add');wake()},
-    menu(o){menu({...o,title:S?.name||'내 캐릭터',items:[{icon:'shirt',label:'모습 바꾸기',go:()=>it.edit()},...[...ACTS.values()].flatMap(o=>o.mine?.()||[]),...MOMENTS(),{icon:'home',label:'집에 들여보내기',go:()=>it.leave()}]})}};
+    menu(o){menu({...o,title:S?.name||'내 캐릭터',items:[{icon:'shirt',label:'모습 바꾸기',go:()=>it.edit()},...[...ACTS.values()].flatMap(o=>o.mine?.()||[]),MUSIC_(),...MOMENTS(),{icon:'home',label:'집에 들여보내기',go:()=>it.leave()}]})}};
   $('b-me').onclick=()=>p?it.menu({by:$('b-me')}):saved?it.call():it.edit();return it})();
 function draw(dt){clock+=dt;if(glide.v&&dt&&!fingers.size){want.x+=glide.v*dt;glide.v*=Math.exp(-dt*4.2);if(Math.abs(glide.v)<.05)glide.v=0;keep()}if(!touched&&!calm&&want.z>=1)aim(Math.sin(clock*.5)*3,Math.sin(clock*.37)*.7);
   const k=1-Math.exp(-dt*9);eye.x+=(goal.x-eye.x)*k;eye.y+=(goal.y-eye.y)*k;const lx=Math.max(-LIM,Math.min(LIM,eye.x)),ey=Math.max(-2.2,Math.min(4.2,eye.y));

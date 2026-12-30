@@ -1,6 +1,6 @@
 // the character maker: opens over the page, gives back the chosen look
 import {SKIN,HAIRC,CLOTH,SETS,FIRST,clean,hanbok as hanbok_,wearing,colourOf as colour_,faceColours} from './look.js?v=2';
-import {kr,en} from '../ui/lang.js?v=1';import {svg} from '../ui/ui.js?v=4';import './words.js?v=1';
+import {kr,en} from '../ui/lang.js?v=1';import {svg} from '../ui/ui.js?v=5';import './words.js?v=1';
 const BASE=new URL('./',import.meta.url).href,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const TABS=[
  ['name','이름'],

@@ -17,6 +17,7 @@ A small Korean convenience store street, shown as a miniature. The light and the
 - The sound button turns the street sound on and off. Most sounds are made in the browser; Korean field recordings come in now and then, different ones each time. Small sounds such as cats, dishes or footsteps have their own place and get clearer when you zoom in on them.
 - Late at night three cats play in front of the store, then trot off into the food alley.
 - Tap "내 캐릭터 추가" at the top left to make a character of your own; from then on the button calls it into the street and opens its menu. It lives there by itself, with a small light over its head. Tap a place in the street and it walks there, waiting for the green light; tap the store or the café and it goes in. It is kept on your device only.
+- Your character's menu also has "음악 듣기", a small music player. The music goes on when its window is closed and stops when the character goes home.
 - The camera button keeps the moment as a picture in an album on your device. Nothing is uploaded.
 - People go about their own errands, dress for the season, and come and go through the station entrance.
 
@@ -29,6 +30,7 @@ The street, the shops and their signs are invented. The station entrance only bo
 - `me/`: the character maker, loaded only when it is used (`p/` detailed parts for the maker, `r/` light parts for the street)
 - `ui/`: the controls. `ui.js` draws their glass into the picture and holds the menus, `album.js` the album. When one of these files changes, raise its `?v=` wherever it is named
 - `sky/`: `sky.js` draws the clouds, rainbow, stars, aurora, geese and airliner, `wild.js` plays insects and geese. When one of them changes, raise its `?v=` in `index.html`
+- `music/`: tracks of the player (`tracks.js` is the list); a track is loaded only when it is played
 - `snd/`: recordings, loaded only after the sound is switched on
 
 To run it on your own computer, start `python3 -m http.server` in this folder and open `http://localhost:8000`.
@@ -69,3 +71,40 @@ From [Gongu Madang](https://gongu.copyright.or.kr/) (Korea Copyright Commission)
 | `umbrella-1`, `umbrella-2` | [전통사물_비닐우산_펼치다_접다_천천히](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287390&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
 
 Geese (`geese`): [XC1048108, Greater White-fronted Goose, night flight calls](https://xeno-canto.org/1048108) by Christian Kahle, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), from xeno-canto.
+
+### Music
+Played only when chosen in "음악 듣기". All tracks were matched in level and re-encoded to 96 kbit/s; nothing else was changed.
+
+| File in `music/` | Title | Author | Licence |
+|---|---|---|---|
+| `cafe` | [cafe](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `ramen` | [ramen](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `station` | [station](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `windows` | [windows](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `market` | [market](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `freedom` | [freedom](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `avec-soin` | [Avec Soin](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Avec%20Soin.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `danse-morialta` | [Danse Morialta](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Danse%20Morialta.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `fresh-air` | [Fresh Air](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fresh%20Air.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `facile` | [Facile](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Facile.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `promises-to-keep` | [Promises to Keep](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Promises%20to%20Keep.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `gymnopedie-1` | [Gymnopedie No. 1](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No.%201.mp3) | Erik Satie, Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `gymnopedie-3` | [Gymnopedie No. 3](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No.%203.mp3) | Erik Satie, Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `prelude-c` | [Prelude in C (BWV 846)](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Prelude%20in%20C%20%28BWV%20846%29.mp3) | J. S. Bach, Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `nocturne-9-2` | [Nocturne Op. 9 No. 2](https://archive.org/details/musopen-chopin) | Frédéric Chopin, Musopen | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `waltz-64-2` | [Waltz Op. 64 No. 2](https://archive.org/details/musopen-chopin) | Frédéric Chopin, Musopen | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `waltz-69-1` | [Waltz Op. 69 No. 1](https://archive.org/details/musopen-chopin) | Frédéric Chopin, Musopen | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `prelude-28-15` | [Prelude Op. 28 No. 15](https://archive.org/details/musopen-chopin) | Frédéric Chopin, Musopen | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `equatorial-complex` | [Equatorial Complex](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Equatorial%20Complex.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `mana-two-1` | [Mana Two - Part 1](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Mana%20Two%20-%20Part%201.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `floating-cities` | [Floating Cities](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Floating%20Cities.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `water-prelude` | [Water Prelude](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Water%20Prelude.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `bathed-in-the-light` | [Bathed in the Light](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bathed%20in%20the%20Light.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `morning` | [Morning](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Morning.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `evening` | [Evening](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Evening.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `late-night-radio` | [Late Night Radio](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Late%20Night%20Radio.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `carefree` | [Carefree](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `lobby-time` | [Lobby Time](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lobby%20Time.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `clear-air` | [Clear Air](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clear%20Air.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `windswept` | [Windswept](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Windswept.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `autumn-day` | [Autumn Day](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Autumn%20Day.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

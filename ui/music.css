@@ -1,0 +1,29 @@
+/* Music: a simple player in a window. Loaded together with music.js, only when it is opened. */
+#music{width:min(calc(100vw - 20px),560px);height:min(calc(100dvh - 60px),700px);max-width:none;max-height:none}
+#music>div{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#music header{display:flex;align-items:center;gap:10px;padding:18px 16px 10px 24px}#music header h2{margin:0;flex:1;font-size:30px;font-weight:760;letter-spacing:-.02em;line-height:1.15}
+#music button:focus-visible,#music a:focus-visible,#music input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.m-cats{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 20px 12px}.m-cats::-webkit-scrollbar{display:none}
+.m-cats button{flex:none;min-height:44px;padding:0 17px;border-radius:22px;background:var(--fill);font-size:15px;font-weight:600;white-space:nowrap}
+.m-cats button[aria-pressed=true]{background:rgba(255,255,255,.92);color:#1d1b2e}
+.m-list{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 14px;margin:0;list-style:none}
+.m-list button{width:100%;min-height:64px;padding:6px 10px;display:flex;align-items:center;gap:13px;border-radius:18px}
+.m-list button:active{background:var(--fill)}@media(hover:hover){.m-list button:hover{background:var(--fill)}}
+.m-art{position:relative;flex:none;width:50px;height:50px;border-radius:11px;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.m-text{min-width:0;flex:1;display:grid;gap:2px}.m-text b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m-text small{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-list time{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.m-list [aria-current=true]{background:var(--fill)}
+.m-eq{position:absolute;inset:0;display:none;place-content:center;grid-auto-flow:column;gap:3px;align-items:center;background:rgba(10,10,28,.45)}[aria-current=true] .m-eq{display:grid}
+.m-eq i{width:3px;height:18px;border-radius:2px;background:#fff;transform:scaleY(.3)}#music.playing .m-eq i{animation:eq .9s ease-in-out infinite alternate}#music.playing .m-eq i:nth-child(2){animation-delay:-.5s}#music.playing .m-eq i:nth-child(3){animation-delay:-.25s}
+@keyframes eq{to{transform:scaleY(1)}}
+.m-now{border-top:1px solid var(--line);padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(14,14,34,.22)}.m-now[hidden]{display:none}
+.m-row{display:flex;align-items:center;gap:12px}.m-ctl{display:flex;align-items:center}.m-ctl button{width:46px;height:48px;display:grid;place-items:center;border-radius:24px}.m-ctl button:active{background:var(--fill)}
+.m-ctl svg{width:27px;height:27px;fill:currentColor;stroke:currentColor}.m-ctl .m-play svg{width:34px;height:34px}
+.m-seek{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}.m-seek span{min-width:2.6em}.m-seek span:last-child{text-align:right}
+.m-seek input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:34px;margin:0;background:none;cursor:pointer;border-radius:17px}
+.m-seek input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#fff var(--at,0%),rgba(255,255,255,.26) var(--at,0%))}.m-seek input::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#fff var(--at,0%),rgba(255,255,255,.26) var(--at,0%))}
+.m-seek input::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:#fff}.m-seek input::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:#fff}
+.m-src{margin:0;font-size:12px;line-height:1.45;color:var(--dim)}.m-src a{color:inherit;text-underline-offset:2px}
+@media(max-height:480px){#music{height:calc(100dvh - 16px)}#music header{padding-top:10px;padding-bottom:4px}#music header h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){#music.playing .m-eq i{animation:none;transform:scaleY(.8)}}
+#music .round{width:46px;height:46px;place-items:center}
