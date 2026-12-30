@@ -1,4 +1,4 @@
-// The controls over the street: glass that bends the picture behind it, the big clock cut from the same glass, menus, the strip of the street and the button for moments.
+// The controls over the street: glass that bends the picture behind it, menus, the strip of the street and the button for moments.
 // The glass is drawn into the picture itself, not with CSS filters, so it looks the same in Safari and costs little: only the pixels under the controls.
 const $=i=>document.getElementById(i);
 export const ICON={
@@ -33,7 +33,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,plain=matchMedi
 for(const e of document.querySelectorAll('[data-i]'))e.innerHTML=svg(e.dataset.i);
 
 // ---------- the glass ----------
-const HEAD=`uniform sampler2D tS,tG,tT;uniform vec2 uV,uL;uniform float uHard;
+const HEAD=`uniform sampler2D tS,tG;uniform vec2 uV,uL;uniform float uHard;
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 vec3 tone(vec3 x){x*=1.18;float m=max(x.r,max(x.g,x.b))+1e-4;vec3 q=mix(aces(x),x/m*aces(vec3(m)).r,.42);q=pow(mix(vec3(dot(q,vec3(.3,.59,.11))),q,.93),vec3(1./2.2));return mix(q,q*q*(3.-2.*q),.28);}
 float lum(vec3 c){return dot(c,vec3(.3,.59,.11));}
@@ -41,7 +41,7 @@ vec3 near_(vec2 p){vec3 s=vec3(0.);for(int i=0;i<8;i++){float a=float(i)*2.4,r=s
 vec3 far_(vec2 p){return texture2D(tG,p/uV).rgb;}`;
 export function glass({THREE,R,src}){
  const N=16,mk=()=>new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,depthBuffer:false}),g0=mk(),g1=mk(),V2=THREE.Vector2;
- const U={tS:{value:src.texture},tG:{value:g0.texture},tT:{value:null},uV:{value:new V2(1,1)},uL:{value:new V2(-.6,.8)},uHard:{value:0}};
+ const U={tS:{value:src.texture},tG:{value:g0.texture},uV:{value:new V2(1,1)},uL:{value:new V2(-.6,.8)},uHard:{value:0}};
  const cam=new THREE.Camera(),full=new THREE.Mesh(new THREE.PlaneGeometry(2,2)),fs=new THREE.Scene();full.frustumCulled=false;fs.add(full);
  const soft=new THREE.ShaderMaterial({uniforms:{tI:{value:null},d:{value:new V2()}},depthTest:false,depthWrite:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 v;uniform sampler2D tI;uniform vec2 d;void main(){vec3 c=vec3(0.);float w=0.;for(int i=-4;i<5;i++){float k=exp(-float(i*i)/8.);c+=min(texture2D(tI,v+d*float(i)).rgb,vec3(5.))*k;w+=k;}gl_FragColor=vec4(c/w,1.);}'});
  const geo=new THREE.BufferGeometry(),P=new Float32Array(N*12),B=new Float32Array(N*16),Q=new Float32Array(N*16),I=[];for(let i=0;i<N;i++){const b=i*4;I.push(b,b+1,b+2,b,b+2,b+3)}
@@ -59,29 +59,14 @@ void main(){vec2 q=p-vB.xy;float d=sd(q),A=vQ.y;float sh=.26*exp(-max(sd(q+vec2(
  float l=lum(c);c=mix(vec3(l),c,1.22);l=max(l,.02);float roof=mix(.47,.33,vQ.z);c*=min(1.,(roof+(l-roof)*.22)/l);c=mix(c,vec3(.30,.31,.42),.13+.10*vQ.z);c=mix(c,vec3(.14,.14,.23),uHard*.94);
  float ang=dot(n,uL),rim=smoothstep(1.5,.35,abs(d+1.05));c+=rim*(.13+.70*pow(abs(ang),2.6)*(ang>0.?1.:.62));c+=b*b*(.05+.13*max(ang,0.));c-=.07*smoothstep(1.,.3,e)*smoothstep(.0,.35,e)*max(-ang,0.);c+=vQ.w;
  float a=smoothstep(.55,-.55,d);gl_FragColor=vec4(clamp(c,0.,1.)*a+vec3(0.,0.,.015)*sh*(1.-a),a+(1.-a)*sh)*A;}`));
- // the clock: letters as a thick piece of glass. tT holds the letters (r), their rounded height (g) and a wide shadow (b)
- const cg=new THREE.PlaneGeometry(1,1),cU={...U,uBox:{value:new THREE.Vector4()},uA:{value:0},uPx:{value:new V2()}},cm=new THREE.ShaderMaterial({uniforms:cU,depthTest:false,depthWrite:false,transparent:true,premultipliedAlpha:true,vertexShader:'varying vec2 v,p;uniform vec2 uV;uniform vec4 uBox;void main(){v=uv;p=uBox.xy+position.xy*uBox.zw;gl_Position=vec4(p/uV*2.-1.,0.,1.);}',
- fragmentShader:HEAD+`varying vec2 v,p;uniform float uA;uniform vec2 uPx;void main(){vec4 t=texture2D(tT,v);float sh=t.b*.34;if(t.r<.004){gl_FragColor=vec4(0.,0.,.02,1.)*sh*uA;return;}
- vec2 s=vec2(texture2D(tT,v+vec2(uPx.x,0.)).g-texture2D(tT,v-vec2(uPx.x,0.)).g,texture2D(tT,v+vec2(0.,uPx.y)).g-texture2D(tT,v-vec2(0.,uPx.y)).g);float k=length(s),edge=smoothstep(.05,.34,k);vec2 n=-s/(k+1e-4);
- vec2 o=p-n*edge*22.;vec3 c=tone(mix(vec3(near_(o+n*edge*2.).r,near_(o).g,near_(o-n*edge*2.).b),far_(o),.35));float l=lum(c);c=mix(vec3(l),c,1.35);
- vec3 f=mix(c*1.15+.05,vec3(1.),mix(.66,.84,smoothstep(.25,.8,l)));float ang=dot(n,uL);f+=edge*(.42*max(ang,0.)+.16*max(-ang,0.));f-=edge*.20*(1.-abs(ang));f=mix(f,vec3(1.),uHard);
- gl_FragColor=vec4(clamp(f,0.,1.)*t.r,t.r+(1.-t.r)*sh)*uA;}`}),clock=new THREE.Mesh(cg,cm),gs=new THREE.Scene();
- panes.frustumCulled=clock.frustumCulled=false;clock.renderOrder=1;panes.renderOrder=2;gs.add(panes,clock);
- const PAD=22,face={key:'',tex:null,w:0,h:0};
- function letters(e){const cs=getComputedStyle(e),w=e.offsetWidth,h=e.offsetHeight,dpr=Math.min(devicePixelRatio||1,2),key=[e.textContent,cs.fontSize,w,h,dpr].join();if(key===face.key||!w)return;face.key=key;
-  const W=Math.round((w+PAD*2)*dpr),H=Math.round((h+PAD*2)*dpr),k=document.createElement('canvas');k.width=W;k.height=H;const x=k.getContext('2d',{willReadFrequently:true});x.scale(dpr,dpr);x.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;try{x.letterSpacing=cs.letterSpacing}catch{}x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#fff';
-  const m=x.measureText('0'),cap=m.actualBoundingBoxAscent;x.fillText(e.textContent,PAD+w/2+(parseFloat(cs.letterSpacing)||0)/2*-1,PAD+h/2+cap/2);
-  const d=x.getImageData(0,0,W,H).data,n=W*H,a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=d[i*4+3];
-  const blur=(src,r)=>{let A=src.slice(),T=new Float32Array(n);for(let q=0;q<2;q++){for(let y=0;y<H;y++){let s=0,o=y*W;for(let i=-r;i<W+r;i++){if(i+r<W&&i+r>=0)s+=A[o+i+r];if(i-r-1>=0)s-=A[o+i-r-1];if(i>=0&&i<W)T[o+i]=s/(2*r+1)}}for(let X=0;X<W;X++){let s=0;for(let i=-r;i<H+r;i++){if(i+r<H&&i+r>=0)s+=T[(i+r)*W+X];if(i-r-1>=0)s-=T[(i-r-1)*W+X];if(i>=0&&i<H)A[i*W+X]=s/(2*r+1)}}}return A};
-  const g=blur(a,Math.max(1,Math.round(2.2*dpr*parseFloat(cs.fontSize)/110))),b=blur(a,Math.round(6*dpr)),o=new Uint8Array(n*4);for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X,j=((H-1-y)*W+X)*4;o[j]=a[i];o[j+1]=g[i];o[j+2]=b[i];o[j+3]=255}
-  face.tex?.dispose();const t=new THREE.DataTexture(o,W,H);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;face.tex=U.tT.value=t;cU.tT=U.tT;face.w=w+PAD*2;face.h=h+PAD*2;cU.uPx.value.set(1.6*dpr/W,1.6*dpr/H)}
+ const gs=new THREE.Scene();panes.frustumCulled=false;gs.add(panes);
  const L=new V2();let vw=1,vh=1;
  // where the controls are now, read from the page itself, so the glass follows every movement of them
  function gather(ui){let n=0;for(const e of document.querySelectorAll('[data-glass]')){if(n>=N)break;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)continue;let a=1;for(let q=e;q&&q!==document.body;q=q.parentElement)a*=+getComputedStyle(q).opacity;if(a<.01)continue;
    const cx=r.x+r.width/2,cy=vh-(r.y+r.height/2),hw=r.width/2,hh=r.height/2,rad=Math.min(hw,hh,parseFloat(getComputedStyle(e).borderTopLeftRadius)*r.width/(e.offsetWidth||r.width)||0),k=e.dataset.glass==='thick'?.86:.30,m=18;
    [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([x,y],j)=>{const i=n*4+j;P.set([cx+x*(hw+m),cy+y*(hh+m),0],i*3);B.set([cx,cy,hw,hh],i*4);Q.set([rad,a,k,0],i*4)});n++}
   geo.setDrawRange(0,n*6);aP.needsUpdate=aB.needsUpdate=aQ.needsUpdate=true;panes.visible=n>0;
-  const e=$('u-time'),r=e.getBoundingClientRect();letters(e);let a=1;for(let q=e;q&&q!==document.body;q=q.parentElement)a*=+getComputedStyle(q).opacity;clock.visible=a>.01&&!!face.tex;const s=r.width/(e.offsetWidth||1);cU.uA.value=a;cU.uBox.value.set(r.x+r.width/2,vh-(r.y+r.height/2),face.w*s,face.h*s);return n||clock.visible}
+  return n}
  return{draw(w,h,ex){vw=w;vh=h;U.uV.value.set(w,h);U.uHard.value=plain.matches?1:0;L.set(-.55-ex*.07,.84).normalize();U.uL.value.copy(L);if(!gather())return;
    const W=Math.max(2,Math.ceil(src.width/4)),H=Math.max(2,Math.ceil(src.height/4));if(g0.width!==W||g0.height!==H){g0.setSize(W,H);g1.setSize(W,H)}
    // steps of a fixed size on the screen, whatever the resolution

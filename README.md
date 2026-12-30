@@ -5,7 +5,7 @@ A small Korean convenience store street, shown as a miniature. The light and the
 **Open it:** https://dbaek.github.io/till-home/
 
 - Drag or tilt to look around. Pinch to zoom. On a phone, swipe sideways to walk along the street, or use the strip at the bottom. The eye button hides all controls.
-- Tap the big clock to preview another hour, season or kind of weather, thunderstorms included.
+- Tap the clock to preview another hour, season or kind of weather, thunderstorms included.
 - People, shops, trees, traffic and sounds change with the hour and the season. People wait at the crossing and walk when the light turns green.
 - In winter the street trees wear warm lights and the cafe has a Christmas tree.
 - On spring evenings from eight to ten there are fireworks at irregular moments, now and then two or three together, and people in the street look up.
