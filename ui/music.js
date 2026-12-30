@@ -1,7 +1,7 @@
 // Music in the street: a simple player. This file, its list and its style are loaded only when music is opened; a track is loaded only when it is played.
 import {CATS,TRACKS,LICENCES} from '../music/tracks.js?v=1';
-const T={ko:{title:'음악 듣기',close:'닫기',all:'전체',kinds:'종류',play:'재생',pause:'일시 정지',prev:'이전 곡',next:'다음 곡',seek:'재생 위치',fail:'이 곡을 재생하지 못했습니다. 다른 곡을 골라 주세요.',edit:'용량을 줄여 실었습니다',src:'출처'},
- en:{title:'Music',close:'Close',all:'All',kinds:'Categories',play:'Play',pause:'Pause',prev:'Previous',next:'Next',seek:'Position',fail:'This track could not be played. Please pick another one.',edit:'re-encoded to a smaller file',src:'Source'}};
+const T={ko:{title:'음악 듣기',close:'닫기',all:'전체',kinds:'종류',play:'재생',pause:'일시 정지',prev:'이전 곡',next:'다음 곡',seek:'재생 위치',fail:'이 곡을 재생하지 못했습니다. 다른 곡을 골라 주세요.',edit:'음량과 용량을 맞췄습니다',src:'출처'},
+ en:{title:'Music',close:'Close',all:'All',kinds:'Categories',play:'Play',pause:'Pause',prev:'Previous',next:'Next',seek:'Position',fail:'This track could not be played. Please pick another one.',edit:'level and file size adjusted',src:'Source'}};
 const lang=()=>document.documentElement.lang==='en'?'en':'ko',t=k=>T[lang()][k];
 const PATH={play:'M8 5.200v13.600a.8.800 0 0 0 1.200.7l11-6.800a.8.800 0 0 0 0-1.400l-11-6.800A.8.800 0 0 0 8 5.200z',pause:'M7.500 5h2.600v14H7.500zM14 5h2.600v14H14z',next:'M4 6.500v11l7.500-5.500zM12 6.500v11l7.500-5.500z',close:'M6.500 6.500l11 11M17.500 6.500l-11 11',prev:'M20 6.500v11L12.500 12zM12 6.500v11L4.500 12z'};
 const sign=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATH[n]}"/></svg>`;

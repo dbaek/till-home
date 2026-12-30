@@ -26,4 +26,4 @@
 .m-src{margin:0;font-size:12px;line-height:1.45;color:var(--dim)}.m-src a{color:inherit;text-underline-offset:2px}
 @media(max-height:480px){#music{height:calc(100dvh - 16px)}#music header{padding-top:10px;padding-bottom:4px}#music header h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){#music.playing .m-eq i{animation:none;transform:scaleY(.8)}}
-#music .round{width:46px;height:46px}
+#music .round{width:46px;height:46px;place-items:center}
