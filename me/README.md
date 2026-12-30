@@ -1,7 +1,7 @@
 # The own character
 
 - `figure.js`, `look.js`, `maker.js`: how it looks and how it is made.
-- `more.js`: things it can do. Each file here with actions exports one function; its name stands in `MORE` in `index.html` (search for `const MORE=`). Files load together with the figure. Raise `?v=` there when a file changes.
+- `more.js`, `rides.js` (village bus, taxi, bicycle, underground): things it can do. Each file here with actions exports one function; its name stands in `MORE` in `index.html` (search for `const MORE=`). Files load together with the figure. Raise `?v=` there when a file changes.
 
 ## One more thing to do
 
@@ -17,6 +17,7 @@
       steps:t=>[go1(x,z),stay(3,BACK),do_('mebench'),stay(1e9,BACK)],
       within:t=>null,                    // already there: a list to use instead of the whole way
       leave:()=>K.a.free==='bench'?[…]:null,   // how it gets away again when the next word comes
+      mine:()=>[{icon,label,go}],        // entries for the character's own menu
       tick:(dt,p,a)=>{}})}               // each picture
 
 Steps: `go1(x,z)` walk past a point, `{go:[x,z]}` walk to it exactly, `{go:null,at:()=>[x,z]}` to something that moves, `stay(s,face)`, `K.til(()=>ready,face)` wait, `act(()=>…)` do at once, `do_('name')` start a pose, `rest_` end it, `K.has('prop',1)` take something in the hand.
@@ -27,3 +28,4 @@ Faces: 0 towards the viewer, `BACK` towards the shops, 1.57 to the right.
 - `K.p` and `K.a` are null while there is no character, and new after each change of look. Never keep them.
 - After its last step it stays where it is until the next word. Do not send it home.
 - Names in `PROP` must be new. Names of poses begin with `me`.
+- `rides.js` uses the traffic: a car in `K.LANES` with `hold` set stops at that place. `K.UBK.value=1` takes the painted pink bicycle beside the café out of the pictures while the real one is on the road. While a ride goes on, `K.a.in_` and `K.a.free` are `'ride'`.
