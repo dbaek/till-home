@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c1a26">
-<link rel="stylesheet" href="ui/ui.css?v=2">
+<link rel="stylesheet" href="ui/ui.css?v=3">
 <link rel="modulepreload" href="ui/ui.js?v=2">
 <style>
 *{--paper:#fbf0d9}
@@ -44,7 +44,7 @@ body{margin:0;background:#1c1a26;color:var(--paper);font:16px/1.5 "Apple SD Goth
 <p id="note" data-glass role="status" hidden></p>
 <div id="ui" inert>
   <section id="now" aria-label="서울의 시간, 계절과 날씨">
-    <button id="b-card" aria-expanded="false" aria-controls="p-all" aria-label="시간, 계절, 날씨 고르기"><span id="u-side"><span id="u-day"></span><span id="u-line"><svg class="i" id="u-icon" viewBox="0 0 24 24" aria-hidden="true"></svg><span id="u-temp"></span></span></span><b id="u-time"></b></button>
+    <button id="b-card" aria-expanded="false" aria-controls="p-all" aria-label="시간, 계절, 날씨 고르기"><b id="u-time"></b><span id="u-side"><span id="u-day"></span><span id="u-line"><svg class="i" id="u-icon" viewBox="0 0 24 24" aria-hidden="true"></svg><span id="u-temp"></span></span></span></button>
     <button id="b-now" data-glass hidden>지금 서울로 돌아가기</button>
     <div id="p-all" class="pane" data-glass="thick" hidden>
       <div class="chips" role="group" aria-label="시간"><button data-h="now" aria-pressed="false">지금</button><button data-h="dawn" aria-pressed="false">새벽</button><button data-h="morning" aria-pressed="false">출근길</button><button data-h="noon" aria-pressed="false">낮</button><button data-h="gold" aria-pressed="false">노을</button><button data-h="blue" aria-pressed="false">퇴근길</button><button data-h="night" aria-pressed="false">밤</button><button data-h="deep" aria-pressed="false">심야</button></div>
