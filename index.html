@@ -1134,27 +1134,32 @@ const busX=t=>t<13?30-(30-BX)*(1-(1-seg(t,6,13))**2.4):BX-31*seg(t,21,29)**2.2;
 const FLEET=[['taxi','sedan','#c24a10',{dir:1,taxi:1,met:.35}],['silver','sedan','#9a9fa3',{dir:1,rim:.9}],['lorry','truck','#2f5f9e',{dir:1,met:.1,rim:.75}],['olive','suv','#2c3a34',{dir:1,rim:.55}],['mint','hatch','#8fb8a6',{dir:1,met:.25,rim:.95}],
   ['cream','hatch','#e6dcc2',{dir:-1,met:.2,rim:.9}],['white','suv','#e4e5e3',{dir:-1,met:.3,rim:.8}],['navy','sedan','#111c38',{dir:-1}],['school','van','#e9a90f',{dir:-1,met:.05,rim:.75}],['red','hatch','#8e1a1c',{dir:-1,met:.6,rim:.6}],['black','sedan','#15171a',{dir:-1,met:.8,rim:.85}]];
 const WANT=h=>inH(7,9.1,h)||inH(18,19.2,h)?3.0:inH(0,5,h)?190:inH(5,7,h)?18:inH(23,24,h)?70:inH(21,23,h)?24:inH(19.2,21,h)?9:7.5;
-for(const[k,body,paint_,o]of FLEET)CARS5[k]=CARV.make(body,paint_,{...o,z:o.dir>0?-3.95:-6.3});
+for(const[k,body,paint_,o]of FLEET)CARS5[k]=CARV.make(body,paint_,{...o,z:o.dir>0?-3.85:-6.3});
 for(const k in CARS5){const c=CARS5[k];c.kind||=k;c.len||=10.6;if(c.big===undefined&&c.len>9)c.ready=true;c.big=c.len>9;c.on=false;c.s=c.v=0;c.top=8}
-const LANES=[1,-1].map(d=>({d,l:Object.values(CARS5).filter(c=>c.dir===d),next:0,big:d>0?9:16}));
-let carWas=0,carT=null,carSeed=7;const cr=()=>(carSeed=carSeed*16807%2147483647)/2147483647;
+// the cyclist is one of the lane: enters only where there is room, and the cars stay behind
+const CYC={kind:'cyc',mine:true,big:false,dir:1,len:1.9,on:false,s:0,v:0,top:3.73,n:-1,hold:null,z:-2.72};
+const LANES=[1,-1].map(d=>({d,l:Object.values(CARS5).filter(c=>c.dir===d),next:0,big:d>0?9:16,keep:false}));LANES[0].l.push(CYC);
+const RIDES={ride:false,bike:null},inCyc=()=>may('cyc')&&cur.rain<=.3&&cur.snow<=.5;let carWas=0,carT=null,carSeed=7;const cr=()=>(carSeed=carSeed*16807%2147483647)/2147483647;
 function carStep(T0,h){const t=((T0%T)+T)%T,sig=carAt(t),busOn=crowd.bus&&t>6&&t<29,bx=busX(t);
   for(const L_ of LANES){const d=L_.d,run=L_.l.filter(c=>c.on).sort((a,b)=>b.s-a.s),line=d>0?LINE[1]:-LINE['-1'],bus_=d<0&&busOn?{s:-bx,v:t<13||t>21?Math.abs(busX(t+.05)-bx)/.05:0,len:7.05}:null;
     // nobody stops on the crossing: wait at the line while the bus stands just behind it
     const shut=V8&&(sig!=='green'||d<0&&crowd.bus&&t>9.5&&t<22.2);
+    // the village bus keeps to its timetable: whoever is still in front of it when it comes hurries on
     for(const c of run){let gap=1e3,lv=c.top;const front=c.s+c.len/2;for(const o of[...run,bus_])if(o&&o!==c&&o.s>c.s&&o.s-o.len/2-front<gap){gap=o.s-o.len/2-front;lv=o.v}
-      if(shut){const q=line-front;if(q>-.3&&(sig==='red'||q>c.v*c.v/7||c.v<1)&&q<gap){gap=q;lv=0}}
-      gap=Math.max(.05,gap-(lv===0?.35:1.0));const w=.5+c.v*.85+Math.max(0,c.v*(c.v-lv)/4.6),a=2.3*(1-(c.v/c.top)**4-(w/gap)**2);c.v=Math.max(0,c.v+Math.max(-7,a)*h);if(c.hold!=null)c.v=Math.min(c.v,Math.sqrt(3.2*Math.max(0,c.hold-c.s)));c.s+=c.v*h;if(c.s>(c.big?36:33))c.on=false}
-    L_.next-=h;L_.big-=h;const last=run.length?run[run.length-1]:null,clear=!last||last.s-last.len/2>-24.5,busNear=d<0&&crowd.bus&&(t>3.2&&t<8.6);
-    const big=L_.l.find(c=>c.big&&!c.on),free=!last||last.s-last.len/2>-20;if(big&&L_.big<=0&&crowd.v>.5&&inH(4.6,24,crowd.h)&&free&&(d>0?t>22&&t<30||t>43.5||t<7:t>23.5&&t<29)){big.on=true;big.s=-34;big.top=7.4+cr()*.8;big.v=Math.min(big.top,last?Math.max(3,last.v+.5):8);L_.big=((d>0?50:62)+cr()*45)*(inH(22,5.5,crowd.h)?2.4:1);L_.next=Math.max(L_.next,2.4)}
-    else if(L_.next<=0&&clear&&!busNear&&crowd.v>.5&&!(d<0&&big&&L_.big<=0&&t>14&&t<29)){const f=L_.l.filter(c=>!c.on&&!c.big&&c.ready&&!c.mine&&c!==L_.was&&(WANT(crowd.h)<70||c.kind!=='v2')&&(c.body!=='van'||inH(8,20,crowd.h)));if(f.length){const c=f[Math.floor(cr()*f.length)];L_.was=c;c.on=true;c.s=-31.5;c.top=7.2+cr()*1.8;c.v=Math.min(c.top,last?Math.max(2,Math.min(8,last.v+1)):8);L_.next=WANT(crowd.h)*(.35+1.3*cr())}else L_.next=.6}}}
-function carsTo(t){if(carT===null||t<carT-.01||t-carT>4){for(const c of Object.values(CARS5))c.on=false;for(const l of LANES)l.next=cr()*WANT(crowd.h);carT=t-60;const v=crowd.v;crowd.v=1;while(carT<t){carStep(carT,.1);carT+=.1}crowd.v=v;carT=t}else while(carT<t){const h=Math.min(1/30,t-carT);carStep(carT,h);carT+=h}
+      const flee=bus_&&t<13&&c.s>bus_.s&&!c.mine;if(shut&&!flee&&!(c===CYC&&sig==='amber')){const q=line-front;if(q>-.3&&(sig==='red'||q>c.v*c.v/7||c.v<1)&&q<gap){gap=q;lv=0}}
+      gap=Math.max(.05,gap-(lv===0?.35:1.0));const w=.5+c.v*.85+Math.max(0,c.v*(c.v-lv)/4.6),a=2.3*(1-(c.v/(flee?12:c.top))**4-(w/gap)**2);c.v=Math.max(0,c.v+Math.max(-7,a)*h);if(c.hold!=null)c.v=Math.min(c.v,Math.sqrt(3.2*Math.max(0,c.hold-c.s)));c.s+=c.v*h;if(c.s>(c.big?36:33))c.on=false}
+    L_.next-=h;L_.big-=h;const last=run.length?run[run.length-1]:null,clear=!last||last.s-last.len/2>-24.5,busNear=d<0&&crowd.bus&&(t>2.2&&t<8.6);
+    const n_=Math.floor(T0/T),st_=23-(n_%2)*.8,due=d>0&&CYC.n!==n_&&t>st_-3&&t<st_+2&&!RIDES.ride&&inCyc();if(due&&t>st_&&clear&&crowd.v>.5){CYC.n=n_;CYC.on=true;CYC.s=-31;CYC.v=3.7}
+    const keep=L_.keep||due;
+    const big=L_.l.find(c=>c.big&&!c.on),free=!last||last.s-last.len/2>-20;if(!keep&&big&&L_.big<=0&&crowd.v>.5&&inH(4.6,24,crowd.h)&&free&&(d>0?t>22&&t<30||t>43.5||t<7:t>23.5&&t<29)){big.on=true;big.s=-34;big.top=7.4+cr()*.8;big.v=Math.min(big.top,last?Math.max(3,last.v+.5):8);L_.big=((d>0?50:62)+cr()*45)*(inH(22,5.5,crowd.h)?2.4:1);L_.next=Math.max(L_.next,2.4)}
+    else if(L_.next<=0&&clear&&!busNear&&!keep&&crowd.v>.5&&!(d<0&&big&&L_.big<=0&&t>14&&t<29)){const f=L_.l.filter(c=>!c.on&&!c.big&&c.ready&&!c.mine&&c!==L_.was&&(WANT(crowd.h)<70||c.kind!=='v2')&&(c.body!=='van'||inH(8,20,crowd.h)));if(f.length){const c=f[Math.floor(cr()*f.length)];L_.was=c;c.on=true;c.s=-31.5;c.top=7.2+cr()*1.8;c.v=Math.min(c.top,last?Math.max(2,Math.min(8,last.v+1)):8);L_.next=WANT(crowd.h)*(.35+1.3*cr())}else L_.next=.6}}}
+function carsTo(t){if(carT===null||t<carT-.01||t-carT>4){for(const c of Object.values(CARS5))c.on=false;CYC.on=false;CYC.n=-1;for(const l of LANES)l.next=cr()*WANT(crowd.h);carT=t-60;const v=crowd.v;crowd.v=1;while(carT<t){carStep(carT,.1);carT+=.1}crowd.v=v;carT=t}else while(carT<t){const h=Math.min(1/30,t-carT);carStep(carT,h);carT+=h}
   for(const k in CARS5){const c=CARS5[k];c.visible=c.on;if(!c.on)continue;c.position.x=c.dir*c.s;c.position.y=-.12+.004*S(t*17+c.top);for(const w of c.wheels)w.rotation.z=-c.position.x/c.r;if(c.stop)c.stop.visible=c.v<c.was-.012||c.v<.3;if(c.nod)c.nod(c.was-c.v,t-carWas);c.was=c.v}carWas=t}
-let busT=-1;const RIDES={ride:false,bike:null};
+let busT=-1;
 function traffic(){const n=Math.floor(clock/T),t=clock-n*T;busT=bus.visible?t:-1;const x=busX(t);
   bus.position.x=x;bus.position.y=-.12+(t>13&&t<21?Math.sin(clock*22)*.004:0);if(t<6||t>29)crowd.bus=busAt(crowd.h);bus.visible=t>6&&t<29&&(crowd.bus||crowd.swap);bus0.u.uFade.value=crowd.swap?Math.min(.999,1-crowd.v):0;for(const w of bus.wheels)w.visible=crowd.v>.5||!crowd.swap;for(const w of bus.wheels)w.rotation.z=-x/.30;
   carsTo(clock);
-  const u=(t-(V8?23:26)-(n%2)*2)/15;if(u>0&&u<1&&may('cyc')&&crowd.v>.5&&!RIDES.ride)bike.ride(-28+56*u,-2.72+.05*S(clock*.8),1,clock);else bike.visible=PEOPLE.cyc.visible=false}
+  if(CYC.on&&!inCyc())CYC.on=false;if(CYC.on&&crowd.v>.5)bike.ride(CYC.s,CYC.z+.05*S(clock*.8),1,clock);else bike.visible=PEOPLE.cyc.visible=false}
 let ran=-1;
 const beside=(a,p)=>{let g=0,sd=0;const rm=room_(a),c=Math.cos(a.r),n=Math.sin(a.r);for(const o of agents){if(o===a||!o.on||o.n===a.pal||!a.mv&&!o.mv)continue;const x=o.x-a.x,z=o.z-a.z,d=LEN(x,z);if(d>1.05||d<.01||room_(o)!==rm)continue;const l=x*c-z*n,k=Math.min(1,(1.05-d)/.45)*Math.min(1,Math.abs(l)/d*1.3);if(k>g){g=k;sd=l>0?1:-1}}
   if(!g)return;const w=p.w,i=sd>0?1:0;w.twist+=sd*(a.mv?.52:.34)*g;w.swing[i]*=1-.9*g;w.swing[1-i]*=1-.35*g};
@@ -1177,7 +1182,7 @@ function street(dt){POSE.dt=dt;if(crowdTick(wish().h,dt,location.hash==='#test')
      // grandfather and grandchild go hand in hand
      if(by<.95&&a.n.startsWith('off')){const q=PEOPLE[a.pal],kid=PEOPLE.off1;tv.set(pal.x,1,pal.z);p.toBody(tv);const i=tv.x>0?1:0;w.H[i]={w:1,at:[(a.x+pal.x)/2,kid.position.y+kid.J[9].y*.86,(a.z+pal.z)/2],e:[SG[i]*.3,-.7,-.7],v:16}}
      if(a.mv)p.till=false}
-    a.wn=wn;if(p.M.sit<.05)beside(a,p);if(wn==='me')ME.move(p,a,dt);shelter(wn,a.x,wn==='me'&&(a.in_&&a.in_!=='roof'||a.act==='meramen'||a.act==='mesit'||a.act==='mehold'||a.free==='seat')?-14:a.z);p.step(dt)}
+    a.wn=wn;if(p.M.sit<.05)beside(a,p);if(wn==='me')ME.move(p,a,dt);shelter(wn,a.x,wn==='me'&&(a.in_&&a.in_!=='roof'||a.act==='meramen'||a.act==='mesit'||a.act==='mehold'||a.free==='seat')?null:a.z);p.step(dt)}
   for(const n in IDLE){if(WALKERS[n])continue;const p=PEOPLE[n],was=p.visible;p.visible=may(n);if(!p.visible)continue;if(!was)p.fresh();IDLE[n](p,clock);p.step(dt)}
   let open=0;for(const a of agents)if(a.on&&Math.abs(a.x-DX)<1.6)open=Math.max(open,Math.min(1,Math.max(0,(1.7-LEN((a.x-DX)*1.3,a.z+11.6))/.8)));doorO+=(open-doorO)*(dt?1-Math.exp(-dt*7):1);door.position.x=1.18*doorO*doorO*(3-2*doorO);slideD(dt);
   slide(dt);monetDay(dt);outside();if(window.after_)after_({cat,CATS,MON_,FW,CITYn,PEOPLE,agents,WALKERS,SPOT,DOES,living,clock,now,WARDROBE,cur,CARS5,carAt,T,crowd});romp(dt);BIRDS.go(clock,dt);SEASON.go(clock,dt)}
@@ -1694,7 +1699,7 @@ const BRO={cr0:['#c8ccd0',0],cr1:['#3b3f48',0],cr2:['#d8c04a',0],cr3:['#7fa0b8',
 const canopy=c=>{const l=[],g=new THREE.SphereGeometry(.80,16,5,0,6.2832,0,.86);g.applyMatrix4(TF(0,-.80*.62+.02,0,0,0,0,1,.62,1));l.push([g,c,TF(0,.86,0)]);for(let i=0;i<8;i++){const a=i/8*6.2832;l.push([rodG([0,.84,0],[Math.cos(a)*.60,.655,Math.sin(a)*.60],.005,4),'#8a8d90'])}l.push([rodG([0,-.10,0],[0,.93,0],.0085,6),'#7d8084'],[Cy(.018,.13,8),'#2a2320',TF(0,-.05,0)]);return join(l)};
 for(const n in BRO){const p=PEOPLE[n];p.bro=new THREE.Mesh(canopy(BRO[n][0]),paint);p.bro.visible=false;p.add(p.bro)}
 const OUTDOOR=(x,z)=>!(x<-7.0&&z>-.40)&&(z>-11.2||x>2.5&&x<5||x<-11.7),hv=new Vector3();
-function shelter(n,x,z){const p=PEOPLE[n];if(!p.bro)return;const on=cur.rain>.3&&p.visible&&OUTDOOR(x,z);p.bro.visible=on;if(!on){const q=p.held.paper;if(q?.o){q.at=q.o.at;q.b=q.o.b}return}const pb=p.held.paper;if(pb){pb.o||={at:pb.at,b:pb.b};const g=p.G.R.g;pb.b=14;pb.at=pb.o.r||=TF(g.x,g.y-.09,g.z+.01)}p.w.H[0]={at:[-.115,1.13,.235],d:[.55,.05,.83],n:[.83,0,-.55],e:[-.42,-.95,-.35],v:7};if(p.raise)p.w.H[0]=p.raise;
+function shelter(n,x,z){const p=PEOPLE[n];if(!p.bro)return;const on=cur.rain>.3&&p.visible&&z!==null&&OUTDOOR(x,z);p.bro.visible=on;if(!on){const q=p.held.paper;if(q?.o){q.at=q.o.at;q.b=q.o.b}return}const pb=p.held.paper;if(pb){pb.o||={at:pb.at,b:pb.b};const g=p.G.R.g;pb.b=14;pb.at=pb.o.r||=TF(g.x,g.y-.09,g.z+.01)}p.w.H[0]={at:[-.115,1.13,.235],d:[.55,.05,.83],n:[.83,0,-.55],e:[-.42,-.95,-.35],v:7};if(p.raise)p.w.H[0]=p.raise;
   let up=0,tx=0,tz=0;for(const m in PEOPLE){const q=PEOPLE[m];if(q===p||!q.visible||!q.bro?.visible)continue;const ax=q.position.x-x,az=q.position.z-z,d=LEN(ax,az);if(d>1.45||d<.01||Math.abs(q.position.y-p.position.y)>.6)continue;const g=ease(Math.min(1,(1.45-d)/.6)),c=Math.cos(p.rotation.y),v=Math.sin(p.rotation.y);if((p.J[2].y-q.J[2].y||(m<n?1:-1)*.001)>0)up=Math.max(up,g);tx-=(ax*v+az*c)/d*g*.17;tz+=(ax*c-az*v)/d*g*.17}
   const bt=p.brt||(p.brt=[0,0,0]),bk=1-Math.exp(-(POSE.dt||.03)*7);bt[0]+=(up-bt[0])*bk;bt[1]+=(Math.max(-.2,Math.min(.2,tx))-bt[1])*bk;bt[2]+=(Math.max(-.2,Math.min(.2,tz))-bt[2])*bk;p.w.H[0].at[1]+=.21*bt[0];
   p.after=()=>{p.after=null;p.grip(0,hv);const sx=-hv.x*.30-.02,sz=-.10;p.bro.position.copy(hv);p.bro.rotation.set(sz+bt[1],0,sx+bt[2])}}
