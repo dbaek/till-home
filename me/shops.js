@@ -63,7 +63,7 @@ export default function(K){const{THREE,world,DOES,PROP,BACK,LANE,FLOOR,SHUT,cur,
     within:t=>K.a.in_==='books'&&t.how==='look'?look():K.a.free==='read'&&t.how==='read'?read():null,
     steps:t=>t.how==='read'?[go1(-16.2,-9.9),free_('read'),...read()]:[go1(-15.5,-10.6),inside_('books'),go1(-15.5,-12.4),...look()],
     leave:()=>K.a.in_==='books'?[go1(-15.5,-12.3),go1(-15.5,-10.6),outside_()]:K.a.free==='read'?[drop('b_book'),go1(K.a.x+.15,-9.95),outside_()]:null,
-    tick:(dt,p,a)=>{if(!a||a.act!=='mebook'){BUD=null;return}if(!BUD&&NOW()-a.t0>2)join_()}});
+    tick:(dt,p,a)=>{for(const k in BUD?.p?.held)if(k!=='b_book')BUD.p.held[k].m.visible=false;if(!a||a.act!=='mebook'){BUD=null;return}if(!BUD&&NOW()-a.t0>2)join_()}});
 
   // ---------- the snack bar: at the small table, seen from the side ----------
   const TB=[-19.20,-11.20],TY=.66,plate=(c,f)=>[[Cy(.105,.018,20,.130),c,TF(0,.009,0)],...f],sauce=[[Cy(.036,.022,14,.044),'#f2ede0',TF(.17,.011,.11)],[Cy(.038,.004,14),'#5a2a16',TF(.17,.021,.11)]];
