@@ -174,6 +174,7 @@ export default function(K){const{THREE,world,DOES,PROP,SPOT,STALL,LU,BACK,SG,DX,
     frame:()=>{const p=K.p,b=p.bro.position;V1.copy(b).applyMatrix4(p.matrix);const[x,y1]=scr(V1.x,V1.y+.95,V1.z),[x1,y0]=scr(V1.x+.64,V1.y+.55,V1.z),r=abs(x1-x);return{x0:x-r,x1:x+r,y0:y1,y1:y0}},
     far,within:()=>!K.a.free&&(K.a.z<-7.5||K.a.z>-1.8)?fly():null,steps:fly,leave:()=>K.a.free==='fly'?[act(()=>{if(FLY)FLY.down=true}),do_('mefly'),til(()=>!FLY,0),act(()=>{const a=K.a;a.yf=undefined;a.free=undefined;a.act=null})]:null,
     tick:(dt,p,a)=>{if(!FLY)return;if(!a||a.free!=='fly'){FLY=null;reset();return}const f=FLY;f.t+=dt;p.raise=f.ph==='land'||f.ph==='crouch'?null:HOLDUP[0];const next=n=>{f.ph=n;f.t=0},storm=cur.storm>.5;
+      if(storm&&f.y>1&&K.clock-(f.said||-9)>1){f.said=K.clock;dispatchEvent(new CustomEvent('found',{detail:{id:'umbrella',obj:p}}))}
       if(f.ph==='crouch'){if(f.t>.55){next('up');f.v=2.6}}
       else if(f.ph==='up'){const H=f.H=high(a);f.v+=(min(3.0,.4+(H-f.y)*1.4)-f.v)*(1-Math.exp(-dt*2.5));f.y+=f.v*dt;if(H-f.y<.25||f.down||!p.bro.visible)next('hover')}
       else if(f.ph==='hover'){f.v=.22*Cs(f.t*1.7);f.y+=f.v*dt;if(storm&&!f.down&&f.t>1.1){next('hit');V1.copy(p.bro.position).applyMatrix4(p.matrix);strike(V1.x,V1.y+.93,V1.z+.02);K.STORM.strike(K.clock,a.x,false);const s=K.STORM.said.at(-1);if(s){s.wait=.05;s.k=1.15}if(!bones||bones.p!==p)bones=skeleton(p)}else if(f.t>5.2||f.down)next('down')}

@@ -27,3 +27,15 @@
 @media(max-height:480px){#music{height:calc(100dvh - 16px)}#music header{padding-top:10px;padding-bottom:4px}#music header h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){#music.playing .m-eq i{animation:none;transform:scaleY(.8)}}
 #music .round{width:46px;height:46px;place-items:center}
+/* the way to YouTube, and its window over the street: above menus (15), because nothing may cover a video */
+.m-yt{padding:8px 12px;font-size:15px;line-height:1.55}.m-yt p{margin:0 0 14px}.m-yt form{display:flex;gap:8px;margin-bottom:10px}
+.m-yt input{flex:1;min-width:0;min-height:48px;box-sizing:border-box;padding:0 16px;border:0;border-radius:24px;background:var(--fill);color:#fff;font:500 16px var(--font)}.m-yt input::placeholder{color:rgba(255,255,255,.6)}
+#music .m-yt button{width:auto;min-height:48px;padding:0 20px;border-radius:24px;justify-content:center;background:rgba(255,255,255,.92);color:#1d1b2e;font-weight:650;font-size:16px}#music .m-yt .m-pick{width:100%;margin-bottom:14px}
+.m-yt .m-bad{margin:0;color:var(--warm)}.m-yt .m-bad:not(:empty){margin-bottom:12px}
+#yt{position:fixed;z-index:16;right:calc(var(--r) + 64px);bottom:var(--b);width:min(496px,calc(100vw - 160px));box-sizing:border-box;padding:0 8px 8px;border-radius:20px;font-family:var(--font)}
+#yt header{display:flex;align-items:center;height:44px;margin:0 -8px;padding:0 4px 0 18px;font-size:14px;font-weight:620;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}#yt header span{flex:1}
+#yt button{all:unset;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:22px}#yt button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.yt-view{aspect-ratio:16/9;min-height:200px;width:100%;background:#000}.yt-view iframe{display:block;width:100%;height:100%;border:0}.yt-view p{margin:0;padding:26px 22px;font-size:15px;line-height:1.5;color:#fff}
+@media(max-width:700px) and (min-height:481px){#yt{left:50%;right:auto;width:calc(100vw - 20px);margin-left:calc(10px - 50vw);bottom:calc(var(--b) + 172px)}}
+@media(max-height:480px){#yt{width:356px;max-width:calc(100vw - 20px)}}
+@media(min-width:701px) and (min-height:481px){#yt{bottom:calc(var(--b) + 64px)}}

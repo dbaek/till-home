@@ -4,13 +4,14 @@
 <meta name="claude:search" content="블렌더로 만들고 빛을 계산한 실사풍 동네 편의점 거리. 서울의 지금 시간과 날씨에 따라 새벽, 낮, 노을, 밤, 비, 눈, 안개로 바뀐다. 시간과 날씨를 골라 미리 볼 수 있고, 오므리면 네모난 디오라마가 된다.">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* iPhones may stay zoomed in after they were turned; pinching still works there with this */if(/iP(hone|od|ad)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)document.querySelector('meta[name=viewport]').content+=',maximum-scale=1'</script>
 <meta name="theme-color" content="#1c1a26">
-<link rel="stylesheet" href="ui/ui.css?v=6">
-<link rel="modulepreload" href="ui/ui.js?v=6"><link rel="modulepreload" href="ui/lang.js?v=1"><link rel="modulepreload" href="ui/words.js?v=1"><link rel="modulepreload" href="ui/pick.js?v=1"><link rel="modulepreload" href="sky/sky.js?v=2"><link rel="modulepreload" href="sky/wild.js?v=1"><link rel="modulepreload" href="sky/guests.js?v=1">
+<link rel="stylesheet" href="ui/ui.css?v=7">
+<link rel="modulepreload" href="ui/ui.js?v=7"><link rel="modulepreload" href="ui/lang.js?v=1"><link rel="modulepreload" href="ui/words.js?v=1"><link rel="modulepreload" href="ui/pick.js?v=1"><link rel="modulepreload" href="sky/sky.js?v=2"><link rel="modulepreload" href="sky/wild.js?v=1"><link rel="modulepreload" href="sky/guests.js?v=1">
 <style>
 *{--paper:#fbf0d9}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#1c1a26;color:var(--paper);font:16px/1.5 "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow:hidden}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #c:active{cursor:grabbing}
@@ -57,7 +58,7 @@ body{margin:0;background:#1c1a26;color:var(--paper);font:16px/1.5 "Apple SD Goth
   </section>
   <div id="g-me" class="g" data-glass><button id="b-me" class="ask" aria-label="내 캐릭터 추가"><i data-i="add"></i><span>내 캐릭터 추가</span></button></div>
   <div id="g-top" class="g" data-glass><button id="b-lang" aria-haspopup="menu"><i data-i="globe"></i></button><button id="b-sound" aria-pressed="false" aria-label="소리 켜기" title="소리 켜기"><i data-i="mute"></i></button><button id="b-hide" aria-pressed="false" aria-label="풍경만 보기" title="풍경만 보기"><i data-i="eye"></i></button></div>
-  <div id="g-moment" class="g" data-glass><button id="b-moment" aria-haspopup="menu" aria-label="순간 담기와 사진첩" title="순간 담기와 사진첩" data-en-label="Keep this moment, album"><i data-i="camera"></i></button></div>
+  <div id="g-moment" class="g" data-glass><button id="b-music" aria-label="음악 듣기" title="음악 듣기"><i data-i="music"></i></button><button id="b-moment" aria-haspopup="menu" aria-label="순간 담기와 사진첩" title="순간 담기와 사진첩" data-en-label="Keep this moment, album"><i data-i="camera"></i></button></div>
   <div id="g-strip" class="g wait" data-glass hidden><div id="strip" tabindex="0" role="slider" aria-label="골목 좌우로 보기" data-en-label="Move along the street" aria-valuemin="0" aria-valuemax="100"><canvas width="600" height="104"></canvas><i></i></div></div>
   <div id="g-view" class="g" data-glass><button id="b-center" class="gone" aria-label="정면으로" title="정면으로" data-en-label="Back to the middle"><i data-i="center"></i></button><button id="b-gyro" hidden aria-label="폰을 기울여 보기" title="폰을 기울여 보기" data-en-label="Look around by tilting the phone"><i data-i="tilt"></i></button><button id="b-block" aria-label="디오라마로 보기" title="디오라마로 보기"><i data-i="cube"></i></button></div>
 </div>
@@ -279,7 +280,7 @@ try{
 }catch(e){console.error(e);bar.classList.add('stop');$('l-text').textContent=e.message==='file:'?kr('이 장면은 웹 주소로 열어야 보입니다. 파일을 바로 열면 그림을 읽지 못합니다.','This scene opens from a web address only, not as a file.'):kr('장면을 열지 못했습니다. 새로고침하거나 다른 브라우저에서 열어 주세요.','The scene could not be opened. Reload the page or try another browser.')}
 
 async function start(scene_,pre){
-const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE,{glass,menu,strip,svg,ICON}=await import('./ui/ui.js?v=6'),{picker}=await import('./ui/pick.js?v=1'),ALBUM=()=>import('./ui/album.js?v=5');window.UI={menu,kr,en};const[SKYM,{wild:WILD}]=await Promise.all([import('./sky/sky.js?v=2'),import('./sky/wild.js?v=1')]);THREE.ColorManagement.enabled=false;
+const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE,{glass,menu,strip,svg,ICON}=await import('./ui/ui.js?v=7'),{picker}=await import('./ui/pick.js?v=1'),ALBUM=()=>import('./ui/album.js?v=6');window.UI={menu,kr,en};const[SKYM,{wild:WILD}]=await Promise.all([import('./sky/sky.js?v=2'),import('./sky/wild.js?v=1')]);THREE.ColorManagement.enabled=false;
 const canvas=$('c'),R=new THREE.WebGLRenderer({canvas,antialias:false});R.outputColorSpace=THREE.LinearSRGBColorSpace;
 const DPR=Math.min(devicePixelRatio,2);R.setPixelRatio(DPR);R.autoClear=true;
 const scene=new THREE.Scene(),world=new THREE.Group();scene.add(world);world.rotation.x=13*Math.PI/180;world.position.set(0,0,-3.2);world.updateMatrixWorld();
@@ -718,7 +719,7 @@ function crowdTick(h,dt,quick){let anew=false;const far=Math.abs(((h-crowd.h+36)
 // ---------- people who walk: each one heads for the next place on a list, keeps to the right and steps aside for others ----------
 const T=46,DX=-1.08,DOOR=BX-1.35,BACK=Math.PI,LEN=Math.hypot;
 let sr=20261;const rnd=()=>(sr=(sr*16807)%2147483647)/2147483647,mid=(a,b)=>a+(b-a)*rnd();
-const ZONES=[[-30,-4.5,-10.95,-8.6],[-30,-6.7,-10.95,-8.2],[-4.7,-1.0,-10.95,-9.02],[-1.2,30,-10.95,-8.2],[BX-3.6,DOOR+.3,-9.3,-8.2,1],[-1.42,-.74,-12.3,-10.9],[-5.7,1.0,-12.6,-12.0],[-.95,-.3,-16.0,-12.0],[-5.7,-.3,-14.05,-13.5],[-5.2,-.3,-16.0,-15.5],[2.75,4.75,-31,-10.9],[-12.85,-11.85,-27,-10.9],[-13.3,-12.3,-27,-24],[DOOR-.3,DOOR+.3,-8.4,-7.4,1]];
+const ZONES=[[-30,-4.5,-10.95,-8.6],[-30,-6.7,-10.95,-8.2],[-4.7,-1.0,-10.95,-9.02],[-1.2,30,-10.95,-8.2],[BX-3.6,DOOR+.3,-9.3,-8.2,1],[-1.42,-.74,-12.3,-10.9],[-5.7,1.0,-12.6,-12.0],[-.95,-.3,-16.0,-12.0],[-5.7,-.3,-14.05,-13.5],[-5.2,-.3,-16.0,-15.5],[2.75,4.75,-31,-10.9],[-13.25,-12.65,-27,-10.9],[-13.3,-12.3,-27,-24],[DOOR-.3,DOOR+.3,-8.4,-7.4,1]];
 const FIX=[[-3.0,-8.4,.42],[-3.35,-10.3,.50],[-3.98,-10.2,.26],[-2.75,-10.45,.26],[BX-3.8,-8.55,.18],[2.95,-10.4,.22],[-14.4,-10.6,.22],[14.6,-10.6,.22],[2.3,-10.85,.3],[1.3,-10.8,.62],[-5.95,-10.75,.5],[-5.2,-10.75,.5],[-4.3,-10.95,.35],[6.55,-10.65,.34],[5.8,-11.05,.34],[11.65,-11.05,.34],[5.7,-1.2,.1]];
 const agents=[],stills=[],held={shop:null,aisle:null};
 const agent=(n,o,plan)=>{if(o.pace>1)o.pace*=.88;const a=Object.assign({n,x:0,z:0,r:0,vx:0,vz:0,on:false,pace:1.1,rad:.30,list:[],i:0,wait:0,mv:false,stuck:0,w:1},o);a.o0=o;a.plan=plan;agents.push(a);return a};
@@ -730,7 +731,7 @@ agent('shopper',{on:true,x:-2.3,z:-12.25,pace:.95},a=>[stay(4,BACK),go(-4.5,-12.
 // two regulars take turns: up the alley, in at the door, the chilled cabinet, the till, and home with a bag
 [0,1].forEach(i=>{agent('visit'+i,{pace:i?1.15:1.28},a=>[stay((i?mid(24,32):mid(1,4))+(crowd.h<5?mid(18,45):0)),act(()=>{a.x=3.6+i*.4;a.z=-29.5;a.on=true;a.bag=false}),go(3.75,-22),go(3.7,-11.4,1),go(3.5,-9.8,1),go(-.35,-9.7),til(take('shop',a),BACK),til(take('aisle',a),BACK),go(DX,-10.75,1),go(DX,-12.05,1),go(-.62,-12.7,1),go(-.62,-15.7,1),go(-1.7,-15.75),drop('aisle',a),go(-3.1,-15.75),stay(5,BACK),go(-4.6,-15.75),stay(4,BACK),go(-1.7,-15.75),til(take('aisle',a),0),go(-.62,-15.7,1),go(-.62,-12.7,1),go(.42,-12.4),stay(5,BACK),act(()=>{a.bag=true}),go(DX,-12.05,1),go(DX,-10.75,1),go(-1.5,-9.6,1),drop('aisle',a),drop('shop',a),go(-29,-9.35),act(()=>{a.on=false})])});
 // a neighbour climbs the steps home
-agent('homer',{pace:1.12},a=>[stay(mid(1,6)),act(()=>{a.x=-29;a.z=-9.6;a.on=true}),go(-12.6,-9.9,1),go(-12.35,-11.3,1),go(-12.35,-24.2,1),go(-12.9,-26),act(()=>{a.on=false}),stay(mid(6,14))]);
+agent('homer',{pace:1.12},a=>[stay(mid(1,6)),act(()=>{a.x=-29;a.z=-9.6;a.on=true}),go(-12.6,-9.9,1),go(-12.95,-11.3,1),go(-12.95,-24.2,1),go(-12.9,-26),act(()=>{a.on=false}),stay(mid(6,14))]);
 // two passers-by going opposite ways the whole length of the street
 agent('pass0',{pace:1.38},a=>[stay(mid(1,4)),act(()=>{a.x=-29;a.z=-9.0;a.on=true}),go(29,-9.15),stay(mid(3,9)),go(-29,-9.15),act(()=>{a.on=false})]);
 agent('pass1',{pace:1.2},a=>[stay(mid(5,8)),act(()=>{a.x=29;a.z=-9.2;a.on=true}),go(-29,-9.15),stay(mid(4,10)),go(29,-9.15),act(()=>{a.on=false})]);
@@ -758,7 +759,7 @@ agent('work5',{pace:1.48},a=>am()?[stay(later(a)),act(()=>{a.x=3.9;a.z=-29.5;a.o
  :[til(()=>now%T>15.3+i*.9&&now%T<18),act(()=>{a.x=DOOR;a.z=-7.45;a.on=true}),go(DOOR+.5,-8.5,1),...(i?[go(1.8,-9.3,1),go(21,-9.2)]:[go(-1.0,-9.35,1),go(-21,-9.3)]),act(()=>{a.on=false})]));
 // school: two small ones side by side, a girl down the steps, a boy along the street
 [0,1].forEach(i=>agent('pupil'+(2+i),{pace:1.16,rad:.22,pal:'pupil'+(3-i)},a=>{const d=am()?1:-1;return[stay(i?.05:.05),til(()=>now%30<1.5||a.runs===undefined),act(()=>{a.runs=1;a.x=-21*d-i*.1;a.z=-8.85-i*.55;a.on=true}),go(21*d,-8.85-i*.55),act(()=>{a.on=false})]}));
-agent('pupil1',{pace:1.34,rad:.27},a=>am()?[stay(later(a)),act(()=>{a.x=-12.35;a.z=-24;a.on=true}),go(-12.35,-11.3,1),go(-12.2,-9.9,1),go(21,-9.0),act(()=>{a.on=false})]:cross(a,-1,-9.0));
+agent('pupil1',{pace:1.34,rad:.27},a=>am()?[stay(later(a)),act(()=>{a.x=-12.95;a.z=-24;a.on=true}),go(-12.95,-11.3,1),go(-12.2,-9.9,1),go(21,-9.0),act(()=>{a.on=false})]:cross(a,-1,-9.0));
 agent('pupil4',{pace:1.40,rad:.28},a=>cross(a,am()?1:-1,-9.35));
 agent('pupil5',{pace:1.31,rad:.27},a=>cross(a,am()?1:-1,-8.75));
 agent('pupil0',{pace:1.46,rad:.28},a=>cross(a,am()?1:-1,-9.8));
@@ -805,7 +806,7 @@ function stepOne(a,dt){
     if(s.act){s.act();a.i++;continue}
     if(s.til){if(s.til()){a.i++;continue}a.goal=null;a.face=s.face;break}
     if(s.stay!==undefined){a.wait+=dt;if(a.wait>=s.stay){a.wait=0;a.i++;continue}a.goal=null;a.face=s.face;break}
-    if(s.at&&!s.go)s.go=s.at();const d=LEN(s.go[0]-a.x,s.go[1]-a.z);if(s!==a.leg){a.leg=s;a.best=d;a.since=now}else if(d<a.best-.08){a.best=d;a.since=now}if(d<(s.soft?a.z>-10.6&&!a.free&&!a.st?.42:.24:Math.abs(s.go[0])>19||a.st===-1&&s.go[0]<-10?.9:.07)||!(a.xr&&a.x<-4)&&(d<1.5&&now-a.since>1.1||d<4&&now-a.since>7)){a.i++;a.stuck=0;continue}if(a.goal!==s.go){a.sx=a.x;a.sz=a.z}a.goal=s.go;a.soft=s.soft;a.dist=d;break}
+    if(s.at&&!s.go)s.go=s.at();const d=LEN(s.go[0]-a.x,s.go[1]-a.z);if(s!==a.leg){a.leg=s;a.best=d;a.since=now}else if(d<a.best-.08){a.best=d;a.since=now}if(d<(s.soft?a.z>-10.6&&!a.free&&!a.st?.42:.24:Math.abs(s.go[0])>19&&!a.told||a.st===-1&&s.go[0]<-10?.9:.07)||!(a.xr&&a.x<-4)&&(d<1.5&&now-a.since>1.1||d<4&&now-a.since>7)){a.i++;a.stuck=0;continue}if(a.goal!==s.go){a.sx=a.x;a.sz=a.z}a.goal=s.go;a.soft=s.soft;a.dist=d;break}
   steer(a,dt)}
 const offRoad=a=>!!a.free||!a.st&&(a.z<-8.15&&a.z>-26&&Math.abs(a.x)<19.5||a.z>-1.72);
 const tight=a=>!!a.goal&&a.since!==undefined&&now-a.since>2.2;
@@ -1087,7 +1088,7 @@ function living(a,p,dt){const o=a.life,w=p.w,home=a.here&&!a.mv;for(const k in O
   if(o.always)o.always(p,a)}
 let meLife;
 {const L=BACK,lane=(x,z)=>a=>{const s=Math.sign(x-a.x)||1,l=-9.2-.55*rnd(),d=Math.abs(x-a.x);return d<2.5?[[x,z]]:[[a.x+s*.8,(a.z+l)/2],[a.x+s*1.8,l],[x-s*1.3,l],[x,z]]},toOf=(b,dx,dz)=>()=>{const q=WALKERS[b];return Math.atan2(q.x-dx,q.z-dz)};
- const home=[[-12.75,-9.9],[-12.35,-11.3],[-12.35,-24.2],[-12.9,-26]],W_L={k:'left',path:a=>[[a.x-1.2,-9.7],[-23,-9.4]],off:1,t:[8,26],from:[-23,-9.3]},W_R={k:'right',path:a=>[[a.x+1.2,-9.6],[22,-9.3]],off:1,t:[8,26],from:[22,-9.4]};
+ const home=[[-12.95,-9.9],[-12.95,-11.3],[-12.95,-24.2],[-12.9,-26]],W_L={k:'left',path:a=>[[a.x-1.2,-9.7],[-23,-9.4]],off:1,t:[8,26],from:[-23,-9.3]},W_R={k:'right',path:a=>[[a.x+1.2,-9.6],[22,-9.3]],off:1,t:[8,26],from:[22,-9.4]};
  const machine={k:'machine',at:'machine',when:()=>!AT('vend')&&!(WALKERS.vend.on&&Math.abs(WALKERS.vend.x-1.2)<1),path:lane(1.16,-9.98),r:L,do:'press',t:[8,10]},shopw={k:'shop',at:'shopw',path:lane(-4.9,-10.02),r:L,do:'window',t:[6,13]},cafew={k:'cafew',at:'cafew',path:lane(8.0,-10.35),r:L,do:'window',t:[6,12]};
  // the two in front of the hair salon
  life('granA',{x:-14.95,z:-10.9,r:1.05,stay:[26,52],mate:'granB',pace:.86},[{...machine,w:1.1},{k:'toys',at:'toys',when:()=>AT('sweep'),path:[[-13.4,-9.3],[-12.6,-9.2]],r:toOf('sweep',-12.6,-9.2),do:'chat',t:[9,18],w:1.2},{k:'home',path:home,off:1,t:[10,24]},{k:'salon',path:[[-15.8,-10.55]],r:L,do:'window',t:[7,13]},{k:'bikes',path:[[-17.2,-9.9],[-22.7,-10.4]],r:L,do:'window',t:[7,13],w:.7},W_L]);
@@ -1134,34 +1135,39 @@ const busX=t=>t<13?30-(30-BX)*(1-(1-seg(t,6,13))**2.4):BX-31*seg(t,21,29)**2.2;
 const FLEET=[['taxi','sedan','#c24a10',{dir:1,taxi:1,met:.35}],['silver','sedan','#9a9fa3',{dir:1,rim:.9}],['lorry','truck','#2f5f9e',{dir:1,met:.1,rim:.75}],['olive','suv','#2c3a34',{dir:1,rim:.55}],['mint','hatch','#8fb8a6',{dir:1,met:.25,rim:.95}],
   ['cream','hatch','#e6dcc2',{dir:-1,met:.2,rim:.9}],['white','suv','#e4e5e3',{dir:-1,met:.3,rim:.8}],['navy','sedan','#111c38',{dir:-1}],['school','van','#e9a90f',{dir:-1,met:.05,rim:.75}],['red','hatch','#8e1a1c',{dir:-1,met:.6,rim:.6}],['black','sedan','#15171a',{dir:-1,met:.8,rim:.85}]];
 const WANT=h=>inH(7,9.1,h)||inH(18,19.2,h)?3.0:inH(0,5,h)?190:inH(5,7,h)?18:inH(23,24,h)?70:inH(21,23,h)?24:inH(19.2,21,h)?9:7.5;
-for(const[k,body,paint_,o]of FLEET)CARS5[k]=CARV.make(body,paint_,{...o,z:o.dir>0?-3.95:-6.3});
+for(const[k,body,paint_,o]of FLEET)CARS5[k]=CARV.make(body,paint_,{...o,z:o.dir>0?-3.85:-6.3});
 for(const k in CARS5){const c=CARS5[k];c.kind||=k;c.len||=10.6;if(c.big===undefined&&c.len>9)c.ready=true;c.big=c.len>9;c.on=false;c.s=c.v=0;c.top=8}
-const LANES=[1,-1].map(d=>({d,l:Object.values(CARS5).filter(c=>c.dir===d),next:0,big:d>0?9:16}));
-let carWas=0,carT=null,carSeed=7;const cr=()=>(carSeed=carSeed*16807%2147483647)/2147483647;
+// the cyclist is one of the lane: enters only where there is room, and the cars stay behind
+const CYC={kind:'cyc',mine:true,big:false,dir:1,len:1.9,on:false,s:0,v:0,top:3.73,n:-1,hold:null,z:-2.72};
+const LANES=[1,-1].map(d=>({d,l:Object.values(CARS5).filter(c=>c.dir===d),next:0,big:d>0?9:16,keep:false}));LANES[0].l.push(CYC);
+const RIDES={ride:false,bike:null},inCyc=()=>may('cyc')&&cur.rain<=.3&&cur.snow<=.5;let carWas=0,carT=null,carSeed=7;const cr=()=>(carSeed=carSeed*16807%2147483647)/2147483647;
 function carStep(T0,h){const t=((T0%T)+T)%T,sig=carAt(t),busOn=crowd.bus&&t>6&&t<29,bx=busX(t);
   for(const L_ of LANES){const d=L_.d,run=L_.l.filter(c=>c.on).sort((a,b)=>b.s-a.s),line=d>0?LINE[1]:-LINE['-1'],bus_=d<0&&busOn?{s:-bx,v:t<13||t>21?Math.abs(busX(t+.05)-bx)/.05:0,len:7.05}:null;
     // nobody stops on the crossing: wait at the line while the bus stands just behind it
     const shut=V8&&(sig!=='green'||d<0&&crowd.bus&&t>9.5&&t<22.2);
+    // the village bus keeps to its timetable: whoever is still in front of it when it comes hurries on
     for(const c of run){let gap=1e3,lv=c.top;const front=c.s+c.len/2;for(const o of[...run,bus_])if(o&&o!==c&&o.s>c.s&&o.s-o.len/2-front<gap){gap=o.s-o.len/2-front;lv=o.v}
-      if(shut){const q=line-front;if(q>-.3&&(sig==='red'||q>c.v*c.v/7||c.v<1)&&q<gap){gap=q;lv=0}}
-      gap=Math.max(.05,gap-(lv===0?.35:1.0));const w=.5+c.v*.85+Math.max(0,c.v*(c.v-lv)/4.6),a=2.3*(1-(c.v/c.top)**4-(w/gap)**2);c.v=Math.max(0,c.v+Math.max(-7,a)*h);if(c.hold!=null)c.v=Math.min(c.v,Math.sqrt(3.2*Math.max(0,c.hold-c.s)));c.s+=c.v*h;if(c.s>(c.big?36:33))c.on=false}
-    L_.next-=h;L_.big-=h;const last=run.length?run[run.length-1]:null,clear=!last||last.s-last.len/2>-24.5,busNear=d<0&&crowd.bus&&(t>3.2&&t<8.6);
-    const big=L_.l.find(c=>c.big&&!c.on),free=!last||last.s-last.len/2>-20;if(big&&L_.big<=0&&crowd.v>.5&&inH(4.6,24,crowd.h)&&free&&(d>0?t>22&&t<30||t>43.5||t<7:t>23.5&&t<29)){big.on=true;big.s=-34;big.top=7.4+cr()*.8;big.v=Math.min(big.top,last?Math.max(3,last.v+.5):8);L_.big=((d>0?50:62)+cr()*45)*(inH(22,5.5,crowd.h)?2.4:1);L_.next=Math.max(L_.next,2.4)}
-    else if(L_.next<=0&&clear&&!busNear&&crowd.v>.5&&!(d<0&&big&&L_.big<=0&&t>14&&t<29)){const f=L_.l.filter(c=>!c.on&&!c.big&&c.ready&&!c.mine&&c!==L_.was&&(WANT(crowd.h)<70||c.kind!=='v2')&&(c.body!=='van'||inH(8,20,crowd.h)));if(f.length){const c=f[Math.floor(cr()*f.length)];L_.was=c;c.on=true;c.s=-31.5;c.top=7.2+cr()*1.8;c.v=Math.min(c.top,last?Math.max(2,Math.min(8,last.v+1)):8);L_.next=WANT(crowd.h)*(.35+1.3*cr())}else L_.next=.6}}}
-function carsTo(t){if(carT===null||t<carT-.01||t-carT>4){for(const c of Object.values(CARS5))c.on=false;for(const l of LANES)l.next=cr()*WANT(crowd.h);carT=t-60;const v=crowd.v;crowd.v=1;while(carT<t){carStep(carT,.1);carT+=.1}crowd.v=v;carT=t}else while(carT<t){const h=Math.min(1/30,t-carT);carStep(carT,h);carT+=h}
+      const flee=bus_&&t<13&&c.s>bus_.s&&!c.mine;if(shut&&!flee&&!(c===CYC&&sig==='amber')){const q=line-front;if(q>-.3&&(sig==='red'||q>c.v*c.v/7||c.v<1)&&q<gap){gap=q;lv=0}}
+      gap=Math.max(.05,gap-(lv===0?.35:1.0));const w=.5+c.v*.85+Math.max(0,c.v*(c.v-lv)/4.6),a=2.3*(1-(c.v/(flee?12:c.top))**4-(w/gap)**2);c.v=Math.max(0,c.v+Math.max(-7,a)*h);if(c.hold!=null)c.v=Math.min(c.v,Math.sqrt(3.2*Math.max(0,c.hold-c.s)));c.s+=c.v*h;if(c.s>(c.big?36:33))c.on=false}
+    L_.next-=h;L_.big-=h;const last=run.length?run[run.length-1]:null,clear=!last||last.s-last.len/2>-24.5,busNear=d<0&&crowd.bus&&(t>2.2&&t<8.6);
+    const n_=Math.floor(T0/T),st_=23-(n_%2)*.8,due=d>0&&CYC.n!==n_&&t>st_-3&&t<st_+2&&!RIDES.ride&&inCyc();if(due&&t>st_&&clear&&crowd.v>.5){CYC.n=n_;CYC.on=true;CYC.s=-31;CYC.v=3.7}
+    const keep=L_.keep||due;
+    const big=L_.l.find(c=>c.big&&!c.on),free=!last||last.s-last.len/2>-20;if(!keep&&big&&L_.big<=0&&crowd.v>.5&&inH(4.6,24,crowd.h)&&free&&(d>0?t>22&&t<30||t>43.5||t<7:t>23.5&&t<29)){big.on=true;big.s=-34;big.top=7.4+cr()*.8;big.v=Math.min(big.top,last?Math.max(3,last.v+.5):8);L_.big=((d>0?50:62)+cr()*45)*(inH(22,5.5,crowd.h)?2.4:1);L_.next=Math.max(L_.next,2.4)}
+    else if(L_.next<=0&&clear&&!busNear&&!keep&&crowd.v>.5&&!(d<0&&big&&L_.big<=0&&t>14&&t<29)){const f=L_.l.filter(c=>!c.on&&!c.big&&c.ready&&!c.mine&&c!==L_.was&&(WANT(crowd.h)<70||c.kind!=='v2')&&(c.body!=='van'||inH(8,20,crowd.h)));if(f.length){const c=f[Math.floor(cr()*f.length)];L_.was=c;c.on=true;c.s=-31.5;c.top=7.2+cr()*1.8;c.v=Math.min(c.top,last?Math.max(2,Math.min(8,last.v+1)):8);L_.next=WANT(crowd.h)*(.35+1.3*cr())}else L_.next=.6}}}
+function carsTo(t){if(carT===null||t<carT-.01||t-carT>4){for(const c of Object.values(CARS5))c.on=false;CYC.on=false;CYC.n=-1;for(const l of LANES)l.next=cr()*WANT(crowd.h);carT=t-60;const v=crowd.v;crowd.v=1;while(carT<t){carStep(carT,.1);carT+=.1}crowd.v=v;carT=t}else while(carT<t){const h=Math.min(1/30,t-carT);carStep(carT,h);carT+=h}
   for(const k in CARS5){const c=CARS5[k];c.visible=c.on;if(!c.on)continue;c.position.x=c.dir*c.s;c.position.y=-.12+.004*S(t*17+c.top);for(const w of c.wheels)w.rotation.z=-c.position.x/c.r;if(c.stop)c.stop.visible=c.v<c.was-.012||c.v<.3;if(c.nod)c.nod(c.was-c.v,t-carWas);c.was=c.v}carWas=t}
-let busT=-1;const RIDES={ride:false,bike:null};
+let busT=-1;
 function traffic(){const n=Math.floor(clock/T),t=clock-n*T;busT=bus.visible?t:-1;const x=busX(t);
   bus.position.x=x;bus.position.y=-.12+(t>13&&t<21?Math.sin(clock*22)*.004:0);if(t<6||t>29)crowd.bus=busAt(crowd.h);bus.visible=t>6&&t<29&&(crowd.bus||crowd.swap);bus0.u.uFade.value=crowd.swap?Math.min(.999,1-crowd.v):0;for(const w of bus.wheels)w.visible=crowd.v>.5||!crowd.swap;for(const w of bus.wheels)w.rotation.z=-x/.30;
   carsTo(clock);
-  const u=(t-(V8?23:26)-(n%2)*2)/15;if(u>0&&u<1&&may('cyc')&&crowd.v>.5&&!RIDES.ride)bike.ride(-28+56*u,-2.72+.05*S(clock*.8),1,clock);else bike.visible=PEOPLE.cyc.visible=false}
+  if(CYC.on&&!inCyc())CYC.on=false;if(CYC.on&&crowd.v>.5)bike.ride(CYC.s,CYC.z+.05*S(clock*.8),1,clock);else bike.visible=PEOPLE.cyc.visible=false}
 let ran=-1;
 const beside=(a,p)=>{let g=0,sd=0;const rm=room_(a),c=Math.cos(a.r),n=Math.sin(a.r);for(const o of agents){if(o===a||!o.on||o.n===a.pal||!a.mv&&!o.mv)continue;const x=o.x-a.x,z=o.z-a.z,d=LEN(x,z);if(d>1.05||d<.01||room_(o)!==rm)continue;const l=x*c-z*n,k=Math.min(1,(1.05-d)/.45)*Math.min(1,Math.abs(l)/d*1.3);if(k>g){g=k;sd=l>0?1:-1}}
   if(!g)return;const w=p.w,i=sd>0?1:0;w.twist+=sd*(a.mv?.52:.34)*g;w.swing[i]*=1-.9*g;w.swing[1-i]*=1-.35*g};
 const tv=new Vector3(),BUYFISH_T={see:BUYFISH.see,say:{...BUYFISH.say,f:(w,u,q,p)=>{p.gaze(.72,1.5,-13.95);w.H[1]={at:[.16,1.10+.03*S(u*4),.33],d:[-.1,.05,1],n:[-.3,-.9,0]}}},wait:{...BUYFISH.wait,to:[[2,'wait'],[1,'pay']]},pay:{t:[1.2,1.8],f:w=>{w.pitch=.40;w.lean=.08;w.H[1]={at:[.08,1.10,.47],d:[0,-.05,1],n:[0,-1,0]}},to:'wait'}};
 function street(dt){POSE.dt=dt;if(crowdTick(wish().h,dt,location.hash==='#test'))refill();traffic();if(ran<0){ran=0;now=clock-60;for(let i=0;i<900;i++)people(1/15);}
   let s=dt;while(s>1e-4){const h=Math.min(1/30,s);people(h);s-=h}
-  for(const a of agents){const wn=who(a),p=PEOPLE[wn];p.visible=a.on;if(!a.on){a.was=false;a.fish=false;continue}if(!a.was){a.was=true;a.jump=1;if(crowd.v>0&&ran>0&&!a.life)WARDROBE.dress(wn)}let y=0;if(a.yf)y=a.yf(a.x,a.z);else if(a.y0!==undefined)y=a.y0;else if(a.z<-12.8&&a.x<-11)y=stepY(a.z);else if(a.z<-11.55&&a.x>-6&&a.x<1.2)y=.1;else if(a.xr)y=groundY(a.x,a.z);if(a.jump)p.fresh();p.position.x=a.x;p.position.z=a.z;p.position.y+=(y-p.position.y)*(dt&&!a.jump?Math.min(1,dt*9):1);a.jump=0;p.rotation.y=a.r;p.ground=a.yf?a.yf:a.y0!==undefined?null:a.xr?groundY:a.z<-12.8&&a.x<-11?(x,z)=>stepY(z):null;p.sh.visible=p.position.y>-.14;const w=p.w,quiet=!a.mv;
+  for(const a of agents){const wn=who(a),p=PEOPLE[wn];p.visible=a.on;if(!a.on){a.was=false;a.fish=false;continue}if(!a.was){a.was=true;a.jump=1;if(crowd.v>0&&ran>0&&!a.life)WARDROBE.dress(wn)}let y=0;if(a.yf)y=a.yf(a.x,a.z);else if(a.y0!==undefined)y=a.y0;else if(a.z<-12.8&&a.x<-11)y=stepY(a.z);else if(a.z<-11.55&&a.x>-6&&a.x<1.2)y=.1;else if(a.xr)y=groundY(a.x,a.z);if(a.jump)p.fresh();p.position.x=a.x;p.position.z=a.z;p.position.y+=(y-p.position.y)*(dt&&!a.jump?Math.min(1,dt*9):1);a.jump=0;p.rotation.y=a.r;p.ground=a.yf?a.yf:a.y0!==undefined?null:a.z<-12.8&&a.x<-11?(x,z)=>stepY(z):a.xr?groundY:null;p.sh.visible=p.position.y>-.14;const w=p.w,quiet=!a.mv;
     if(a.life){living(a,p,dt);p.sh.visible=true}else{
      if(p.held.sack&&a.n.startsWith('visit'))p.held.sack.on=!!a.bag;if(p.held.paper)p.held.paper.on=!!a.fish;
      const pal=a.pal&&agents.find(b=>b.n===a.pal),by=pal&&pal.on?LEN(pal.x-a.x,pal.z-a.z):9;
@@ -1177,7 +1183,7 @@ function street(dt){POSE.dt=dt;if(crowdTick(wish().h,dt,location.hash==='#test')
      // grandfather and grandchild go hand in hand
      if(by<.95&&a.n.startsWith('off')){const q=PEOPLE[a.pal],kid=PEOPLE.off1;tv.set(pal.x,1,pal.z);p.toBody(tv);const i=tv.x>0?1:0;w.H[i]={w:1,at:[(a.x+pal.x)/2,kid.position.y+kid.J[9].y*.86,(a.z+pal.z)/2],e:[SG[i]*.3,-.7,-.7],v:16}}
      if(a.mv)p.till=false}
-    a.wn=wn;if(p.M.sit<.05)beside(a,p);if(wn==='me')ME.move(p,a,dt);shelter(wn,a.x,wn==='me'&&(a.in_&&a.in_!=='roof'||a.act==='meramen'||a.act==='mesit'||a.act==='mehold'||a.free==='seat')?-14:a.z);p.step(dt)}
+    a.wn=wn;if(p.M.sit<.05)beside(a,p);if(wn==='me')ME.move(p,a,dt);shelter(wn,a.x,wn==='me'&&(a.in_&&a.in_!=='roof'||a.act==='meramen'||a.act==='mesit'||a.act==='mehold'||a.free==='seat')?null:a.z);p.step(dt)}
   for(const n in IDLE){if(WALKERS[n])continue;const p=PEOPLE[n],was=p.visible;p.visible=may(n);if(!p.visible)continue;if(!was)p.fresh();IDLE[n](p,clock);p.step(dt)}
   let open=catDoor;for(const a of agents)if(a.on&&Math.abs(a.x-DX)<1.6)open=Math.max(open,Math.min(1,Math.max(0,(1.7-LEN((a.x-DX)*1.3,a.z+11.6))/.8)));doorO+=(open-doorO)*(dt?1-Math.exp(-dt*7):1);door.position.x=1.18*doorO*doorO*(3-2*doorO);slideD(dt);
   slide(dt);monetDay(dt);outside();if(window.after_)after_({cat,CATS,MON_,FW,CITYn,PEOPLE,agents,WALKERS,SPOT,DOES,living,clock,now,WARDROBE,cur,CARS5,carAt,T,crowd});romp(dt);BIRDS.go(clock,dt);SEASON.go(clock,dt)}
@@ -1725,7 +1731,7 @@ const BRO={cr0:['#c8ccd0',0],cr1:['#3b3f48',0],cr2:['#d8c04a',0],cr3:['#7fa0b8',
 const canopy=c=>{const l=[],g=new THREE.SphereGeometry(.80,16,5,0,6.2832,0,.86);g.applyMatrix4(TF(0,-.80*.62+.02,0,0,0,0,1,.62,1));l.push([g,c,TF(0,.86,0)]);for(let i=0;i<8;i++){const a=i/8*6.2832;l.push([rodG([0,.84,0],[Math.cos(a)*.60,.655,Math.sin(a)*.60],.005,4),'#8a8d90'])}l.push([rodG([0,-.10,0],[0,.93,0],.0085,6),'#7d8084'],[Cy(.018,.13,8),'#2a2320',TF(0,-.05,0)]);return join(l)};
 for(const n in BRO){const p=PEOPLE[n];p.bro=new THREE.Mesh(canopy(BRO[n][0]),paint);p.bro.visible=false;p.add(p.bro)}
 const OUTDOOR=(x,z)=>!(x<-7.0&&z>-.40)&&(z>-11.2||x>2.5&&x<5||x<-11.7),hv=new Vector3();
-function shelter(n,x,z){const p=PEOPLE[n];if(!p.bro)return;const on=cur.rain>.3&&p.visible&&OUTDOOR(x,z);p.bro.visible=on;if(!on){const q=p.held.paper;if(q?.o){q.at=q.o.at;q.b=q.o.b}return}const pb=p.held.paper;if(pb){pb.o||={at:pb.at,b:pb.b};const g=p.G.R.g;pb.b=14;pb.at=pb.o.r||=TF(g.x,g.y-.09,g.z+.01)}p.w.H[0]={at:[-.115,1.13,.235],d:[.55,.05,.83],n:[.83,0,-.55],e:[-.42,-.95,-.35],v:7};if(p.raise)p.w.H[0]=p.raise;
+function shelter(n,x,z){const p=PEOPLE[n];if(!p.bro)return;const on=cur.rain>.3&&p.visible&&z!==null&&OUTDOOR(x,z);p.bro.visible=on;if(!on){const q=p.held.paper;if(q?.o){q.at=q.o.at;q.b=q.o.b}return}const pb=p.held.paper;if(pb){pb.o||={at:pb.at,b:pb.b};const g=p.G.R.g;pb.b=14;pb.at=pb.o.r||=TF(g.x,g.y-.09,g.z+.01)}p.w.H[0]={at:[-.115,1.13,.235],d:[.55,.05,.83],n:[.83,0,-.55],e:[-.42,-.95,-.35],v:7};if(p.raise)p.w.H[0]=p.raise;
   let up=0,tx=0,tz=0;for(const m in PEOPLE){const q=PEOPLE[m];if(q===p||!q.visible||!q.bro?.visible)continue;const ax=q.position.x-x,az=q.position.z-z,d=LEN(ax,az);if(d>1.45||d<.01||Math.abs(q.position.y-p.position.y)>.6)continue;const g=ease(Math.min(1,(1.45-d)/.6)),c=Math.cos(p.rotation.y),v=Math.sin(p.rotation.y);if((p.J[2].y-q.J[2].y||(m<n?1:-1)*.001)>0)up=Math.max(up,g);tx-=(ax*v+az*c)/d*g*.17;tz+=(ax*c-az*v)/d*g*.17}
   const bt=p.brt||(p.brt=[0,0,0]),bk=1-Math.exp(-(POSE.dt||.03)*7);bt[0]+=(up-bt[0])*bk;bt[1]+=(Math.max(-.2,Math.min(.2,tx))-bt[1])*bk;bt[2]+=(Math.max(-.2,Math.min(.2,tz))-bt[2])*bk;p.w.H[0].at[1]+=.21*bt[0];
   p.after=()=>{p.after=null;p.grip(0,hv);const sx=-hv.x*.30-.02,sz=-.10;p.bro.position.copy(hv);p.bro.rotation.set(sz+bt[1],0,sx+bt[2])}}
@@ -2012,7 +2018,7 @@ const SEASON=(()=>{
     for(const m of puffs){m.t+=dt;const u=m.t/1.5;m.visible=u<1&&wi>.3&&CROWD.value>.5;if(!m.visible)continue;const e=1-Math.exp(-m.t*2.2);m.material.uniforms.s.value=.07+.26*e;m.material.uniforms.al.value=.34*wi*Math.min(1,m.t*7)*(1-u);m.position.x+=m.v[0]*dt*.32*(1-u);m.position.z+=m.v[1]*dt*.32*(1-u);m.position.y+=dt*.09}
     FW.go(t,dt);STORM.go(t,dt);SKY.go(t,dt);smoke.go(dt);TREES.go();SIGNAL.go(clock);XMAS.go();SUBW.go();STALLV.go();for(const f of STALLFIX)f[2]=STALL.on?f[3]:-2;CITY.go()}}})();
 const cam=new THREE.PerspectiveCamera();let vw=1,vh=1,BASE=[-4,4,-1,16],WIN=[-4,4,-1,16],LIM=8;
-function fit(){vw=innerWidth;vh=innerHeight;R.setSize(vw,vh,false);const a=vw/vh,wide=a>1;
+function fit(){vw=canvas.clientWidth||innerWidth;vh=canvas.clientHeight||innerHeight;R.setSize(vw,vh,false);const a=vw/vh,wide=a>1;
   let H=Math.max(wide?12.7:12.2,8.6/a);if(H*a>26.4)H=26.4/a;const B=wide?.45:-.95;BASE=[-H*a/2,H*a/2,B,B+H];keep();LIM=wide?6:8;
   const m=wide?[7.6,11.6,.20]:[2.1,B+H*.80,.21];skyU.uMoon.value.set(0,0,m[2]/D,0);sky.moon=m;sky.fr={w:H*a/2,y0:B+H*(wide?.70:.62),y1:B+H*(wide?.955:.93)};FW.fit(wide,H,B);STORM.fit(wide,H,B);SKY.fit(H*a,H,B,wide);
   const w=canvas.width,h=canvas.height,z=k=>[Math.max(2,Math.ceil(w/k)),Math.max(2,Math.ceil(h/k))];main.setSize(w,h);rtS.setSize(...z(2));rtD.setSize(...z(2));uPxH.value=h;rtB.setSize(...z(8));rtC.setSize(...z(8));pu.uPx.value.set(2/w,2/h)}
@@ -2037,7 +2043,7 @@ const label_=(b,ic,label)=>{label=kr(label);if(b.title===label)return;b.title=la
 const hideUI=on=>{uiOn=!on;ui.classList.toggle('off',on);shut();note('');wake();$('b-hide').setAttribute('aria-pressed',on);label_($('b-hide'),on?'noeye':'eye',on?'버튼 다시 보기':'풍경만 보기')};$('b-hide').onclick=()=>hideUI(uiOn);
 const showLang=()=>label_($('b-lang'),'globe',kr('언어','Language'));showLang();
 $('b-lang').onclick=()=>menu({by:$('b-lang'),title:kr('언어','Language'),items:[['ko','한국어'],['en','English']].map(([l,label])=>({label,lang:l,on:lang()===l,go:()=>setLang(l)}))});
-onLang(()=>{for(const b of['b-lang','b-hide','b-sound','b-block'])$(b).title='';showLang();hideUI(!uiOn);showSound();tell();ME.sync()});
+onLang(()=>{for(const b of['b-lang','b-hide','b-sound','b-block'])$(b).title='';showLang();showMusic();hideUI(!uiOn);showSound();tell();ME.sync()});
 for(const n of['pointerdown','pointerup','click','keydown','transitionstart'])document.addEventListener(n,()=>wake(),{passive:true});
 $('b-block').onclick=()=>{touched=true;hint(false);glide.v=0;want.z=want.z<1?1:ZMIN;want.x=want.y=0};
 $('b-center').addEventListener('click',()=>{yaw.goal=0;tilt.goal=32});
@@ -2058,9 +2064,19 @@ const moment=async()=>{if(frozen||ME.busy)return;hint(false);const c=picture(),t
 let sayT=0;const say_=s=>{clearTimeout(sayT);note(s);sayT=setTimeout(()=>note(''),2600)};
 const album=async()=>{if(frozen)return;frozen=true;try{const{open}=await ALBUM();await open({capture:()=>setTimeout(moment,60),closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('사진첩을 열지 못했습니다. 다시 눌러 주세요.')}};
 // ---------- music: the player and its list are loaded when the menu entry is first used, a track when it is played ----------
-let MUSIC=null;const music=async()=>{if(frozen)return;frozen=true;try{MUSIC=await import('./ui/music.js?v=1');await MUSIC.open({closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('음악을 열지 못했습니다. 다시 눌러 주세요.')}};
-const MUSIC_=()=>({icon:'music',label:'음악 듣기',note:MUSIC?.playing()?'재생 중':null,go:music});
-const MOMENTS=()=>[{icon:'camera',label:'지금 순간 담기',go:moment},{icon:'album',label:'담은 순간 보기',go:album}];
+let MUSIC=null;const music=async()=>{if(frozen)return;frozen=true;try{if(!MUSIC){MUSIC=await import('./ui/music.js?v=2');MUSIC.onchange(()=>UI.music.set(!!MUSIC.playing()))}await MUSIC.open({closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('음악을 열지 못했습니다. 다시 눌러 주세요.')}};
+// UI.music.on: something plays, from the player or from anywhere else that says so with UI.music.set(true); the event 'music' tells everybody
+UI.music={on:false,open:()=>music(),set(on){on=!!on;if(on===this.on)return;this.on=on;$('g-moment').classList.toggle('play',on);showMusic();ME.sync();dispatchEvent(new CustomEvent('music',{detail:{on}}))}};UI.moment=()=>moment();
+const showMusic=()=>{const l=kr('음악 듣기')+(UI.music.on?', '+kr('재생 중'):''),b=$('b-music');b.title=l;b.setAttribute('aria-label',l)};$('b-music').onclick=()=>music();
+// ---------- hidden moments: the list with hints, and the ones that were seen (ui/secrets.js) ----------
+let SEC=null;const secrets=()=>{if(frozen||!SEC)return;frozen=true;SEC.open({closed:()=>{frozen=false;canvas.focus({preventScroll:true})},go:o=>{Object.assign(pick,{k:o.k||pick.k,h:o.k?null:pick.h,w:o.w||pick.w,s:o.s||pick.s});dry();hoursOf();recentre();move();tell()}})};
+const SECRETS=()=>SEC?[{icon:'hidden',label:kr('숨은 순간','Hidden moments'),note:`${SEC.count()}/${SEC.total}`,go:secrets}]:[],ALBUM_={icon:'album',label:'담은 순간 보기',go:album};
+const foundIt=({id,obj,at}={})=>{if(!SEC?.wants(id)||frozen||ME.busy||document.hidden||!LOAD_DONE())return;let x,y;if(obj){for(let o=obj;o;o=o.parent)if(!o.visible)return;const v=obj.getWorldPosition(new Vector3()).project(cam);if(v.z>1)return;x=(v.x+1)/2;y=(1-v.y)/2}else if(at){x=at[0]/vw;y=at[1]/vh}if(x!==undefined&&!(x>.04&&x<.96&&y>.04&&y<.96))return;
+  SEC.keep(id,picture(),x,y);if(uiOn)say_(kr(`숨은 순간을 찾았습니다: ${SEC.name(id)}`,`Hidden moment found: ${SEC.name(id)}`))};
+addEventListener('found',e=>foundIt(e.detail));
+const LOAD_DONE=()=>ui.classList.contains('on');
+import('./ui/secrets.js?v=1').then(m=>{SEC=m;setInterval(()=>{if(near.z>1.6||blockB>.1)return;const u=skyU;if(u.uAur.value>.5)foundIt({id:'aurora'});if(u.uSho.value.w>.15||u.uSho2.value.w>.15)foundIt({id:'meteor'});if(u.uBow.value.w>.6)foundIt({id:'rainbow'});if(SKY.geese&&Math.abs(SKY.geese.x)<.45)foundIt({id:'geese'});if(FW.on&&FW.age>.35&&FW.age<1.4)foundIt({id:'fireworks'})},150)}).catch(e=>console.warn(e));
+const MOMENTS=()=>[{icon:'camera',label:'지금 순간 담기',go:moment},ALBUM_,...SECRETS()];
 $('b-moment').onclick=()=>menu({by:$('b-moment'),title:'순간',items:MOMENTS()});ALBUM().then(a=>a.badge()).catch(()=>{});
 // ---------- small sounds with a place of their own: the closer one looks, the better they are heard ----------
 // The ear stands where the view is centred. From far away everything is faint and dull; zoom in and what is there comes forward.
@@ -2257,6 +2273,8 @@ const SEASAY={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'},SEA0
 const real=REAL,pick={h:null,w:null,s:null,k:null},seaPick=()=>pick.s||seasonNow(),away=()=>seaPick()!==seasonNow();
 // dawn and sunset come at their own hour in every season
 const hoursOf=()=>{const s=sunIn(seaPick());HOURS.dawn[1]=s.up-.5;HOURS.gold[1]=s.down-.25;if(pick.k)pick.h=HOURS[pick.k][1]};hoursOf();
+// no snow in summer: what was snow falls as rain
+const dry=()=>{if(seaPick()==='summer'&&pick.w==='snow')pick.w='rain'};
 let goal2=null,open_='';
 const wish=()=>({h:pick.h??seoul().h,...(pick.w?SKIES[pick.w]:away()?SEA0:realSky()[3]),sea:only(seaPick()),sun:sunIn(seaPick())});
 function apply(b=0){const s=cur;skyU.uG.value.forEach((v,i)=>v.set(...L.g[i]));skyU.uGl.value.set(...L.glow,L.side);skyU.uSt.value=L.star;skyU.uMo.value=L.moon;skyU.uC.value=s.cloud;const wm=mixA(L.g[3],L.g[2],.5).map((v,i)=>v*.62+L.glow[i]*.45+L.sun[i]*.30+.01),dk=L.g[2].map((v,i)=>v*.62+L.g[1][i]*.2),flat=mixA(L.g[2],L.g[1],.5),c=cl01((s.cloud-.4)/.6);skyU.uLit.value.set(...mixA(wm,flat.map(v=>v*1.10),c));skyU.uDk.value.set(...mixA(dk,flat.map(v=>v*.80),c));
@@ -2278,6 +2296,7 @@ function tickLight(dt,b){const pn=performance.now(),rd_=dt?Math.min(.4,(pn-wall)
 const day_=l=>new Intl.DateTimeFormat(l,{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'long'}),DAYS_={ko:day_('ko-KR'),en:day_('en-GB')},day={format:d=>DAYS_[lang()].format(d)};
 const clockText=h=>{const m=Math.round(h*60)%1440,H=Math.floor(m/60);return lang()==='en'?`${H}:${String(m%60).padStart(2,'0')}`:`${H<12?'오전':'오후'} ${H%12||12}:${String(m%60).padStart(2,'0')}`};
 const icon=(e,i)=>{const n='#w-'+i;if(e.dataset.i!==n){e.dataset.i=n;e.innerHTML=`<use href="${n}"/>`}};
+const SNOWB=document.querySelector('[data-w=snow]');
 function tell(){const h=wish().h,sn=sunIn(seaPick()),dark=h<sn.up||h>sn.down,s=pick.w?SAY[pick.w]:away()?SAY.clear:[realSky()[1],realSky()[2]],ic=dark&&s[1]==='sun'?'moon':s[1];
   // 12.31 木 and 24 hours; words are only read aloud and kept with a moment
   const sd=new Date(Date.now()+324e5),two=v=>String(v).padStart(2,'0'),mi=Math.round((pick.h??0)*60)%1440,ck=pick.h===null?two(sd.getUTCHours())+':'+two(sd.getUTCMinutes()):two(Math.floor(mi/60))+':'+two(mi%60),dy=pick.s?kr(SEASAY[pick.s]):`${sd.getUTCMonth()+1}.${sd.getUTCDate()} ${lang()==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][sd.getUTCDay()]:'日月火水木金土'[sd.getUTCDay()]}`;if($('u-time').textContent!==ck)$('u-time').textContent=ck;$('u-day').textContent=dy;icon($('u-icon'),ic);
@@ -2285,6 +2304,7 @@ function tell(){const h=wish().h,sn=sunIn(seaPick()),dark=h<sn.up||h>sn.down,s=p
   for(const b of document.querySelectorAll('[data-h]'))b.setAttribute('aria-pressed',b.dataset.h==='now'?pick.h===null:pick.h!==null&&Math.abs(HOURS[b.dataset.h][1]-pick.h)<.02);
   for(const b of document.querySelectorAll('[data-w]'))b.setAttribute('aria-pressed',b.dataset.w==='now'?!own:(pick.w||(away()?'clear':''))===b.dataset.w);
   for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',b.dataset.s==='now'?!pick.s:pick.s===b.dataset.s);
+  {const b=SNOWB,no=seaPick()==='summer';if(b.disabled!==no){b.disabled=no}const l=no?kr('눈, 여름에는 내리지 않습니다','Snow, not in summer'):kr('눈');if(b.title!==l){b.title=l;b.setAttribute('aria-label',l)}}
   if(document.activeElement!==$('u-range')||pick.h===null)$('u-range').value=h;$('u-range').setAttribute('aria-valuetext',clockText(h));$('b-now').hidden=pick.h===null&&!pick.w&&!pick.s}
 const pane=()=>{cue(false);open_=open_?'':'all';$('p-all').hidden=!open_;$('b-card').setAttribute('aria-expanded',!!open_);wake();if(open_)note('');hold(!!open_)};
 $('b-card').onclick=pane;
@@ -2293,7 +2313,7 @@ const CUES={gold:{k:'gold'},snow:{k:'night',w:'snow',s:'winter'},spring:{k:'noon
 const cue=on=>{if(on){let done=false;try{done=!!localStorage.getItem('cue-clock')}catch{}if(done||!$('b-now').hidden||open_)return false}else if(cued||open_==='')try{localStorage.setItem('cue-clock','1')}catch{}cued=on;if(on)cueT=performance.now();$('cue').hidden=!on;$('now').classList.toggle('cue',on);wake();return on};
 $('cue').addEventListener('click',e=>{const c=CUES[e.target.closest('button')?.dataset.cue];if(!c)return;cue(false);Object.assign(pick,{k:c.k,w:c.w||null,s:c.s||null});hoursOf();move();tell()});
 $('b-cred').onclick=()=>$('p-cred').showModal();$('x-cred').onclick=()=>$('p-cred').close();
-$('p-all').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id)return;const{h,s:q,w}=b.dataset;if(h){pick.k=h==='now'?null:h;pick.h=h==='now'?null:HOURS[h][1]}else if(q){pick.s=q==='now'?null:q;hoursOf()}else if(w)pick.w=w==='now'?null:w;move();tell()});
+$('p-all').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id)return;const{h,s:q,w}=b.dataset;if(h){pick.k=h==='now'?null:h;pick.h=h==='now'?null:HOURS[h][1]}else if(q){pick.s=q==='now'?null:q;hoursOf()}else if(w)pick.w=w==='now'?null:w;dry();move();tell()});
 $('b-now').onclick=()=>{pick.h=pick.w=pick.s=pick.k=null;hoursOf();move();tell()};
 $('u-range').addEventListener('input',e=>{pick.h=+e.target.value;pick.k=null;goal2={from:{...cur,sun:{...SUN}},d:((pick.h-cur.h+36)%24)-12,w:wish(),t:0,len:.12};tell()});
 let cueT=0;canvas.addEventListener('pointerdown',()=>{shut();if(cued&&performance.now()-cueT>4000){cued=false;$('cue').hidden=true;$('now').classList.remove('cue')}});
@@ -2306,16 +2326,17 @@ if(location.hash!=='#test'){ask();setInterval(ask,15*60000);document.addEventLis
 const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=null,p=null,a=null,turn=0,fade=1,down=-1,said=-9,wide=0,tall=2,busy=false;const tag=$('me-name'),v=new Vector3(),w_=new Vector3(),seen={get value(){return CROWD.value*fade}};
   const glow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),seaMat('uniform float s,al;void main(){v=uv*2.-1.;vR=al;vN=vec3(0.,0.,1.);vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.);vP=(uInv*modelMatrix*vec4(0.,0.,0.,1.)).xyz;c.xy+=position.xy*s;gl_Position=projectionMatrix*c;}','void main(){trim();float d=length(v),core=smoothstep(.30,.20,d),halo=pow(max(0.,1.-d),2.2);gl_FragColor=vec4(mix(vec3(1.35,.74,.24),vec3(1.95,1.62,1.05),core),vR*max(core,halo*.62));}',{s:{value:.4},al:{value:0}},{transparent:true,depthWrite:false}));glow.renderOrder=10;glow.visible=false;glow.frustumCulled=false;world.add(glow);
   const store=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}};
-  const away_=()=>{if(!p)return;const i=agents.indexOf(a);if(i>=0)agents.splice(i,1);for(const k in SPOT)if(SPOT[k]===a)delete SPOT[k];delete WALKERS.me;delete PEOPLE.me;delete IDLE.me;world.remove(p,p.cs);SHAPES.delete(DATA.people.me);p.body_.dispose();p.mat_.dispose();p=a=null;glow.visible=false};
-  const put_=async(look,drop)=>{const n=++turn,[{figure}]=await Promise.all([import('./me/figure.js?v=3'),loadMore()]),{g,m}=await figure(look,THREE);if(n!==turn)return;away_();DATA.people.me=m;SHAPES.set(m,Promise.resolve(g));const q=await human('me');if(n!==turn){world.remove(q);return}
-    q.mat_.uniforms.uVis=seen;q.lay=m.lay;q.top=m.top;q.cs=new THREE.Mesh(plane,figM);q.cs.renderOrder=1;q.cs.visible=false;world.add(q.cs);q.bro=new THREE.Mesh(canopy(BRO.student[0]),paint);q.bro.visible=false;q.add(q.bro);q.take('phone','R',1);q.held.phone.on=false;q.visible=false;
-    IDLE.me=(p,t,a)=>Math.floor((clock-a.h0)/13)%3===1?mind(p,'mephone',PHONE,clock):ease_(p,a);PEOPLE.me=q;p=q;a=meLife();a.first=false;a.h0=clock;S=look;tall=m.top;tag.textContent=look.name;fade=drop?1:0;down=drop&&!calm?0:-1;a.jump=1;q.fresh()};
+  const away_=()=>{if(!p)return;const i=agents.indexOf(a);if(i>=0)agents.splice(i,1);for(const k in SPOT)if(SPOT[k]===a)delete SPOT[k];delete WALKERS.me;delete PEOPLE.me;delete IDLE.me;world.remove(p,p.cs);SHAPES.delete(DATA.people.me);p.body_.dispose();p.phones?.geometry.dispose();p.mat_.dispose();p=a=null;glow.visible=false};
+  const restyle=async look=>{const old=a;if(!old)return;store(look);await put_(look,false,old)};
+  const put_=async(look,drop,keep)=>{const n=++turn,[{figure}]=await Promise.all([import('./me/figure.js?v=4'),loadMore()]),{g,m,phones}=await figure(look,THREE);if(n!==turn)return;away_();DATA.people.me=m;SHAPES.set(m,Promise.resolve(g));const q=await human('me');if(n!==turn){world.remove(q);return}
+    q.mat_.uniforms.uVis=seen;if(phones){q.phones=new THREE.Mesh(phones,q.mat_);q.phones.frustumCulled=false;q.phones.visible=false;q.add(q.phones)}q.lay=m.lay;q.top=m.top;q.cs=new THREE.Mesh(plane,figM);q.cs.renderOrder=1;q.cs.visible=false;world.add(q.cs);q.bro=new THREE.Mesh(canopy(BRO.student[0]),paint);q.bro.visible=false;q.add(q.bro);q.take('phone','R',1);q.held.phone.on=false;q.visible=false;
+    IDLE.me=(p,t,a)=>Math.floor((clock-a.h0)/13)%3===1?mind(p,'mephone',PHONE,clock):ease_(p,a);PEOPLE.me=q;p=q;a=meLife();if(keep){agents.splice(agents.indexOf(a),1,keep);a=keep;}a.first=false;a.h0=clock;S=look;tall=m.top;tag.textContent=look.name;fade=drop||keep?1:0;down=drop&&!calm?0:-1;a.jump=1;q.fresh()};
   const scr=(x,y,z)=>{v.set(x,y,z).applyMatrix4(world.matrixWorld).project(cam);return[(v.x+1)/2*vw,(1-v.y)/2*vh]};
   // ---- walking to a place that was tapped. Outside it finds its way like everybody else and crosses at green; inside the shops the way is laid out here ----
   const DOOR_={shop:{x:DX,plane:-11.55,x0:-5.9,x1:1.6,top:3.45},cafe:{x:7.95,plane:-11.55,x0:5.4,x1:11.6,top:3.35}},r0=new Vector3(),r1=new Vector3();
-  const go1=(x,z)=>({go:[x,z],soft:1}),green=()=>{const f=footAt(now);return f.go&&f.left>5.8&&f.of-f.left>.3},limit=(v,l,u)=>Math.max(l,Math.min(u,v));
+  const LANE=-12.95,go1=(x,z)=>({go:[x,z],soft:1}),green=()=>{const f=footAt(now);return f.go&&f.left>5.8&&f.of-f.left>.3},limit=(v,l,u)=>Math.max(l,Math.min(u,v));
   // the nearest place on a pavement or in an alley where one can stand
-  const snap=(x,z)=>{let far=z<-4.9;if(far&&z<-10.55&&x>2.5&&x<5)return[limit(x,3.05,4.45),limit(z,-26,-10.9)];if(far&&z<-10.55&&x>-13&&x<-11.7)return[-12.35,limit(z,-23,-10.9)];
+  const snap=(x,z)=>{let far=z<-4.9;if(far&&z<-10.55&&x>2.5&&x<5)return[limit(x,3.05,4.45),limit(z,-26,-10.9)];if(far&&z<-10.55&&x>-13.6&&x<-11.7)return[LANE,limit(z,-23,-10.9)];
     const box=()=>{x=limit(x,far?-20:-4.1,20);z=far?limit(z,-10.5,-8.4):limit(z,-1.42,.28)};box();for(let i=0;i<6;i++){for(const f of[...FIX,...stills.map(o=>[o.x,o.z,o.rad])]){const dx=x-f[0],dz=z-f[1],d=LEN(dx,dz)||.01,R=f[2]+.34;if(d<R){x+=dx/d*(R-d+.02);z+=dz/d*(R-d+.02)}}if(far&&nook(x,z))z=-9.9;box();for(let k=0;far&&k<30&&!inside(x,z+.06,{});k++)z-=.05}return[x,z]};
   // what lies under the finger, nearest first: 모네, the stall, a shop, the roof of the cafe, a place to stand, or nothing
   const FRONT=[['fish',-.75,7.6,9.95,.1,2.45],['potato',-.75,9.95,11.6,.1,2.45],['shop',-11.55,-5.9,1.6,-.1,3.45],['cafe',-11.55,5.4,11.6,-.1,3.35],['roof',-12.0,5.5,11.5,3.45,5.9],['toys',-11.85,-11.1,-8.15,-.1,3.3],['dis',-11.85,14.1,20.5,-.1,8.8]];
@@ -2324,7 +2345,7 @@ const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=nu
   const under=q=>{for(const o of ACTS.values())if(o.hit&&(!o.on||o.on())){const t=o.hit(q);if(t)return t===true?{kind:o.kind}:{kind:o.kind,...t}}if(cat.visible&&!PET){const[cx,cy]=scr(cat.position.x,cat.position.y+.2,cat.position.z),[,cb]=scr(cat.position.x,cat.position.y,cat.position.z),r=Math.max(22,Math.abs(cb-cy)*1.7);if(LEN(q.x-cx,q.y-cy)<r)return{kind:'cat'}}
     const nx=q.x/vw*2-1,ny=1-q.y/vh*2;r0.set(nx,ny,-1).unproject(cam).applyMatrix4(INV);r1.set(nx,ny,1).unproject(cam).applyMatrix4(INV).sub(r0);const g=r1.y<-1e-6?-r0.y/r1.y:-1,x=r0.x+r1.x*g,z=r0.z+r1.z*g;
     for(const[k,pz,x0,x1,y0,y1]of FRONT){const o=ACTS.get(k);if(o?o.on&&!o.on():(k==='fish'||k==='potato')&&!STALL.on)continue;if(pz<-2&&g>0&&z>pz+.4&&y0<.5)continue;const t=(pz-r0.z)/r1.z,fx=r0.x+r1.x*t,fy=r0.y+r1.y*t;if(t>0&&fx>x0&&fx<x1&&fy>y0&&fy<y1)return{kind:k}}
-    if(g<=0||z<-11.3&&!(x>2.6&&x<4.9&&z>-28||x>-13&&x<-11.7&&z>-25))return null;
+    if(g<=0||z<-11.3&&!(x>2.6&&x<4.9&&z>-28||x>-13.6&&x<-11.7&&z>-25))return null;
     if(z>.95||Math.abs(x)>21||z>-1.6&&x<-4.9)return null;return{at:snap(x,z)}};
   const FLOOR={shop:.1,cafe:.12,roof:3.5,dis:.1},inside_=k=>act(()=>{a.in_=k;a.free=k;a.y0=FLOOR[k]}),outside_=()=>act(()=>{a.in_=null;a.free=undefined;a.y0=a.yf=undefined});
   const do_=n=>act(()=>{a.act=n;a.t0=now}),rest_=act(()=>{a.act=null});
@@ -2398,7 +2419,7 @@ const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=nu
   const FAST=2.2,watch=()=>{const k=a.in_||(a.free==='toys'?'toys':null),l=a.shut_;if(k&&closed(k)){if(l!==k){a.shut_=k;const w=[...(a.act?.startsWith('me')?[stay(.7)]:[]),...leave_()];free_();a.told=true;a.list=[act(()=>{}),...w,back_()]}}else a.shut_=null;
     if(PET&&!cat.visible&&!MON_.walks){PET=null;free_();a.list=[act(()=>{}),go1(a.x,-9.6),outside_(),back_()]}if(a.act==='mefish'&&!STALL.on){free_();a.list=HOLD()}};
   const mark=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),seaMat('uniform float s;void main(){v=uv*2.-1.;vR=0.;vN=vec3(0.,1.,0.);vec4 w=modelMatrix*vec4(position*s,1.);vP=(uInv*w).xyz;gl_Position=projectionMatrix*viewMatrix*w;}','uniform float al;void main(){trim();float d=length(v),r=smoothstep(.10,.0,abs(d-.80))+.35*smoothstep(.22,.10,d);gl_FragColor=vec4(vec3(1.9,1.5,.85),al*min(1.,r));}',{s:{value:.8},al:{value:0}},{transparent:true,depthWrite:false}));mark.renderOrder=9;mark.visible=false;world.add(mark);let markT=9;
-  let later=null;const send=t=>{if(!a)return;if(down>=0||!a.on){later=t;return}later=null;const o=ACTS.get(t.kind);if(o){const c=o.closed?.();if(c){note(c);setTimeout(()=>note(''),4500);return}if(o.menu&&!t.how){const l=o.menu(t);if(l)return menu_(o.title,l.map(i=>({...i,go:i.go||(()=>send({...t,how:i.how}))})),frame(t))}if(o.steps){const fr=typeof o.far==='function'?o.far(t):o.far!==false,w=o.within?.(t),m=o.spot?.(t),out=w?[]:leave_();const st=p.M.sit>.5?[stay(.7)]:[];free_();a.told=true;a.pace=FAST;said=-9e9;if(m){mark.position.set(m[0],groundY(m[0],m[1])+.03,m[1]);markT=0}a.list=[...st,...out,...(w?[]:over(fr)),...(w||o.steps(t)),back_()];return}}
+  let later=null;const send=t=>{if(!a)return;if(t.at&&t.at[1]<-10.6&&Math.abs(t.at[0]-LANE)<.8)t={kind:'steps',z:t.at[1]};if(down>=0||!a.on){later=t;return}later=null;const o=ACTS.get(t.kind);if(o){const c=o.closed?.();if(c){note(c);setTimeout(()=>note(''),4500);return}if(o.menu&&!t.how){const l=o.menu(t);if(l)return menu_(o.title,l.map(i=>({...i,go:i.go||(()=>send({...t,how:i.how}))})),frame(t))}if(o.steps){const fr=typeof o.far==='function'?o.far(t):o.far!==false,w=o.within?.(t),m=o.spot?.(t),out=w?[]:leave_();const st=p.M.sit>.5?[stay(.7)]:[];free_();a.told=true;a.pace=FAST;said=-9e9;if(m){mark.position.set(m[0],groundY(m[0],m[1])+.03,m[1]);markT=0}a.list=[...st,...out,...(w?[]:over(fr)),...(w||o.steps(t)),back_()];return}}
     if(t.kind==='cat'&&!t.how)return CATMENU();if(closed(t.kind)){note(SHUT_[t.kind]+(SHUT_[t.kind]==='카페'?'는':'은')+' 지금 문을 닫았습니다. 시간을 낮으로 바꾸면 열립니다.');setTimeout(()=>note(''),4500);return}
     if(t.kind==='roof'&&cur.rain>.3){note('비가 와서 옥상 대신 카페 안으로 들어갑니다.');setTimeout(()=>note(''),4500);t={kind:'cafe'}}
     if(t.kind==='shop'&&a.in_==='shop'&&a.z<-11.9&&!p.till)return SHOPMENU();if((t.kind==='roof'||t.kind==='dis')&&a.in_===t.kind)return;
@@ -2412,10 +2433,12 @@ const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=nu
     // on the near side the stall may stand in between: round its end, never through it
     const e=near&&a.z<-.6&&a.x>7.3&&a.x<11.5?(a.x>9.4?11.6:7.2):a.x,out=far?[go1(a.x,-9.45)]:e!==a.x?[go1(e,a.z),go1(e,-.1)]:[go1(a.x,a.z<-.6?-.1:-.5)];
     a.list.splice(a.i,0,act(()=>{a.free='out'}),...out,act(()=>{a.free=undefined}))};
+  // two signs do something at once, with or without the own character
+  add({kind:'photo',title:'루띠 사진관',front:[-11.46,-7.94,-7.16,3.0,5.26],go:()=>UI.moment()});add({kind:'piano',title:'새론 피아노',front:[-11.6,23.6,24.3,3.12,5.08],go:()=>UI.music.open()});en({'루띠 사진관':'Rutti Photo','새론 피아노':'Saeron Piano'});
   const KIT={THREE,world,agents,PEOPLE,WALKERS,PROP,DOES,SHAPES,DATA,DX,FIX,stills,STALL,SPOT,LU,SG,BACK,cur,kr,en,PICK,paint,seaMat,plane,TF,Bx,Cy,rodG,ell,join,LEN,ease,mid,rnd,mind,sip,holdCup,cupH,onTable,follow,free,ease_,stepY,groundY,footAt,svg,
-    act,stay,til,go,go1,do_,rest_,has,add,send,then,menu:menu_,closeMenu,note:(s,ms=4500)=>{note(s);clearTimeout(KIT.nt);KIT.nt=setTimeout(()=>note(''),ms)},inside_,outside_,leave_,over,ORDER,pay,outShop,free_,back_,HOLD,scr,corners,limit,frame,squat,knees,bite,chew,enter,chat,snap,bus,wrap,UPSTAIRS,DOWNSTAIRS,STORM,STALLV,MUG,ROOF,BITE,ICON,human,canopy,recentre,seaMat,calm,sayName:()=>it.say(),FOODS:[],offRoad,THINGS,FLOOR,FRONT,cat,MON_,MON:MON_,CATS,BX,BZ,T,DOOR,crowd,CARS5,CARV,LANES,RIDES,UBK,bike,wheelG,boxShadow,patch,mayAt,vp_,mark:(x,z)=>{mark.position.set(x,groundY(x,z)+.03,z);markT=0},
+    act,stay,til,go,go1,do_,rest_,has,add,send,then,menu:menu_,closeMenu,note:(s,ms=4500)=>{note(s);clearTimeout(KIT.nt);KIT.nt=setTimeout(()=>note(''),ms)},inside_,outside_,leave_,over,ORDER,pay,outShop,free_,back_,HOLD,scr,corners,limit,frame,squat,knees,bite,chew,enter,chat,snap,bus,wrap,UPSTAIRS,DOWNSTAIRS,STORM,STALLV,MUG,ROOF,BITE,ICON,human,canopy,recentre,seaMat,calm,sayName:()=>it.say(),FOODS:[],offRoad,THINGS,FLOOR,FRONT,SHUT:SHUT_,LANE,restyle:l=>restyle(l),get look(){return S},get UI(){return typeof UI==='undefined'?null:UI},get MON(){return MON_},cat,MON_,CATS,BX,BZ,T,DOOR,crowd,CARS5,CARV,LANES,RIDES,UBK,bike,wheelG,boxShadow,patch,mayAt,vp_,mark:(x,z)=>{mark.position.set(x,groundY(x,z)+.03,z);markT=0},
     get p(){return p},get a(){return a},get clock(){return clock},get now(){return now},get PET(){return PET},set PET(v){PET=v},get late(){return LU.uLate.value>.4},get rain(){return cur.rain},get INV(){return INV},get cam(){return cam},get vw(){return vw},get vh(){return vh}};
-  const MORE=['more','talk','rides'];let more_=null;const loadMore=()=>more_??=Promise.all(MORE.map(f=>import(`./me/${f}.js?v=1`).catch(e=>console.warn(f,e)))).then(l=>l.forEach((m,i)=>{try{m?.default(KIT)}catch(e){console.warn(MORE[i],e)}}));
+  const MORE=['more','talk','rides','shops'];let more_=null;const loadMore=()=>more_??=Promise.all(MORE.map(f=>import(`./me/${f}.js?v=2`).catch(e=>console.warn(f,e)))).then(l=>l.forEach((m,i)=>{try{m?.default(KIT)}catch(e){console.warn(MORE[i],e)}}));
   const it={get rescues(){return res.n||0},rescue,get busy(){return busy},get on(){return!!p&&a.on&&p.visible},get p(){return p},get a(){return a},get look(){return S},put:put_,
     // the fall and the soft landing, laid over whatever it would be doing
     move(p,a,dt){if(fade<1)fade=Math.min(1,fade+dt*1.4);if(down<0)return;down+=dt;const w=p.w,t=down;a.vx=a.vz=0;
@@ -2423,11 +2446,11 @@ const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=nu
       else if(t<FALL+.62){const u=(t-FALL)/.62,q=u<.18?u/.18:1-ease((u-.18)/.82);if(u<.18)p.fresh();w.drop=.24*q;w.lean=.30*q;w.pitch=.25*q;w.yaw=0;for(const i of[0,1]){const s=SG[i];w.H[i]=q>.25?{at:[s*(.30+.14*q),1.0+.14*q,.12],d:[s*.4,-.3,.5],n:[0,-1,0],e:[s*.4,-.9,-.4]}:null}}
       else if(t<FALL+1.6){w.pitch=.02;w.yaw=0}else{down=-1;a.h0=now}},
     // the light, and the name while it is shown
-    draw(dt){markT+=dt;if(a&&a.told&&a.on)watch();rescue(dt);petting(dt);for(const o of ACTS.values())o.tick?.(dt,p,a);if(later&&p&&down<0&&a.on){const t=later;later=null;send(t)}{const al=p?Math.min(1,markT*6)*Math.max(0,1-(markT-.9)/1.1):0;mark.visible=al>.01;mark.material.uniforms.al.value=al*seen.value;mark.material.uniforms.s.value=.95-.25*Math.min(1,markT*3)}if(!it.on){glow.visible=false;tag.classList.remove('on');return}
+    draw(dt){markT+=dt;if(a&&a.told&&a.on)watch();rescue(dt);if(a?.told)a.pace=a.in_&&a.in_!=='ride'?1.12:a.free==='lane'?1.25:FAST;petting(dt);for(const o of ACTS.values())o.tick?.(dt,p,a);if(later&&p&&down<0&&a.on){const t=later;later=null;send(t)}{const al=p?Math.min(1,markT*6)*Math.max(0,1-(markT-.9)/1.1):0;mark.visible=al>.01;mark.material.uniforms.al.value=al*seen.value;mark.material.uniforms.s.value=.95-.25*Math.min(1,markT*3)}if(!it.on){glow.visible=false;tag.classList.remove('on');return}
       const j=p.J[2];w_.set(j.x,p.top,j.z).applyMatrix4(p.B[2]);p.updateMatrix();w_.applyMatrix4(p.matrix);if(p.bro.visible)w_.y=Math.max(w_.y,p.position.y+p.bro.position.y+.76);const ppm=vh/Math.max(.1,WIN[3]-WIN[2]);glow.visible=true;glow.position.set(w_.x,w_.y+.235+(calm?0:.022*Math.sin(clock*1.7)),w_.z);glow.material.uniforms.s.value=Math.max(.40,25/ppm);glow.material.uniforms.al.value=seen.value*(calm?1:.93+.07*Math.sin(clock*2.3));
       const on=performance.now()-said<4200&&!!S.name;tag.classList.toggle('on',on);if(on||performance.now()-said<5000){const[x,y]=scr(glow.position.x,glow.position.y+.16,glow.position.z),w=tag.offsetWidth,h=tag.offsetHeight;tag.style.transform=`translate(${Math.max(8,Math.min(vw-w-8,x-w/2)).toFixed(1)}px,${Math.max(8,y-h-4).toFixed(1)}px)`}},
     hit(q){if(!it.on||ACTS.get('fly')?.hit(q))return false;const[x0,y0]=scr(p.position.x,p.position.y,p.position.z),[x1,y1]=scr(glow.position.x,glow.position.y+.1,glow.position.z),h=Math.abs(y0-y1),r=Math.max(24,h*.26);return q.x>Math.min(x0,x1)-r&&q.x<Math.max(x0,x1)+r&&q.y>Math.min(y0,y1)-12&&q.y<Math.max(y0,y1)+12},
-    tap(q){const t=want.z<1?null:under(q);if(!t){PICK.off();return false}const o=about(t);if(o)PICK.show(o);else PICK.off();if(!it.on){if(o&&!busy){note(saved?'내 캐릭터를 부르면 들어가 볼 수 있어요':'내 캐릭터를 만들면 들어가 볼 수 있어요');setTimeout(()=>note(''),4500)}return false}send(t);return true},under,send,snap,frame,add,about,self:()=>({obj:p,h:1.95}),
+    tap(q){const t=want.z<1?null:under(q);if(!t){PICK.off();return false}const o=about(t);if(o)PICK.show(o);else PICK.off();const sg=ACTS.get(t.kind);if(sg?.go){setTimeout(()=>{PICK.off();sg.go()},420);return true}if(!it.on){if(o&&!busy){note(saved?'내 캐릭터를 부르면 들어가 볼 수 있어요':'내 캐릭터를 만들면 들어가 볼 수 있어요');setTimeout(()=>note(''),4500)}return false}send(t);return true},under,send,snap,frame,add,about,self:()=>({obj:p,h:1.95}),
     // what the files in me/ work with
     get kit(){return KIT},
     // while the street is filled anew for another hour or season, it steps out of the crowd and is back in the same place, doing the same
@@ -2436,7 +2459,7 @@ const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=nu
     say(){said=performance.now()},
     // closer to its place, so that the landing can be seen
     see(){recentre();Object.assign(near,want);yaw.v=0;tilt.v=32;eye.x=goal.x=eye.y=goal.y=0;draw(0);const[x,y]=scr(ME_HOME[0],1,ME_HOME[1]);grip({x,y},{x:vw/2,y:vh*.56},vw<vh?2:1.7);Object.assign(near,want)},
-    async edit(){if(busy)return;busy=true;shut();note('');let m;try{m=await import('./me/maker.js?v=5')}catch(e){console.warn(e);busy=false;note('캐릭터 만들기를 열지 못했습니다. 다시 눌러 주세요.');setTimeout(()=>note(''),4000);return}
+    async edit(){if(busy)return;busy=true;shut();note('');let m;try{m=await import('./me/maker.js?v=6')}catch(e){console.warn(e);busy=false;note('캐릭터 만들기를 열지 못했습니다. 다시 눌러 주세요.');setTimeout(()=>note(''),4000);return}
       m.open({start:S||saved,done:async o=>{if(!o){busy=false;canvas.focus({preventScroll:true});return}store(o);note('거리로 가는 중입니다');try{await put_(o,true);it.see()}catch(e){console.warn(e);note('캐릭터를 불러오지 못했습니다. 다시 열어 주세요.');setTimeout(()=>note(''),4000);busy=false;return}it.sync();note('거리나 가게를 누르면 그곳으로 갑니다');setTimeout(()=>note(''),7000);busy=false;canvas.focus({preventScroll:true})}})},
     async init(){let o=null;const h=location.hash.match(/^#me=([\w-]+)$/);const{clean}=await import('./me/look.js?v=2').catch(()=>({}));if(!clean)return;
       if(h)try{o=clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));store(o);history.replaceState(null,'',location.pathname+location.search)}catch(e){console.warn(e)}
@@ -2444,9 +2467,9 @@ const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=nu
       if(!o&&window.MY_LOOK)o=clean(window.MY_LOOK);saved=o;it.sync();if(o&&h&&!busy)it.call()},
     // the street starts without it: the button calls it in, and is its menu from then on
     async call(){if(busy||!saved)return;busy=true;note('거리로 가는 중입니다');try{await put_(saved,true);it.see();note('거리나 가게를 누르면 그곳으로 갑니다')}catch(e){console.warn(e);note('캐릭터를 불러오지 못했습니다. 다시 눌러 주세요.')}busy=false;it.sync();setTimeout(()=>note(''),6000)},
-    leave(){turn++;closeMenu();MUSIC?.pause();PET=null;later=null;for(const j of[0,1])if(STALL.slot[j]===a)STALL.slot[j]=null;away_();tag.classList.remove('on');it.sync()},
-    sync(){if(p)saved=S;const b=$('b-me'),l=p?kr('내 캐릭터 메뉴','My character'):saved?kr((saved.name||'내 캐릭터')+' 부르기','Call '+(saved.name||'my character')):kr('내 캐릭터 추가','My character');b.classList.toggle('ask',!p);b.querySelector('span').textContent=l;b.setAttribute('aria-label',l);if(p)b.setAttribute('aria-haspopup','menu');else b.removeAttribute('aria-haspopup');b.querySelector('i').innerHTML=svg(p||saved?'person':'add');wake()},
-    menu(o){menu({...o,title:S?.name||'내 캐릭터',items:[{icon:'shirt',label:'모습 바꾸기',go:()=>it.edit()},...[...ACTS.values()].flatMap(o=>o.mine?.()||[]),MUSIC_(),...MOMENTS(),{icon:'home',label:'집에 들여보내기',go:()=>it.leave()}]})}};
+    leave(){turn++;closeMenu();PET=null;later=null;for(const j of[0,1])if(STALL.slot[j]===a)STALL.slot[j]=null;away_();tag.classList.remove('on');it.sync()},
+    sync(){if(p)saved=S;const b=$('b-me'),l=p?kr('내 캐릭터 메뉴','My character'):saved?kr((saved.name||'내 캐릭터')+' 부르기','Call '+(saved.name||'my character')):kr('내 캐릭터 추가','My character');b.classList.toggle('ask',!p);b.querySelector('span').textContent=l;b.setAttribute('aria-label',l);if(p)b.setAttribute('aria-haspopup','menu');else b.removeAttribute('aria-haspopup');b.querySelector('i').innerHTML=svg(p||saved?UI.music.on?'listen':'person':'add');wake()},
+    menu(o){menu({...o,title:S?.name||'내 캐릭터',items:[{icon:'shirt',label:'모습 바꾸기',go:()=>it.edit()},...[...ACTS.values()].flatMap(o=>o.mine?.()||[]),ALBUM_,...SECRETS(),{icon:'home',label:'집에 들여보내기',go:()=>it.leave()}]})}};
   $('b-me').onclick=()=>p?it.menu({by:$('b-me')}):saved?it.call():it.edit();return it})();
 function draw(dt){clock+=dt;if(glide.v&&dt&&!fingers.size){want.x+=glide.v*dt;glide.v*=Math.exp(-dt*4.2);if(Math.abs(glide.v)<.05)glide.v=0;keep()}if(!touched&&!calm&&want.z>=1)aim(Math.sin(clock*.5)*3,Math.sin(clock*.37)*.7);
   const k=1-Math.exp(-dt*9);eye.x+=(goal.x-eye.x)*k;eye.y+=(goal.y-eye.y)*k;const lx=Math.max(-LIM,Math.min(LIM,eye.x)),ey=Math.max(-2.2,Math.min(4.2,eye.y));
@@ -2468,7 +2491,7 @@ function draw(dt){clock+=dt;if(glide.v&&dt&&!fingers.size){want.x+=glide.v*dt;gl
   R.setRenderTarget(main);R.render(scene,cam);const info=[R.info.render.calls,R.info.render.triangles];
   run(pHalf,rtS);if(LV<3)run(pBlur,rtD);run(pBright,rtB);for(const q of[1,2.6]){pu.tI.value=rtB.texture;pu.uDir.value.set(q/rtB.width,0);run(pGauss,rtC);pu.tI.value=rtC.texture;pu.uDir.value.set(0,q/rtB.height);run(pGauss,rtB)}
   run(pOut,null);if(!plainPicture){if(STRIP.on)STRIP.at(WIN[0]-SINK*ex,WIN[1]-SINK*ex);PICK.draw(vw,vh,!uiOn);GLASS.draw(vw,vh,ex2)}return info}
-level(FIXED??((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=2?1:0));addEventListener('resize',fit);if(!cue(true)){hint(true);setTimeout(()=>hint(false),7000)}ui.inert=false;ui.classList.add('on');wake(1500);LOAD.step=1;showLoad();// the rest of the pictures; the finest ones of the shops only ahead of time where there is room for them
+level(FIXED??((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=2?1:0));new ResizeObserver(()=>{if(canvas.clientWidth===vw&&canvas.clientHeight===vh)return;fingers.clear();glide.v=0;fit();draw(0);last=performance.now();stripDue=Math.min(stripDue,last+1200);wake(1500)}).observe(canvas);for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(scrollX||scrollY)scrollTo(0,0);q0=null});if(!cue(true)){hint(true);setTimeout(()=>hint(false),7000)}ui.inert=false;ui.classList.add('on');wake(1500);LOAD.step=1;showLoad();// the rest of the pictures; the finest ones of the shops only ahead of time where there is room for them
 const REST=(async()=>{await CARV.load().catch(e=>console.warn(e));for(const g of ALLP)await g.rest();if(!SMALL&&LV<2&&!navigator.connection?.saveData)await still0.close()})().catch(e=>console.warn(e));
 let last=performance.now(),tick=last;
 R.setAnimationLoop(t=>{const ms=t-tick;tick=t;if(ME.busy||frozen){last=t;return}if(!due(t,ms))return;pace(t-last);draw(Math.min(.05,(t-last)/1000));last=t;drawn++});
