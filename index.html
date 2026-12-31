@@ -2013,7 +2013,7 @@ const moment=async()=>{if(frozen||ME.busy)return;hint(false);const c=picture(),t
 let sayT=0;const say_=s=>{clearTimeout(sayT);note(s);sayT=setTimeout(()=>note(''),2600)};
 const album=async()=>{if(frozen)return;frozen=true;try{const{open}=await ALBUM();await open({capture:()=>setTimeout(moment,60),closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('사진첩을 열지 못했습니다. 다시 눌러 주세요.')}};
 // ---------- music: the player and its list are loaded when the menu entry is first used, a track when it is played ----------
-let MUSIC=null;const music=async()=>{if(frozen)return;frozen=true;try{MUSIC=await import('./ui/music.js?v=1');await MUSIC.open({closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('음악을 열지 못했습니다. 다시 눌러 주세요.')}};
+let MUSIC=null;const music=async()=>{if(frozen)return;frozen=true;try{MUSIC=await import('./ui/music.js?v=2');await MUSIC.open({closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('음악을 열지 못했습니다. 다시 눌러 주세요.')}};
 const MUSIC_=()=>({icon:'music',label:'음악 듣기',note:MUSIC?.playing()?'재생 중':null,go:music});
 const MOMENTS=()=>[{icon:'camera',label:'지금 순간 담기',go:moment},{icon:'album',label:'담은 순간 보기',go:album}];
 $('b-moment').onclick=()=>menu({by:$('b-moment'),title:'순간',items:MOMENTS()});ALBUM().then(a=>a.badge()).catch(()=>{});
