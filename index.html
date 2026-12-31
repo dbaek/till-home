@@ -2082,7 +2082,7 @@ const lively=t=>{if(fingers.size||t<uiLive||Math.abs(glide.v)>.05||goal2||Math.a
 let slow_=40;   // a picture that took longer than this came late; at 24 a second they are 42 ms apart by intent
 function due(t,ms){if(ms>0&&ms<200){RAF.push(ms);if(RAF.length>=40){hz=RAF.sort((a,b)=>a-b)[10];RAF.length=0}}
   // time since the last picture, not a count of refreshes, so that the pace stays even on 60, 75, 120 and 144 Hz screens
-  const go=lively(t);slow_=!go&&t-liveT>20000&&hz<10?55:40;return t-last>(go?16.7:slow_>40?41.7:33.3)-hz*.6}
+  const go=lively(t),was=slow_;slow_=!go&&t-liveT>20000&&hz<10?55:40;if(slow_!==was)LATE_.length=0;return t-last>(go?16.7:slow_>40?41.7:33.3)-hz*.6}
 function pace(ms){if(FIXED!==null||performance.now()<calmFrom)return;if(ms>1500){LATE_.length=0;return}LATE_.push(ms);const now=performance.now(),all=LATE_.reduce((a,b)=>a+b);if(all>(LATE_.length<30?3000:6000)&&LATE_.length>7){const n=LATE_.filter(v=>v>slow_).length;if(n>LATE_.length/2){if(now-upAt<30000)upWait=Math.min(1.8e6,upWait*3);upAt=now;level(LV+1);calmFrom=now+1500}
   // a busy spell of the device is over: one step back up; if that was too much, the next try comes three times later
   else if(LV>LV0&&n<LATE_.length/20&&now-upAt>upWait&&!lively(now)){upAt=now;level(LV-1);calmFrom=now+1500}LATE_.length=0}}
