@@ -103,6 +103,7 @@ export default function(K){const{THREE,world,DOES,PROP,SPOT,STALL,LU,BACK,SG,DX,
   DOES.mewand=(p,t)=>{const w=p.w,b=toy.visible?bird.position:null,s=K.clock-(PLAY?.t0||0);w.lean=.24;w.drop=.06;if(b){p.gaze(b.x,b.y,b.z)}else w.pitch=.4;w.H[1]={at:[.17+.05*Sn(s*1.3),1.12+.07*Sn(s*2.1),.40],d:[-1,.05,.1],n:[0,.96,-.28],e:[.7,-.8,-.2],v:8};w.H[0]={at:[-.16,.86,.16],d:[.3,-.6,.7],n:[.9,0,-.3],e:[-.8,-.4,-.4]}};
   DOES.mesnack=(p,t)=>{squat(p,.50);const w=p.w;knees(w,0);const i=Math.floor(t/3.2)%3,c=CATS[i].position;w.H[1]={m:1,at:[.12+.03*Sn(t*2),.46+.02*Sn(t*5),.52],d:[-1,0,.15],n:[.1,.93,.36],e:[.7,-.6,-.3],v:6};p.gaze(c.x,.25,c.z)};
   const SEATS=[[.72,.02],[.80,.42],[.72,-.36]];
+  CATS.busy=()=>!!PLAY;
   CATS.lead=(i,own,dt)=>{const c=CATS[i];let g=gone[i];if(!PLAY&&!g)return null;const from=c.visible?c.position:{x:own.x,z:own.z};g=gone[i]||(gone[i]={x:from.x,z:from.z,y:0,jt:0,j:-1});
     let tx=own.x,tz=own.z,mode='stand',look=null,y=0,v=2.4;const a=K.a;
     if(PLAY&&a){const s=K.clock-PLAY.t0;if(!PLAY.go){tx=AT[0]-.85-i*.32;tz=-9.15+(i-1)*.45;v=1.2;mode=i===1?'sit':'crouch';look=[a.x,a.z]}
@@ -173,6 +174,7 @@ export default function(K){const{THREE,world,DOES,PROP,SPOT,STALL,LU,BACK,SG,DX,
     frame:()=>{const p=K.p,b=p.bro.position;V1.copy(b).applyMatrix4(p.matrix);const[x,y1]=scr(V1.x,V1.y+.95,V1.z),[x1,y0]=scr(V1.x+.64,V1.y+.55,V1.z),r=abs(x1-x);return{x0:x-r,x1:x+r,y0:y1,y1:y0}},
     far,within:()=>!K.a.free&&(K.a.z<-7.5||K.a.z>-1.8)?fly():null,steps:fly,leave:()=>K.a.free==='fly'?[act(()=>{if(FLY)FLY.down=true}),do_('mefly'),til(()=>!FLY,0),act(()=>{const a=K.a;a.yf=undefined;a.free=undefined;a.act=null})]:null,
     tick:(dt,p,a)=>{if(!FLY)return;if(!a||a.free!=='fly'){FLY=null;reset();return}const f=FLY;f.t+=dt;p.raise=f.ph==='land'||f.ph==='crouch'?null:HOLDUP[0];const next=n=>{f.ph=n;f.t=0},storm=cur.storm>.5;
+      if(storm&&f.y>1&&K.clock-(f.said||-9)>1){f.said=K.clock;dispatchEvent(new CustomEvent('found',{detail:{id:'umbrella',obj:p}}))}
       if(f.ph==='crouch'){if(f.t>.55){next('up');f.v=2.6}}
       else if(f.ph==='up'){const H=f.H=high(a);f.v+=(min(3.0,.4+(H-f.y)*1.4)-f.v)*(1-Math.exp(-dt*2.5));f.y+=f.v*dt;if(H-f.y<.25||f.down||!p.bro.visible)next('hover')}
       else if(f.ph==='hover'){f.v=.22*Cs(f.t*1.7);f.y+=f.v*dt;if(storm&&!f.down&&f.t>1.1){next('hit');V1.copy(p.bro.position).applyMatrix4(p.matrix);strike(V1.x,V1.y+.93,V1.z+.02);K.STORM.strike(K.clock,a.x,false);const s=K.STORM.said.at(-1);if(s){s.wait=.05;s.k=1.15}if(!bones||bones.p!==p)bones=skeleton(p)}else if(f.t>5.2||f.down)next('down')}

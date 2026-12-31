@@ -3,18 +3,11 @@ export const LICENCES={
  by4:{name:"CC BY 4.0",url:"https://creativecommons.org/licenses/by/4.0/"},
  cc0:{name:"CC0 1.0",url:"https://creativecommons.org/publicdomain/zero/1.0/"}};
 export const CATS={
- lofi:{ko:"로파이 힙합",en:"Lofi hip-hop",hue:282},
  piano:{ko:"피아노",en:"Piano",hue:32},
  classical:{ko:"클래식",en:"Classical",hue:352},
  ambient:{ko:"앰비언트",en:"Ambient",hue:190},
  inst:{ko:"연주곡",en:"Instrumental",hue:130}};
 export const TRACKS=[
- {"f": "cafe.mp3", "cat": "lofi", "title": "cafe", "by": "Complex Routine", "lic": "by4", "src": "https://archive.org/details/time-for-tea", "s": 132, "credit": "\"cafe\" Complex Routine, from the album Time for Tea"},
- {"f": "ramen.mp3", "cat": "lofi", "title": "ramen", "by": "Complex Routine", "lic": "by4", "src": "https://archive.org/details/time-for-tea", "s": 140, "credit": "\"ramen\" Complex Routine, from the album Time for Tea"},
- {"f": "station.mp3", "cat": "lofi", "title": "station", "by": "Complex Routine", "lic": "by4", "src": "https://archive.org/details/time-for-tea", "s": 122, "credit": "\"station\" Complex Routine, from the album Time for Tea"},
- {"f": "windows.mp3", "cat": "lofi", "title": "windows", "by": "Complex Routine", "lic": "by4", "src": "https://archive.org/details/time-for-tea", "s": 178, "credit": "\"windows\" Complex Routine, from the album Time for Tea"},
- {"f": "market.mp3", "cat": "lofi", "title": "market", "by": "Complex Routine", "lic": "by4", "src": "https://archive.org/details/time-for-tea", "s": 134, "credit": "\"market\" Complex Routine, from the album Time for Tea"},
- {"f": "freedom.mp3", "cat": "lofi", "title": "freedom", "by": "Complex Routine", "lic": "by4", "src": "https://archive.org/details/time-for-tea", "s": 198, "credit": "\"freedom\" Complex Routine, from the album Time for Tea"},
  {"f": "avec-soin.mp3", "cat": "piano", "title": "Avec Soin", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Avec%20Soin.mp3", "s": 145, "credit": "\"Avec Soin\" Kevin MacLeod (incompetech.com)"},
  {"f": "danse-morialta.mp3", "cat": "piano", "title": "Danse Morialta", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Danse%20Morialta.mp3", "s": 236, "credit": "\"Danse Morialta\" Kevin MacLeod (incompetech.com)"},
  {"f": "fresh-air.mp3", "cat": "piano", "title": "Fresh Air", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fresh%20Air.mp3", "s": 294, "credit": "\"Fresh Air\" Kevin MacLeod (incompetech.com)"},
@@ -40,3 +33,5 @@ export const TRACKS=[
  {"f": "clear-air.mp3", "cat": "inst", "title": "Clear Air", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clear%20Air.mp3", "s": 184, "credit": "\"Clear Air\" Kevin MacLeod (incompetech.com)"},
  {"f": "windswept.mp3", "cat": "inst", "title": "Windswept", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Windswept.mp3", "s": 208, "credit": "\"Windswept\" Kevin MacLeod (incompetech.com)"},
  {"f": "autumn-day.mp3", "cat": "inst", "title": "Autumn Day", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Autumn%20Day.mp3", "s": 185, "credit": "\"Autumn Day\" Kevin MacLeod (incompetech.com)"}];
+// YouTube playlists offered in the player, e.g. {ko:'다니엘의 선곡',en:"Daniel's picks",list:'https://www.youtube.com/playlist?list=PL…'}. A playlist must be public or unlisted.
+export const YOUTUBE=[];

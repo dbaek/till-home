@@ -12,12 +12,13 @@ A small Korean convenience store street, shown as a miniature. The light and the
 - The moon has the shape, tilt and direction it really has over Seoul at that date and hour. You look south, so the sun rises on the left. Only its height is squeezed to fit above the roofs.
 - Village bus 411 stops at the store. The blue city bus 0324 drives past.
 - In winter, from 11:00 to 22:30, a stall sells fish-shaped pastry and roasted sweet potatoes across from the coffee shop.
-- The sky has its own small events: heaps of cloud on some spring and summer days, a cloudless blue in autumn and winter, a rainbow when rain or a storm turns to clear weather, geese on autumn evenings, an airliner from left to right in summer and winter. Late at night there are many stars, the Milky Way and shooting stars, and on some winter nights an aurora.
+- The sky has its own small events: heaps of cloud on some spring and summer days, a cloudless blue in autumn and winter, a rainbow when rain or a storm turns to clear weather, geese on autumn evenings, an airliner from left to right in summer and winter. Late at night there are many stars, the Milky Way and shooting stars, and on some winter nights an aurora. When it snows late on a winter night, Santa flies by instead of the airliner. On cloudy days the wind carries a white plastic bag away.
+- A tap on the aerial of the shop with the red square calls a bolt of lightning down on it. On winter nights the three cats stand in the store and look out of the window; from dawn to midnight 모네 sits on the orange pot beside the café. Cats are heard only close by, and they purr when they are fed or stroked.
 - Late at night there are few cars and the street is much quieter. Crickets come forward in spring and autumn, and cicadas go on softly in summer.
 - The sound button turns the street sound on and off. Most sounds are made in the browser; Korean field recordings come in now and then, different ones each time. Small sounds such as cats, dishes or footsteps have their own place and get clearer when you zoom in on them.
 - Late at night three cats play in front of the store, then trot off into the food alley.
 - Tap "내 캐릭터 추가" at the top left to make a character of your own; from then on the button calls it into the street and opens its menu. It lives there by itself, with a small light over its head. Tap a place in the street and it walks there, waiting for the green light; tap the store or the café and it goes in. It is kept on your device only.
-- Your character's menu also has "음악 듣기", a small music player. The music goes on when its window is closed and stops when the character goes home.
+- Your character's menu also has "음악 듣기", a small music player. The music goes on when its window is closed and stops when the character goes home. "유튜브" in the same window plays a YouTube playlist in a small video window over the street; nothing is asked of YouTube before that. The window can be dragged, and the video pauses while something covers it.
 - The camera button keeps the moment as a picture in an album on your device. Nothing is uploaded.
 - People go about their own errands, dress for the season, and come and go through the station entrance.
 
@@ -29,8 +30,8 @@ The street, the shops and their signs are invented. The station entrance only bo
 - `pics/`: rendered light layers
 - `me/`: the character maker, loaded only when it is used (`p/` detailed parts for the maker, `r/` light parts for the street)
 - `ui/`: the controls. `ui.js` draws their glass into the picture and holds the menus, `album.js` the album. When one of these files changes, raise its `?v=` wherever it is named
-- `sky/`: `sky.js` draws the clouds, rainbow, stars, aurora, geese and airliner, `wild.js` plays insects and geese. When one of them changes, raise its `?v=` in `index.html`
-- `music/`: tracks of the player (`tracks.js` is the list); a track is loaded only when it is played
+- `sky/`: `sky.js` draws the clouds, rainbow, stars, aurora, geese and airliner, `guests.js` Santa and the plastic bag, `wild.js` plays insects and geese. When one of them changes, raise its `?v=` in `index.html`
+- `music/`: tracks of the player (`tracks.js` is the list, with `YOUTUBE` for playlists); a track is loaded only when it is played
 - `snd/`: recordings, loaded only after the sound is switched on
 
 To run it on your own computer, start `python3 -m http.server` in this folder and open `http://localhost:8000`.
@@ -72,17 +73,15 @@ From [Gongu Madang](https://gongu.copyright.or.kr/) (Korea Copyright Commission)
 
 Geese (`geese`): [XC1048108, Greater White-fronted Goose, night flight calls](https://xeno-canto.org/1048108) by Christian Kahle, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), from xeno-canto.
 
+Purring (`purr`): [my kitty elle purring](https://archive.org/details/ellepurr) by Tracey Jaquith, [public domain](http://creativecommons.org/licenses/publicdomain/), from the Internet Archive.
+
+Card reader of the village bus (`card-in`, `card-out`): recorded by the owner of this project; shortened and turned down.
+
 ### Music
 Played only when chosen in "음악 듣기". All tracks were matched in level and re-encoded to 96 kbit/s; nothing else was changed.
 
 | File in `music/` | Title | Author | Licence |
 |---|---|---|---|
-| `cafe` | [cafe](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `ramen` | [ramen](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `station` | [station](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `windows` | [windows](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `market` | [market](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `freedom` | [freedom](https://archive.org/details/time-for-tea) | Complex Routine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `avec-soin` | [Avec Soin](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Avec%20Soin.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `danse-morialta` | [Danse Morialta](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Danse%20Morialta.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `fresh-air` | [Fresh Air](https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fresh%20Air.mp3) | Kevin MacLeod (incompetech.com) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
