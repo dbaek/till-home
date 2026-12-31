@@ -19,8 +19,8 @@ const KEY='hidden-moments',CARD={
  noodle:[['옆자리의 모네','Monet on the next chair'],['편의점 앞 의자는 두 개입니다','There are two chairs in front of the store'],['내 캐릭터가 편의점 오른쪽 의자에서 먹기','Let your character eat on the right chair of the store']],
  kit:[['같이 구경하는 모네','Monet looks too'],['쭈그려 앉으면 눈높이가 같아집니다','Crouch down and you are the same height'],['내 캐릭터로 동학과학 앞에서 구경하기','Let your character look into the model shop window']],
  umbrella:[['우산 비행','Flight by umbrella'],['천둥 치는 날, 우산을 꼭 잡으세요','Hold on to your umbrella in a thunderstorm'],['비와 천둥번개, 내 캐릭터의 우산 누르기','Storm, and tap the umbrella of your character'],{w:'storm',k:'noon'}]};
-// the name of whoever made this, as it should read; nothing is shown while it is empty
-const MADE_BY='';
+// the name of whoever made this, as it should read
+const MADE_BY='Daniel Baek 백 다니엘';
 let got={};try{got=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(got))}catch{}};
 export const wants=id=>!!CARD[id]&&!got[id],total=Object.keys(CARD).length,count=()=>Object.keys(got).filter(k=>CARD[k]).length,name=id=>kr(...CARD[id][0]);
