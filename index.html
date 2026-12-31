@@ -414,7 +414,7 @@ float lz(vec2 p,vec4 t){float z=texture2D(uZ,t.xy+clamp(p,.001,.999)*t.zw).r;ret
 float seen(vec2 p,float d,vec4 t,float sl){float m=.07+d*.0035+sl,a=0.;a+=step(d-m,lz(p+uPx,t));a+=step(d-m,lz(p-uPx,t));a+=step(d-m,lz(p+vec2(uPx.x,-uPx.y),t));a+=step(d-m,lz(p+vec2(-uPx.x,uPx.y),t));a+=step(d-m,lz(p+vec2(uPx.x*1.5,0.),t));a+=step(d-m,lz(p-vec2(uPx.x*1.5,0.),t));a+=step(d-m,lz(p+vec2(0.,uPx.y*1.5),t));a+=step(d-m,lz(p-vec2(0.,uPx.y*1.5),t));return a*.125;}
 void main(){if(vP.x<uTrim.x||vP.x>uTrim.y||vP.z<uTrim.z||vP.z>uTrim.w||(uTrim.y<14.&&vP.x>11.5&&vP.y>.4&&vP.z>-2.9)||(vP.x>-10.2&&vP.x<-7.3&&vP.z>-.61&&vP.z<.79&&vP.y>-.4&&vP.y<.2)||(uBk>.5&&vP.x>11.96&&vP.x<13.69&&vP.y>.004&&vP.y<1.04&&vP.z>-12.41&&vP.z<-12.29))discard;float hs=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));if(uFade>0.?hs<uFade:hs>=1.+uFade)discard;vec3 c=vec3(0.);float s=0.,in_=0.,w,far,sl;vec2 p,e;vec4 k;
 ${views.map((V,i)=>`${V.hi===2?'if(uSt>.01)':V.hi?'if(uHi>.01)':''}{ if(uOk[${i}]>0.){k=uM[${i}]*vec4(vL,1.);p=k.xy/k.w*.5+.5;sl=min(.7,1.7*uPx.y*(abs(dFdx(k.w))+abs(dFdy(k.w)))/(length(dFdx(p))+length(dFdy(p))+1e-6));e=(uE-uV[${i}])*vec2(1.,1.2);w=exp(-dot(e,e)*${V.eye?'.11':'.34'})+.0004;w*=uOk[${i}];${V.hi?'far='+(V.hi===2?'uSt*70.':'uHi*9.')+'*smoothstep(.0,.05,min(min(p.x,1.-p.x),min(p.y,1.-p.y)));w*=far;':''}far=step(.001,p.x)*step(p.x,.999)*step(.001,p.y)*step(p.y,.999);in_+=far;
- if(w>.0005||s<.02){w*=mix(.0000001,1.,far)*mix(.00001,1.,pow(seen(p,k.w,uT[${i}],sl),12.));c+=dec(texture2D(t${i},clamp(p,.0005,.9995)).rgb)*w;s+=w;}}}`).join('\n')}
+ if(w>.0005&&w>s*.012||s<.02){w*=mix(.0000001,1.,far)*mix(.00001,1.,pow(seen(p,k.w,uT[${i}],sl),12.));c+=dec(texture2D(t${i},clamp(p,.0005,.9995)).rgb)*w;s+=w;}}}`).join('\n')}
  // ground that no picture reaches, at both ends of the street: the paving a little further in goes on
  if(in_<.5&&vP.y<.35&&vP.z>-11.&&abs(vP.x)>12.){vec3 q=vL,d=vec3(0.);float n=0.;for(int j=0;j<2;j++){if(n>0.)break;q.x=sign(vP.x)*max(9.,2.*(j<1?16.9+(.9-vP.z)*1.1:15.8+(.9-vP.z)*.71)-abs(vP.x));
 ${views.map((V,i)=>V.hi?'':`{if(uOk[${i}]>0.){k=uM[${i}]*vec4(q,1.);p=k.xy/k.w*.5+.5;e=(uE-uV[${i}])*vec2(1.,1.2);w=(exp(-dot(e,e)*${V.eye?'.11':'.34'})+.0004)*step(.001,p.x)*step(p.x,.999)*step(.001,p.y)*step(p.y,.999);if(w>0.){d+=dec(texture2D(t${i},p).rgb)*w;n+=w;}}}`).join('\n')}
@@ -2069,7 +2069,7 @@ const lively=t=>{if(fingers.size||t<uiLive||Math.abs(glide.v)>.05||goal2||Math.a
 // true when this refresh of the screen should get a new picture
 function due(t,ms){if(ms>0&&ms<200){RAF.push(ms);if(RAF.length>=40){hz=RAF.sort((a,b)=>a-b)[10];RAF.length=0}}
   // time since the last picture, not a count of refreshes, so that the pace stays even on 60, 75, 120 and 144 Hz screens
-  return t-last>(lively(t)?16.7:33.3)-hz*.6}
+  return t-last>(lively(t)?16.7:t-liveT>60000&&hz<10?41.7:33.3)-hz*.6}
 function pace(ms){if(FIXED!==null||performance.now()<calmFrom)return;if(ms>1500){LATE_.length=0;return}LATE_.push(ms);const now=performance.now(),all=LATE_.reduce((a,b)=>a+b);if(all>(LATE_.length<30?3000:6000)&&LATE_.length>7){const n=LATE_.filter(v=>v>40).length;if(n>LATE_.length/2){if(now-upAt<30000)upWait=Math.min(1.8e6,upWait*3);upAt=now;level(LV+1);calmFrom=now+1500}
   // a busy spell of the device is over: one step back up; if that was too much, the next try comes three times later
   else if(LV>LV0&&n<LATE_.length/20&&now-upAt>upWait&&!lively(now)){upAt=now;level(LV-1);calmFrom=now+1500}LATE_.length=0}}
@@ -2543,6 +2543,7 @@ R.setRenderTarget(main);await Promise.race([R.compileAsync(scene,cam).catch(e=>c
 level(LV0=FIXED??((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=2?1:0));new ResizeObserver(()=>{if(canvas.clientWidth===vw&&canvas.clientHeight===vh)return;fingers.clear();glide.v=0;fit();draw(0);last=performance.now();stripDue=Math.min(stripDue,last+1200);wake(1500)}).observe(canvas);for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(scrollX||scrollY)scrollTo(0,0);q0=null});if(!cue(true)){hint(true);setTimeout(()=>hint(false),7000)}ui.inert=false;ui.classList.add('on');wake(1500);LOAD.step=1;showLoad();// the rest of the pictures; the finest ones of the shops only ahead of time where there is room for them
 const REST=(async()=>{await CARV.load().catch(e=>console.warn(e));for(const g of ALLP)if(g!==block0||!SMALL||want.z<1)await g.rest();if(!SMALL&&LV<2&&!navigator.connection?.saveData)await still0.close()})().catch(e=>console.warn(e));
 let last=performance.now(),tick=last;
+addEventListener('pagehide',()=>{R.setAnimationLoop(null);files.clear();try{AC?.close()}catch{}R.forceContextLoss()});addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 R.setAnimationLoop(t=>{const ms=t-tick;tick=t;if(ME.busy||frozen){last=t;return}if(!due(t,ms))return;pace(t-last);draw(Math.min(.05,(t-last)/1000));last=t;drawn++});
 ME.init();
 window.speed=()=>({level:LV,ratio,hz:+hz.toFixed(1),drawn,t:performance.now(),lively:performance.now()<liveT});
