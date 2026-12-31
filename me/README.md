@@ -36,3 +36,7 @@ Faces: 0 towards the viewer, `BACK` towards the shops, 1.57 to the right.
 - After its last step it stays where it is until the next word. Do not send it home.
 - Names in `PROP` must be new. Names of poses begin with `me`.
 - `rides.js` uses the traffic: a car in `K.LANES` with `hold` set stops at that place. `K.UBK.value=1` takes the painted pink bicycle beside the café out of the pictures while the real one is on the road. While a ride goes on, `K.a.in_` and `K.a.free` are `'ride'`.
+
+## Hidden moments and music
+- Something that needs the right hour, season, weather or action says so while it can be seen, about once a second: `dispatchEvent(new CustomEvent('found',{detail:{id,obj}}))` (or `at:[x,y]` in screen pixels). The page checks that it is in view and keeps a picture the first time. The list with its hints is in `ui/secrets.js`; a new id needs one line there.
+- `UI.music.on`, `UI.music.set(true|false)`, `UI.music.open()` and the event `music` (`detail.on`) for whatever plays or listens. `UI.moment()` keeps the moment.
