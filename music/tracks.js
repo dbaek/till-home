@@ -33,5 +33,5 @@ export const TRACKS=[
  {"f": "clear-air.mp3", "cat": "inst", "title": "Clear Air", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clear%20Air.mp3", "s": 184, "credit": "\"Clear Air\" Kevin MacLeod (incompetech.com)"},
  {"f": "windswept.mp3", "cat": "inst", "title": "Windswept", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Windswept.mp3", "s": 208, "credit": "\"Windswept\" Kevin MacLeod (incompetech.com)"},
  {"f": "autumn-day.mp3", "cat": "inst", "title": "Autumn Day", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Autumn%20Day.mp3", "s": 185, "credit": "\"Autumn Day\" Kevin MacLeod (incompetech.com)"}];
-// YouTube playlists offered in the player, e.g. {ko:'다니엘의 선곡',en:"Daniel's picks",list:'https://www.youtube.com/playlist?list=PL…'}. A playlist must be public or unlisted.
+// YouTube playlists offered in the player, e.g. {ko:'골목의 선곡',en:"Street picks",list:'https://www.youtube.com/playlist?list=PL…'}. A playlist must be public or unlisted.
 export const YOUTUBE=[];
