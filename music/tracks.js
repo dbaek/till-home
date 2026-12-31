@@ -33,5 +33,5 @@ export const TRACKS=[
  {"f": "clear-air.mp3", "cat": "inst", "title": "Clear Air", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clear%20Air.mp3", "s": 184, "credit": "\"Clear Air\" Kevin MacLeod (incompetech.com)"},
  {"f": "windswept.mp3", "cat": "inst", "title": "Windswept", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Windswept.mp3", "s": 208, "credit": "\"Windswept\" Kevin MacLeod (incompetech.com)"},
  {"f": "autumn-day.mp3", "cat": "inst", "title": "Autumn Day", "by": "Kevin MacLeod", "lic": "by4", "src": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Autumn%20Day.mp3", "s": 185, "credit": "\"Autumn Day\" Kevin MacLeod (incompetech.com)"}];
-// YouTube playlists offered in the player, e.g. {ko:'골목의 선곡',en:"Street picks",list:'https://www.youtube.com/playlist?list=PL…'}. A playlist must be public or unlisted.
-export const YOUTUBE=[];
+// YouTube playlists offered in the player, read from YouTube each time, so changes made there show here. A playlist must be public or unlisted.
+export const YOUTUBE=[{ko:'Till Home 선곡 틀기',en:'Play the Till Home list',list:'https://www.youtube.com/playlist?list=PLf2f9Q70rrVg'}];

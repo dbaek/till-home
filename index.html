@@ -2095,7 +2095,7 @@ const moment=async()=>{if(frozen||ME.busy)return;hint(false);const c=picture(),t
 let sayT=0;const say_=s=>{clearTimeout(sayT);note(s);sayT=setTimeout(()=>note(''),2600)};
 const album=async()=>{if(frozen)return;frozen=true;try{const{open}=await ALBUM();await open({capture:()=>setTimeout(moment,60),closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('사진첩을 열지 못했습니다. 다시 눌러 주세요.')}};
 // ---------- music: the player and its list are loaded when the menu entry is first used, a track when it is played ----------
-let MUSIC=null;const music=async()=>{if(frozen)return;frozen=true;try{if(!MUSIC){MUSIC=await import('./ui/music.js?v=2');MUSIC.onchange(()=>UI.music.set(!!MUSIC.playing()))}await MUSIC.open({closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('음악을 열지 못했습니다. 다시 눌러 주세요.')}};
+let MUSIC=null;const music=async()=>{if(frozen)return;frozen=true;try{if(!MUSIC){MUSIC=await import('./ui/music.js?v=3');MUSIC.onchange(()=>UI.music.set(!!MUSIC.playing()))}await MUSIC.open({closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('음악을 열지 못했습니다. 다시 눌러 주세요.')}};
 // UI.music.on: something plays, from the player or from anywhere else that says so with UI.music.set(true); the event 'music' tells everybody
 UI.music={on:false,open:()=>music(),set(on){on=!!on;if(on===this.on)return;this.on=on;$('g-moment').classList.toggle('play',on);showMusic();ME.sync();dispatchEvent(new CustomEvent('music',{detail:{on}}))}};UI.moment=()=>moment();
 const showMusic=()=>{const l=kr('음악 듣기')+(UI.music.on?', '+kr('재생 중'):''),b=$('b-music');b.title=l;b.setAttribute('aria-label',l)};$('b-music').onclick=()=>music();
