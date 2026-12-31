@@ -2374,7 +2374,7 @@ const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=nu
   const LANE=-12.95,go1=(x,z)=>({go:[x,z],soft:1}),green=()=>{const f=footAt(now);return f.go&&f.left>5.8&&f.of-f.left>.3},limit=(v,l,u)=>Math.max(l,Math.min(u,v));
   // the nearest place on a pavement or in an alley where one can stand
   const snap=(x,z)=>{let far=z<-4.9;if(far&&z<-10.55&&x>2.5&&x<5)return[limit(x,3.05,4.45),limit(z,-26,-10.9)];if(far&&z<-10.55&&x>-13.6&&x<-11.7)return[LANE,limit(z,-23,-10.9)];
-    const box=()=>{x=limit(x,far?-20:-4.1,20);z=far?limit(z,-10.5,-8.4):limit(z,-1.42,.28)};box();for(let i=0;i<6;i++){for(const f of[...FIX,...stills.map(o=>[o.x,o.z,o.rad])]){const dx=x-f[0],dz=z-f[1],d=LEN(dx,dz)||.01,R=f[2]+.34;if(d<R){x+=dx/d*(R-d+.02);z+=dz/d*(R-d+.02)}}if(far&&nook(x,z))z=-9.9;box();for(let k=0;far&&k<30&&!inside(x,z+.06,{});k++)z-=.05}return[x,z]};
+    const box=()=>{x=limit(x,far?-26:-4.1,far?26.5:20);z=far?limit(z,-10.5,-8.4):limit(z,-1.42,.28)};box();for(let i=0;i<6;i++){for(const f of[...FIX,...stills.map(o=>[o.x,o.z,o.rad])]){const dx=x-f[0],dz=z-f[1],d=LEN(dx,dz)||.01,R=f[2]+.34;if(d<R){x+=dx/d*(R-d+.02);z+=dz/d*(R-d+.02)}}if(far&&nook(x,z))z=-9.9;box();for(let k=0;far&&k<30&&!inside(x,z+.06,{});k++)z-=.05}return[x,z]};
   // what lies under the finger, nearest first: 모네, the stall, a shop, the roof of the cafe, a place to stand, or nothing
   const FRONT=[['fish',-.75,7.6,9.95,.1,2.45],['potato',-.75,9.95,11.6,.1,2.45],['shop',-11.55,-5.9,1.6,-.1,3.45],['cafe',-11.55,5.4,11.6,-.1,3.35],['roof',-12.0,5.5,11.5,3.45,5.9],['toys',-11.85,-11.1,-8.15,-.1,3.3],['dis',-11.85,14.1,20.5,-.1,8.8]];
   // more things to do, each from its own file in me/. How to write one: me/README.md
@@ -2383,7 +2383,7 @@ const ME=(()=>{let saved=null;const KEY='my-character',H0=5.6,FALL=1.15;let S=nu
     const nx=q.x/vw*2-1,ny=1-q.y/vh*2;r0.set(nx,ny,-1).unproject(cam).applyMatrix4(INV);r1.set(nx,ny,1).unproject(cam).applyMatrix4(INV).sub(r0);const g=r1.y<-1e-6?-r0.y/r1.y:-1,x=r0.x+r1.x*g,z=r0.z+r1.z*g;
     for(const[k,pz,x0,x1,y0,y1]of FRONT){const o=ACTS.get(k);if(o?o.on&&!o.on():(k==='fish'||k==='potato')&&!STALL.on)continue;if(pz<-2&&g>0&&z>pz+.4&&y0<.5)continue;const t=(pz-r0.z)/r1.z,fx=r0.x+r1.x*t,fy=r0.y+r1.y*t;if(t>0&&fx>x0&&fx<x1&&fy>y0&&fy<y1)return{kind:k}}
     if(g<=0||z<-11.3&&!(x>2.6&&x<4.9&&z>-28||x>-13.6&&x<-11.7&&z>-25))return null;
-    if(z>.95||Math.abs(x)>21||z>-1.6&&x<-4.9)return null;return{at:snap(x,z)}};
+    if(z>.95||Math.abs(x)>(z<-4.9?27:21)||z>-1.6&&x<-4.9)return null;return{at:snap(x,z)}};
   const FLOOR={shop:.1,cafe:.12,roof:3.5,dis:.1},inside_=k=>act(()=>{a.in_=k;a.free=k;a.y0=FLOOR[k]}),outside_=()=>act(()=>{a.in_=null;a.free=undefined;a.y0=a.yf=undefined});
   const do_=n=>act(()=>{a.act=n;a.t0=now}),rest_=act(()=>{a.act=null});
   const EXIT_=[go1(9.5,-12.4),go1(7.95,-12.35),go1(7.95,-10.75)],UPY=(x,z)=>z<-15.75?Math.max(1.6,3.5-(-15.75-z)*1.45):3.5,DOWNSTAIRS=[go1(10.4,-14.9),act(()=>{a.yf=UPY}),{go:[10.4,-17.05]},act(()=>{a.on=false;a.yf=undefined}),stay(3.4),act(()=>{a.x=6.6;a.z=-16.4;a.r=.8;a.on=true;a.in_=a.free='cafe';a.y0=.12})],UPSTAIRS=[go1(8.9,-14.85),go1(7.75,-15.7),go1(6.6,-16.35),act(()=>{a.on=false}),stay(3.4),act(()=>{a.x=10.4;a.z=-17.05;a.r=0;a.on=true;a.jump=1;a.in_=a.free='roof';a.y0=3.5;a.yf=UPY}),{go:[10.4,-15.1]},act(()=>{a.yf=undefined})];
