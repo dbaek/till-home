@@ -15,7 +15,7 @@ export default function(K){const{THREE,world,DOES,PROP,BACK,LANE,FLOOR,SHUT,cur,
   let calls=null,saw=0;const monet=(id,x,z,y,r,up)=>act(()=>{calls={id,key:K.a.act};if(K.MON)K.MON.call={x,z,y,r,up}}),bye=act(()=>{off()}),off=()=>{if(calls){calls=null;if(K.MON)K.MON.call=null}},found=(id,obj)=>{if(NOW()-saw<1)return;saw=NOW();dispatchEvent(new CustomEvent('found',{detail:{id,obj}}))};
   // where she joins by herself, by what the character is doing: [pose, id, x, z, height, facing, looks up]
   const WITH={mesquat:['kit',-9.42,-11.0,0,PI,true],mefood:['noodle',-3.98,-10.20,.46,1.25],meramen:['noodle',-3.98,-10.20,.46,1.25],mebook:['book',-16.95,-10.75,0,0,true],mebun:['bunsik',-18.72,-10.78,0,PI,true]};
-  add({kind:'joins',on:()=>false,tick:(dt,p,a)=>{const w=a&&!a.mv&&(a.act!=='mefood'&&a.act!=='meramen'||a.free==='seat')&&WITH[a.act];if(!w){if(calls)off();return}if(!K.MON)return;
+  add({kind:'joins',on:()=>false,tick:(dt,p,a)=>{const w=a&&!a.mv&&(a.act!=='mefood'&&a.act!=='meramen'||a.free==='seat')&&WITH[a.act];if(a?.act==='meidle')a.tocat=false;if(!w){if(calls&&!a?.tocat)off();return}if(!K.MON)return;
     if(!calls||calls.id!==w[0]){let r=w[4];if(w[0]==='book'||w[0]==='bunsik')r=atan2(a.x-w[1],a.z-w[2]);calls={id:w[0]};K.MON.call={x:w[1],z:w[2],y:w[3],r,up:w[5]}}
     if(K.MON.there&&w[0]!=='bunsik')found(w[0],p)}});
 
