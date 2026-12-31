@@ -103,6 +103,7 @@ export default function(K){const{THREE,world,DOES,PROP,SPOT,STALL,LU,BACK,SG,DX,
   DOES.mewand=(p,t)=>{const w=p.w,b=toy.visible?bird.position:null,s=K.clock-(PLAY?.t0||0);w.lean=.24;w.drop=.06;if(b){p.gaze(b.x,b.y,b.z)}else w.pitch=.4;w.H[1]={at:[.17+.05*Sn(s*1.3),1.12+.07*Sn(s*2.1),.40],d:[-1,.05,.1],n:[0,.96,-.28],e:[.7,-.8,-.2],v:8};w.H[0]={at:[-.16,.86,.16],d:[.3,-.6,.7],n:[.9,0,-.3],e:[-.8,-.4,-.4]}};
   DOES.mesnack=(p,t)=>{squat(p,.50);const w=p.w;knees(w,0);const i=Math.floor(t/3.2)%3,c=CATS[i].position;w.H[1]={m:1,at:[.12+.03*Sn(t*2),.46+.02*Sn(t*5),.52],d:[-1,0,.15],n:[.1,.93,.36],e:[.7,-.6,-.3],v:6};p.gaze(c.x,.25,c.z)};
   const SEATS=[[.72,.02],[.80,.42],[.72,-.36]];
+  CATS.busy=()=>!!PLAY;
   CATS.lead=(i,own,dt)=>{const c=CATS[i];let g=gone[i];if(!PLAY&&!g)return null;const from=c.visible?c.position:{x:own.x,z:own.z};g=gone[i]||(gone[i]={x:from.x,z:from.z,y:0,jt:0,j:-1});
     let tx=own.x,tz=own.z,mode='stand',look=null,y=0,v=2.4;const a=K.a;
     if(PLAY&&a){const s=K.clock-PLAY.t0;if(!PLAY.go){tx=AT[0]-.85-i*.32;tz=-9.15+(i-1)*.45;v=1.2;mode=i===1?'sit':'crouch';look=[a.x,a.z]}

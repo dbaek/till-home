@@ -12,7 +12,8 @@ A small Korean convenience store street, shown as a miniature. The light and the
 - The moon has the shape, tilt and direction it really has over Seoul at that date and hour. You look south, so the sun rises on the left. Only its height is squeezed to fit above the roofs.
 - Village bus 411 stops at the store. The blue city bus 0324 drives past.
 - In winter, from 11:00 to 22:30, a stall sells fish-shaped pastry and roasted sweet potatoes across from the coffee shop.
-- The sky has its own small events: heaps of cloud on some spring and summer days, a cloudless blue in autumn and winter, a rainbow when rain or a storm turns to clear weather, geese on autumn evenings, an airliner from left to right in summer and winter. Late at night there are many stars, the Milky Way and shooting stars, and on some winter nights an aurora.
+- The sky has its own small events: heaps of cloud on some spring and summer days, a cloudless blue in autumn and winter, a rainbow when rain or a storm turns to clear weather, geese on autumn evenings, an airliner from left to right in summer and winter. Late at night there are many stars, the Milky Way and shooting stars, and on some winter nights an aurora. When it snows late on a winter night, Santa flies by instead of the airliner. On cloudy days the wind carries a white plastic bag away.
+- A tap on the aerial of the shop with the red square calls a bolt of lightning down on it. On winter nights the three cats stand in the store and look out of the window; from dawn to midnight 모네 sits on the orange pot beside the café. Cats are heard only close by, and they purr when they are fed or stroked.
 - Late at night there are few cars and the street is much quieter. Crickets come forward in spring and autumn, and cicadas go on softly in summer.
 - The sound button turns the street sound on and off. Most sounds are made in the browser; Korean field recordings come in now and then, different ones each time. Small sounds such as cats, dishes or footsteps have their own place and get clearer when you zoom in on them.
 - Late at night three cats play in front of the store, then trot off into the food alley.
@@ -29,7 +30,7 @@ The street, the shops and their signs are invented. The station entrance only bo
 - `pics/`: rendered light layers
 - `me/`: the character maker, loaded only when it is used (`p/` detailed parts for the maker, `r/` light parts for the street)
 - `ui/`: the controls. `ui.js` draws their glass into the picture and holds the menus, `album.js` the album. When one of these files changes, raise its `?v=` wherever it is named
-- `sky/`: `sky.js` draws the clouds, rainbow, stars, aurora, geese and airliner, `wild.js` plays insects and geese. When one of them changes, raise its `?v=` in `index.html`
+- `sky/`: `sky.js` draws the clouds, rainbow, stars, aurora, geese and airliner, `guests.js` Santa and the plastic bag, `wild.js` plays insects and geese. When one of them changes, raise its `?v=` in `index.html`
 - `music/`: tracks of the player (`tracks.js` is the list); a track is loaded only when it is played
 - `snd/`: recordings, loaded only after the sound is switched on
 
@@ -71,6 +72,8 @@ From [Gongu Madang](https://gongu.copyright.or.kr/) (Korea Copyright Commission)
 | `umbrella-1`, `umbrella-2` | [전통사물_비닐우산_펼치다_접다_천천히](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13287390&menuNo=200020) | (재)전주정보문화산업진흥원 | [공공누리 1유형](https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01) |
 
 Geese (`geese`): [XC1048108, Greater White-fronted Goose, night flight calls](https://xeno-canto.org/1048108) by Christian Kahle, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), from xeno-canto.
+
+Purring (`purr`): [my kitty elle purring](https://archive.org/details/ellepurr) by Tracey Jaquith, [public domain](http://creativecommons.org/licenses/publicdomain/), from the Internet Archive.
 
 ### Music
 Played only when chosen in "음악 듣기". All tracks were matched in level and re-encoded to 96 kbit/s; nothing else was changed.
