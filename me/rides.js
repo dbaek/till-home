@@ -99,7 +99,7 @@ export default function(K){const{THREE,BACK,go1,act,stay,til,do_,rest_,add,has,s
     BIKE={menu:()=>[{icon:'bicycle',label:'자전거 타기',how:'ride'}],far:true};
   add({...BIKE,kind:'bicycle',title:'자전거',front:[-12.3,11.75,13.9,-.05,1.3],spot:()=>[12.36,-10.7],on:()=>UBK.value<.5&&K.vp_(),steps:()=>trip(LANE)});
   // the bicycle shop lends one of those standing outside while it is open
-  const lent=()=>K.crowd.h>=9.5&&K.crowd.h<20;
+  const lent=()=>K.LU.uCyc?K.LU.uCyc.value<.5:K.crowd.h>=10&&K.crowd.h<20;// open and shut together with the shutter of the shop
   add({...BIKE,kind:'shopbike',title:'시온 자전거',front:[-11.2,-26.9,-23.8,-.05,1.15],spot:()=>SHOP.by,on:()=>Q!==SHOP,closed:()=>lent()?null:'자전거 가게가 문을 닫았습니다. 낮이나 퇴근길로 바꾸면 탈 수 있습니다.',steps:()=>trip(SHOP)});
   // both hands on the bar while it is wheeled out and back
   DOES.mepush=p=>{const w=p.w,hx=O.x+Sn(O.r)*.50,hz=O.z+Cs(O.r)*.50,o=.22;for(const i of[0,1]){const s=SG[i];w.H[i]={w:1,at:[hx+Cs(O.r)*o*s*.9,1.03+gy(O.z),hz-Sn(O.r)*o*s*.9],d:[-.5,-.3,.8],n:[0,-1,-.2],e:[s*.6,-.6,-.5]}}w.pitch=.42;w.lean=.16;w.yaw=-.3};
