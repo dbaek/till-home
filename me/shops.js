@@ -84,7 +84,7 @@ export default function(K){const{THREE,world,DOES,PROP,BACK,LANE,FLOOR,SHUT,cur,
     leave:()=>K.a.free==='bunsik'?[go1(-18.45,-10.35),go1(-18.0,-9.8),outside_()]:null,tick:(dt,p,a)=>{if(a?.free!=='bunsik')table(null)}});
 
   // ---------- up the lane; and up the steel stair to the tent ----------
-  const ROOFY=5.66,S0=-20.1,S1=-15.9,up_=(x,z)=>x<-12.5?stepY(z):z<S1?2.2+(ROOFY-2.2)*limit(Math.floor((z-S0)/(S1-S0)*17+1)/17,0,1):ROOFY,lane=z=>[go1(LANE,-10.4),{go:[LANE,-10.95],soft:1},act(()=>{K.a.free='lane'}),{go:[LANE,z]}];
+  const ROOFY=5.66,S0=-20.1,S1=-15.9,up_=(x,z)=>x<-12.5?stepY(z):z<S1?2.2+(ROOFY-2.2)*limit(Math.floor((z-S0)/(S1-S0)*17+1)/17,0,1):ROOFY,lane=z=>[go1(LANE,-10.0),act(()=>{K.a.free='lane'}),go1(LANE,-10.8),go1(LANE,-11.7),go1(LANE,-12.6),{go:[LANE,z]}];
   add({kind:'steps',title:'한옥 골목',front:[-13.6,-13.5,-11.35,.1,3.9],spot:t=>[LANE,-10.7],within:t=>K.a.free==='lane'&&!K.a.camp?[{go:[LANE,limit(t.z??-23.6,-23.6,-12.2)]},stay(.3,t.z?.1:BACK),...(t.z?[]:[do_('mehanok')]),stay(1e9,0)]:null,
     steps:t=>[...lane(limit(t.z??-23.6,-23.6,-12.2)),stay(.3,t.z?.1:BACK),...(t.z?[]:[do_('mehanok')]),stay(1e9,0)],leave:()=>K.a.free==='lane'?[...(K.a.camp?down(K.a):[]),{go:[LANE,-10.9]},go1(LANE,-10.1),outside_()]:null});
   const RUNG=[{go:[LANE,-20.35],soft:1},act(()=>{const a=K.a;a.camp='way';a.yf=up_}),{go:[-11.98,-20.35],soft:1},{go:[-11.98,-15.6]},{go:[-11.0,-15.45],soft:1}],
