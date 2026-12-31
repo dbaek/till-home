@@ -1199,15 +1199,15 @@ function street(dt){POSE.dt=dt;if(crowdTick(wish().h,dt,location.hash==='#test')
   for(const n in IDLE){if(WALKERS[n])continue;const p=PEOPLE[n],was=p.visible;p.visible=may(n);if(!p.visible)continue;if(!was)p.fresh();IDLE[n](p,clock);p.step(dt)}
   let open=catDoor;for(const a of agents)if(a.on&&Math.abs(a.x-DX)<1.6)open=Math.max(open,Math.min(1,Math.max(0,(1.7-LEN((a.x-DX)*1.3,a.z+11.6))/.8)));doorO+=(open-doorO)*(dt?1-Math.exp(-dt*7):1);door.position.x=1.18*doorO*doorO*(3-2*doorO);slideD(dt);shops3(dt);
   slide(dt);monetDay(dt);outside();if(window.after_)after_({cat,CATS,MON_,FW,CITYn,PEOPLE,agents,WALKERS,SPOT,DOES,living,clock,now,WARDROBE,cur,CARS5,carAt,T,crowd});romp(dt);BIRDS.go(clock,dt);SEASON.go(clock,dt)}
-// ---------- 모네: from dawn to midnight she sits on the orange pot beside the café, in the rain under its awning. MON_.x, z is her place on the ground, hop how far she is up on her seat ----------
+// ---------- 모네: from dawn to midnight she sits on the orange pot at the left of the café, under the end of its awning, so that she can stay in the rain. MON_.x, z is her place on the ground, hop how far she is up on her seat ----------
 // MON_.call={x,z,y,r,up} brings her to another place: she trots there, jumps to the height y and faces r. there is true once she sits; null sends her home
-const POT={x:11.63,y:.60,z:-10.88,r:-.12,gx:11.08,gz:-10.32},AWNING={x:5.15,y:0,z:-10.95,r:-.4,gx:5.15,gz:-10.95},MON_={x:POT.gx,z:POT.gz,hop:1,seat:POT,way:null,k:0,call:null,there:false,purr:false,mine:true};
+const POT={x:5.77,y:.60,z:-10.88,r:.12,gx:5.22,gz:-10.32},MON_={x:POT.gx,z:POT.gz,hop:1,seat:POT,way:null,k:0,call:null,there:false,purr:false,mine:true};
 // out of the shop and into it one goes through the door
 const inn_=z=>z<-11.5,catWay=(x,z,X,Z)=>{const l=[];if(inn_(z)){if(inn_(Z))return[[X,Z]];l.push([DX,-12.1],[DX,-10.95]);x=DX}if(inn_(Z)&&Math.abs(X-DX)<4)l.push([DX,-10.6],[DX,-10.95],[DX,-12.1]);else if(Math.abs(X-x)>1.2)l.push([x,-10.35],[X,-10.35]);l.push([X,Z]);return l};
 let catDoor=0;
 function monetDay(dt){const w=CATS[2],C=MON_.call,home=!catsAt(crowd.h)&&!innAt(crowd.h),there=crowd.v>.5;catDoor=0;
   if(!home&&!C){if(MON_.mine)INN[2]=there&&dt?{x:MON_.x,z:MON_.z,thru:0}:null;MON_.mine=MON_.walks=MON_.there=false;cat.visible=false;return}
-  const T_=C?{x:C.x,y:C.y||0,z:C.z,r:C.r||0,up:C.up}:cur.rain>.3?AWNING:POT;if(T_.gx===undefined){const o=T_.y>.15?.48:0;T_.gx=T_.x+S(T_.r)*o;T_.gz=T_.z+Math.cos(T_.r)*o}
+  const T_=C?{x:C.x,y:C.y||0,z:C.z,r:C.r||0,up:C.up}:POT;if(T_.gx===undefined){const o=T_.y>.15?.48:0;T_.gx=T_.x+S(T_.r)*o;T_.gz=T_.z+Math.cos(T_.r)*o}
   const key=[T_.x,T_.y,T_.z,T_.r].join(),high=T_.y>.15?1:0;
   // she comes from the others
   if(!MON_.mine){MON_.mine=true;MON_.way=null;if(there&&dt){MON_.x=w.visible?w.position.x:4.2;MON_.z=w.visible?w.position.z:-15;MON_.hop=0;MON_.key=''}else MON_.key=null}
