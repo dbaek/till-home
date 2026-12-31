@@ -116,7 +116,7 @@ export default function(K){const{THREE,BACK,go1,act,stay,til,do_,rest_,add,has,s
   // ---------- the underground: down the stairs, a while below, up again ----------
   const up=()=>[act(()=>{const a=K.a;Object.assign(a,{x:-10.9,z:.38,r:HP,st:1,on:true,jump:1,sp:0,hw:0})}),go1(-6.9,.38),go1(-6.05,.30),act(()=>{K.a.st=0}),go1(-4.65,-.88)];
   add({kind:'subway',title:'지하철 경복궁역',front:[.9,-10.6,-5.2,-.05,3.0],far:false,spot:()=>[-5.0,-1.1],closed:()=>K.mayAt('sub0',K.crowd.h)?null:'지하철이 끊겼습니다. 새벽 5시 반부터 밤 12시 사이로 바꾸면 탈 수 있습니다.',
-    steps:()=>[go1(-4.75,-1.16),go1(-5.8,-.62),act(()=>{K.a.st=-1}),go1(-6.7,-.20),go1(-11.3,-.20),act(()=>{K.a.on=false;K.a.st=0}),stay(9),til(()=>!K.agents.some(b=>b!==K.a&&b.on&&b.st===1&&b.x<-9.9),HP),...up(),{go:[-3.3,-.75]},stay(.6,.3)]});
+    steps:()=>[go1(-4.75,-1.16),go1(-5.8,-.62),act(()=>{K.a.st=-1;K.STN?.preload?.()}),go1(-6.7,-.20),go1(-11.3,-.20),act(()=>{K.a.on=false;K.a.st=0;K.STN?.enter?.()}),stay(.4),til(()=>!K.STN?.busy&&!K.STN?.on),til(()=>!K.agents.some(b=>b!==K.a&&b.on&&b.st===1&&b.x<-9.9),HP),...up(),{go:[-3.3,-.75]},stay(.6,.3)]});
 
   // ---------- when the next word comes in the middle of a ride ----------
   // what is left of it, from where it is now. The way that follows is worked out from the place where it will get off.
