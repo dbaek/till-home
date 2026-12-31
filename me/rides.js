@@ -16,13 +16,15 @@ export default function(K){const{THREE,BACK,go1,act,stay,til,do_,rest_,add,has,s
   // ---------- the village bus: wait at the stop, get on, one round, get off at the same stop ----------
   // sits a little lower than a real seat, so that head and shoulders show through the windows from above
   const SEAT=[.25,-.42],busOn=()=>K.crowd.bus&&K.bus.visible,out=[DOOR,-7.45],
-    ride=()=>[hide,part('in'),stay(1.0),
+    ride=()=>[hide,tap('card-in',0,mid(1.1,2.1)),part('in'),stay(1.0),
       til(()=>{const t=busT(),b=K.bus;if(!R||!K.crowd.bus)return true;const y=.34;put(b.position.x+SEAT[0],BZ+SEAT[1],-HP,y);if(R.st==='in'){if(!b.visible||t>29)R.st='away';else if(!K.a.on){K.a.on=true;K.a.jump=1;K.a.act='mebus';K.a.t0=K.now}}else{if(b.visible&&t>6.2&&t<13.9&&!K.a.on){K.a.on=true;K.a.jump=1;K.a.act='mebus';K.a.t0=K.now}if(t>=14&&t<20)return true}if(!b.visible||t>28.9)K.a.on=false;return false}),
       ...getOff()],
-    getOff=()=>[act(()=>{K.a.on=false;K.a.act=null;K.a.x=out[0];K.a.z=out[1]}),stay(.9),show(...out,BACK,0),part('out'),foot,go1(DOOR+.12,-8.3),go1(.1,-9.0),off,{go:[.6,-9.3]},stay(.5,.2)];
+    getOff=()=>[act(()=>{K.a.on=false;K.a.act=null;K.a.x=out[0];K.a.z=out[1]}),tap('card-out',mid(0,.3),mid(1.1,2.1),mid(1.0,2.3)),stay(.9),show(...out,BACK,0),part('out'),foot,go1(DOOR+.12,-8.3),go1(.1,-9.0),off,{go:[.6,-9.3]},stay(.5,.2)];
   const BUS={title:'마을버스 411',closed:()=>K.crowd.bus?null:'마을버스가 끊겼습니다. 새벽 5시부터 밤 12시 사이로 바꾸면 탈 수 있습니다.',far:true,spot:()=>[-.35,-8.45],menu:()=>R?.k==='bus'&&R.st!=='wait'?[{icon:'bus',label:'이번 정류장에서 내리기',how:'off'}]:[{icon:'bus',label:'버스 타기',how:'ride'}],
     within:()=>R?.k==='bus'&&R.st!=='wait'?finish():null,
-    steps:()=>[go1(.4,-9.2),{go:[-.35,-8.45]},start('bus'),act(()=>{const t=busT();if(!(t>13&&t<18))K.note('버스를 기다리는 중입니다',3500)}),do_('mewait'),til(()=>{const t=busT();return busOn()&&t>14.6&&t<16.8},0),rest_,act(()=>{K.a.free='ride';K.a.pace=1.15}),go1(DOOR+.1,-8.3),{go:out},act(()=>K.note('한 바퀴 돌고 이 정류장에 다시 내려 드립니다',5000)),...ride()]};
+    steps:()=>[go1(.4,-9.2),{go:[-.35,-8.45]},start('bus'),act(()=>{const t=busT();if(!(t>13&&t<18))K.note('버스를 기다리는 중입니다',3500)}),do_('mewait'),til(()=>{const t=busT();return busOn()&&t>14.6&&t<16.8},0),rest_,act(()=>{K.a.free='ride';K.a.pace=.85}),tap('card-in',mid(.5,1.2)),go1(...out),act(()=>K.note('한 바퀴 돌고 이 정류장에 다시 내려 드립니다',5000)),...ride()]};
+  // cards held to the reader: the own one and those of others getting on or off, two or three in all, never at an even pace. A list of pauses; the last one only every other time
+  const mid=(a,b)=>a+(b-a)*Math.random(),CARDS=[],GAP=.95,tap=(f,...w)=>act(()=>{let t=Math.max(K.clock,(CARDS[CARDS.length-1]?.t??RIDES.last??-9)+GAP);w.forEach((s,i)=>{if(i&&i===w.length-1&&Math.random()<.5)return;t=i?t+s:Math.max(t,K.clock+s);CARDS.push({f,t})})});
   const covered=q=>{const in_=(c)=>q.x>c.x0&&q.x<c.x1&&q.y>c.y0&&q.y<c.y1;return in_(corners(.9,-10.6,-5.2,0,2.95))||K.STALL.on&&in_(corners(-.75,7.6,11.35,.1,2.45))},within_=(q,c,m=0)=>q.x>c.x0-m&&q.x<c.x1+m&&q.y>c.y0-m&&q.y<c.y1+m;
   const busBox=()=>corners(BZ+1,K.bus.position.x-3.45,K.bus.position.x+3.45,-.1,2.75);
   add({kind:'busstop',...BUS,front:[-8.5,-4.45,-3.35,0,2.75]});
@@ -118,7 +120,7 @@ export default function(K){const{THREE,BACK,go1,act,stay,til,do_,rest_,add,has,s
 
   // ---------- when the next word comes in the middle of a ride ----------
   // what is left of it, from where it is now. The way that follows is worked out from the place where it will get off.
-  const finish=()=>{const a=K.a,s=R.st;if(R.k==='bus')return[act(()=>{K.a.act='mebus'}),...ride().slice(3)];
+  const finish=()=>{const a=K.a,s=R.st;if(R.k==='bus')return[act(()=>{K.a.act='mebus'}),...ride().slice(4)];
     if(R.k==='taxi'){R.w=undefined;return[act(()=>{K.a.act='mecab'}),...(s==='in'?cabRide().slice(4):cabRide().slice(6))]}
     const act_=act(()=>{K.a.act=s==='push'||s==='back'?'mepush':'mebike'}),P=Q,r=road_(P);
     if(s==='push'||s==='mount'||s==='look')return[act_,...(s==='push'?[]:[part('stand'),on(false)]),part('back'),act(()=>{R.p=null;K.a.act='mepush'}),swing(s==='push'?[O.x,O.z,O.r]:P.B,P.A,1.7),...park(P).slice(6)];
@@ -136,5 +138,6 @@ export default function(K){const{THREE,BACK,go1,act,stay,til,do_,rest_,add,has,s
     // sent home, or made anew in the middle of a ride: everything goes back to its place
     if(R&&(!a||R.a!==a)){R=null;cab.hold=null}if(!R&&Q)home();if(!R)for(const l of LANES)l.keep=false;
     if(cab.on){const near_=cab.hold!=null?ease(1-(cab.hold-cab.s)/9):Math.max(0,1-Math.max(0,cab.s-TX)/7),was=cab.position.z;cab.position.z=TZ+(PULL-TZ)*(cab.s>TX+7?0:near_)}
+    while(CARDS.length&&K.clock>=CARDS[0].t){const c=CARDS.shift();RIDES.last=c.t;if(p)RIDES.cards.push(c);if(RIDES.cards.length>4)RIDES.cards.shift()}RIDES.bus=R?.k==='bus';
     RIDES.bike=R?.k==='bike'&&Q?.m.G.visible&&O.sp>.4?{x:O.x}:null;const want=!!R&&(R.k==='bike'||R.k==='taxi');if(!want)RIDES.ride=false;else if(!K.bike.visible)RIDES.ride=true;
     if(p&&a?.in_==='ride'){if(R?.k!=='bike'){p.sh.visible=false;if(p.cs)p.cs.visible=false}else p.sh.visible=false}}})}

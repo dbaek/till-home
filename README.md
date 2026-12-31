@@ -75,6 +75,8 @@ Geese (`geese`): [XC1048108, Greater White-fronted Goose, night flight calls](ht
 
 Purring (`purr`): [my kitty elle purring](https://archive.org/details/ellepurr) by Tracey Jaquith, [public domain](http://creativecommons.org/licenses/publicdomain/), from the Internet Archive.
 
+Card reader of the village bus (`card-in`, `card-out`): recorded by the owner of this project; shortened and turned down.
+
 ### Music
 Played only when chosen in "음악 듣기". All tracks were matched in level and re-encoded to 96 kbit/s; nothing else was changed.
 
