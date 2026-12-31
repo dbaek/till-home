@@ -396,7 +396,7 @@ function pic(v,rank){const P={v,rank,src:{},pin:false,on:false,ver:-1};pics.push
 const light_=()=>[...L.sky,...L.suns.flat(),L.lamp,L.tent,L.late];
 let ver=0,busy=null,calm_=()=>false;
 // repaint everything that is in use, nearest viewpoint first; a newer light starts it over
-const settle=()=>{ver++;if(!busy)busy=(async()=>{try{for(;;){const l=pics.filter(p=>p.on&&p.ver!==ver&&(p.same()?(p.ver=ver,false):true)).sort((a,b)=>a.rank()-b.rank());if(!l.length)break;await l[0].fresh();
+const settle=()=>{ver++;if(!busy)busy=(async()=>{await null;try{for(;;){const l=pics.filter(p=>p.on&&p.ver!==ver&&(p.same()?(p.ver=ver,false):true)).sort((a,b)=>a.rank()-b.rank());if(!l.length)break;await l[0].fresh();
   // as the hour goes by there is no hurry: one picture at a time, with a rest in between, keeps memory and heat low
   await new Promise(r=>setTimeout(r,calm_()?SMALL?400:150:0))}}catch(e){console.warn(e)}busy=null})();return busy};
 const UBK={value:0};
