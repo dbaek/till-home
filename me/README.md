@@ -2,6 +2,7 @@
 
 - `figure.js`, `look.js`, `maker.js`: how it looks and how it is made.
 - `more.js` (café, store, stall, night cats, big shop, umbrella, restaurant table), `talk.js`, `rides.js` (village bus, taxi, bicycle, underground): things it can do. Each file here with actions exports one function; its name stands in `MORE` in `index.html` (search for `const MORE=`). Files load together with the figure. Raise `?v=` there when a file changes.
+- `shops.js`: salon, laundry, bookshop, snack bar, tent on the roof, headphones, 모네 beside the character (`WITH`: by pose; she comes through `K.MON.call`). `K.restyle(look)` changes the look on the spot and keeps it.
 - `talk.js`: talking to people. Somebody who is spoken to has `a.talk={t,me,on,pose}` and stands still until it is removed.
 
 ## Words and the line round a chosen thing
@@ -40,3 +41,4 @@ Faces: 0 towards the viewer, `BACK` towards the shops, 1.57 to the right.
 ## Hidden moments and music
 - Something that needs the right hour, season, weather or action says so while it can be seen, about once a second: `dispatchEvent(new CustomEvent('found',{detail:{id,obj}}))` (or `at:[x,y]` in screen pixels). The page checks that it is in view and keeps a picture the first time. The list with its hints is in `ui/secrets.js`; a new id needs one line there.
 - `UI.music.on`, `UI.music.set(true|false)`, `UI.music.open()` and the event `music` (`detail.on`) for whatever plays or listens. `UI.moment()` keeps the moment.
+- Traffic: everything that rolls belongs to a lane in `K.LANES` (the passing cyclist too), so nothing drives through anything. `lane.keep=true` stops new cars until there is room to enter; set it back to `false`. `node lap.js` in the tests lists every meeting of two bodies.
