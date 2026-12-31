@@ -2073,7 +2073,8 @@ let SEC=null;const secrets=()=>{if(frozen||!SEC)return;frozen=true;SEC.open({clo
 const SECRETS=()=>SEC?[{icon:'hidden',label:kr('숨은 순간','Hidden moments'),note:`${SEC.count()}/${SEC.total}`,go:secrets}]:[],ALBUM_={icon:'album',label:'담은 순간 보기',go:album};
 const foundIt=({id,obj,at}={})=>{if(!SEC?.wants(id)||frozen||ME.busy||document.hidden||!LOAD_DONE())return;let x,y;if(obj){for(let o=obj;o;o=o.parent)if(!o.visible)return;const v=obj.getWorldPosition(new Vector3()).project(cam);if(v.z>1)return;x=(v.x+1)/2;y=(1-v.y)/2}else if(at){x=at[0]/vw;y=at[1]/vh}if(x!==undefined&&!(x>.04&&x<.96&&y>.04&&y<.96))return;
   SEC.keep(id,picture(),x,y);if(uiOn)say_(kr(`숨은 순간을 찾았습니다: ${SEC.name(id)}`,`Hidden moment found: ${SEC.name(id)}`))};
-addEventListener('found',e=>foundIt(e.detail));
+// taking the picture draws the street, which may report again: only one at a time
+let finding=false;addEventListener('found',e=>{if(finding)return;finding=true;try{foundIt(e.detail)}finally{finding=false}});
 const LOAD_DONE=()=>ui.classList.contains('on');
 import('./ui/secrets.js?v=1').then(m=>{SEC=m;setInterval(()=>{if(near.z>1.6||blockB>.1)return;const u=skyU;if(u.uAur.value>.5)foundIt({id:'aurora'});if(u.uSho.value.w>.15||u.uSho2.value.w>.15)foundIt({id:'meteor'});if(u.uBow.value.w>.6)foundIt({id:'rainbow'});if(SKY.geese&&Math.abs(SKY.geese.x)<.45)foundIt({id:'geese'});if(FW.on&&FW.age>.35&&FW.age<1.4)foundIt({id:'fireworks'})},150)}).catch(e=>console.warn(e));
 const MOMENTS=()=>[{icon:'camera',label:'지금 순간 담기',go:moment},ALBUM_,...SECRETS()];
