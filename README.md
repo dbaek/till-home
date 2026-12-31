@@ -18,7 +18,7 @@ A small Korean convenience store street, shown as a miniature. The light and the
 - The sound button turns the street sound on and off. Most sounds are made in the browser; Korean field recordings come in now and then, different ones each time. Small sounds such as cats, dishes or footsteps have their own place and get clearer when you zoom in on them.
 - Late at night three cats play in front of the store, then trot off into the food alley.
 - Tap "내 캐릭터 추가" at the top left to make a character of your own; from then on the button calls it into the street and opens its menu. It lives there by itself, with a small light over its head. Tap a place in the street and it walks there, waiting for the green light; tap the store or the café and it goes in. It is kept on your device only.
-- Your character's menu also has "음악 듣기", a small music player. The music goes on when its window is closed and stops when the character goes home. "유튜브" in the same window plays a YouTube playlist in a small video window over the street; nothing is asked of YouTube before that. The window can be dragged, and the video pauses while something covers it.
+- Your character's menu also has "음악 듣기", a small music player. The music goes on when its window is closed and stops when the character goes home. "유튜브" in the same window plays a YouTube playlist there with a small video (200 by 200 pixels, the smallest YouTube allows); nothing is asked of YouTube before that. When the window is closed the video goes on in a corner, can be dragged, and pauses while something covers it.
 - The camera button keeps the moment as a picture in an album on your device. Nothing is uploaded.
 - People go about their own errands, dress for the season, and come and go through the station entrance.
 
