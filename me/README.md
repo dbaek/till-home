@@ -35,7 +35,7 @@ Faces: 0 towards the viewer, `BACK` towards the shops, 1.57 to the right.
 - `K.p` is the body, `K.p.w` the wishes for this picture: `yaw,pitch,roll,lean,side,twist,drop,shrug,sit,seat`, and the hands `H[0]` left, `H[1]` right: `{at,d,n,e}`. A pose is `K.DOES.name=(p,t,a)=>{…}`; `K.mind(p,id,TABLE,K.clock)` runs a small table of states.
 - `K.p` and `K.a` are null while there is no character, and new after each change of look. Never keep them.
 - After its last step it stays where it is until the next word. Do not send it home.
-- Names in `PROP` must be new. Names of poses begin with `me`.
+- Names in `PROP` must be new. Names of poses begin with `me` and must be new as well: the last file to use a name wins, silently.
 - `rides.js` uses the traffic: a car in `K.LANES` with `hold` set stops at that place. `K.UBK.value=1` takes the painted pink bicycle beside the café out of the pictures while the real one is on the road. While a ride goes on, `K.a.in_` and `K.a.free` are `'ride'`.
 
 ## Hidden moments and music
