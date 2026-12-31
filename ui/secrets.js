@@ -20,7 +20,7 @@ const KEY='hidden-moments',CARD={
  kit:[['같이 구경하는 모네','Monet looks too'],['쭈그려 앉으면 눈높이가 같아집니다','Crouch down and you are the same height'],['내 캐릭터로 동학과학 앞에서 구경하기','Let your character look into the model shop window']],
  umbrella:[['우산 비행','Flight by umbrella'],['천둥 치는 날, 우산을 꼭 잡으세요','Hold on to your umbrella in a thunderstorm'],['비와 천둥번개, 내 캐릭터의 우산 누르기','Storm, and tap the umbrella of your character'],{w:'storm',k:'noon'}]};
 // the name of whoever made this, as it should read
-const MADE_BY='Daniel Baek 백 다니엘';
+const MADE_BY=['백 다니엘','Daniel Baek'];
 let got={};try{got=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(got))}catch{}};
 export const wants=id=>!!CARD[id]&&!got[id],total=Object.keys(CARD).length,count=()=>Object.keys(got).filter(k=>CARD[k]).length,name=id=>kr(...CARD[id][0]);
@@ -39,7 +39,7 @@ export function open({go,closed}){const D=el('dialog','win css-glass');D.id='sec
   const m=el('div','s-more');m.hidden=true;m.append(el('p','',kr(...how)));if(set){const a=el('button','act',g?kr('다시 보러 가기','See it again'):kr('이때로 가기','Go to that time'));a.onclick=()=>{D.close();go(set)};m.append(a)}
   b.onclick=()=>{const on=m.hidden;if(was&&was!==c){was.lastChild.hidden=true;was.classList.remove('open');was.firstChild.setAttribute('aria-expanded','false')}m.hidden=!on;c.classList.toggle('open',on);b.setAttribute('aria-expanded',on);was=on?c:null;if(on)c.scrollIntoView({block:'nearest',behavior:'smooth'})};
   c.append(b,m);l.append(c)}
- if(MADE_BY)l.append(el('p','s-by',kr(`만든 사람 ${MADE_BY}`,`Made by ${MADE_BY}`)));
+ l.append(el('p','s-by',kr(`만든 사람 ${MADE_BY[0]}`,`Made by ${MADE_BY[1]}`)));
  box.append(h,l);D.append(box);document.body.append(D);for(const g of Object.values(got))delete g.n;save();
  D.addEventListener('close',()=>{D.remove();closed?.()});D.addEventListener('click',e=>{if(e.target!==D)return;const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)D.close()});
  D.showModal();x.focus({preventScroll:true})}

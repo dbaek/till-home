@@ -2118,7 +2118,7 @@ const moment=async()=>{if(frozen||ME.busy)return;hint(false);const c=picture(),t
 let sayT=0;const say_=s=>{clearTimeout(sayT);note(s);sayT=setTimeout(()=>note(''),2600)};
 const album=async()=>{if(frozen)return;frozen=true;try{const{open}=await ALBUM();await open({capture:()=>setTimeout(moment,60),closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('사진첩을 열지 못했습니다. 다시 눌러 주세요.')}};
 // ---------- music: the player and its list are loaded when the menu entry is first used, a track when it is played ----------
-let MUSIC=null;const music=async()=>{if(frozen)return;frozen=true;try{if(!MUSIC){MUSIC=await import('./ui/music.js?v=4');MUSIC.onchange(()=>UI.music.set(!!MUSIC.playing()))}await MUSIC.open({closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('음악을 열지 못했습니다. 다시 눌러 주세요.')}};
+let MUSIC=null;const music=async()=>{if(frozen)return;frozen=true;try{if(!MUSIC){MUSIC=await import('./ui/music.js?v=5');MUSIC.onchange(()=>UI.music.set(!!MUSIC.playing()))}await MUSIC.open({closed:()=>{frozen=false;canvas.focus({preventScroll:true})}})}catch(e){console.warn(e);frozen=false;say_('음악을 열지 못했습니다. 다시 눌러 주세요.')}};
 // UI.music.on: something plays, from the player or from anywhere else that says so with UI.music.set(true); the event 'music' tells everybody
 UI.music={on:false,open:()=>music(),set(on){on=!!on;if(on===this.on)return;this.on=on;$('g-moment').classList.toggle('play',on);showMusic();ME.sync();dispatchEvent(new CustomEvent('music',{detail:{on}}))}};UI.moment=()=>moment();
 const showMusic=()=>{const l=kr('음악 듣기')+(UI.music.on?', '+kr('재생 중'):''),b=$('b-music');b.title=l;b.setAttribute('aria-label',l)};$('b-music').onclick=()=>music();
@@ -2130,7 +2130,7 @@ const foundIt=({id,obj,at}={})=>{if(!SEC?.wants(id)||frozen||ME.busy||document.h
 // taking the picture draws the street, which may report again: only one at a time
 let finding=false;addEventListener('found',e=>{if(finding)return;finding=true;try{foundIt(e.detail)}finally{finding=false}});
 const LOAD_DONE=()=>ui.classList.contains('on');
-import('./ui/secrets.js?v=2').then(m=>{SEC=m;setInterval(()=>{if(near.z>1.6||blockB>.1)return;const u=skyU;if(u.uAur.value>.5)foundIt({id:'aurora'});if(u.uSho.value.w>.15||u.uSho2.value.w>.15)foundIt({id:'meteor'});if(u.uBow.value.w>.6)foundIt({id:'rainbow'});if(SKY.geese&&Math.abs(SKY.geese.x)<.45)foundIt({id:'geese'});if(FW.on&&FW.age>.35&&FW.age<1.4)foundIt({id:'fireworks'})},150)}).catch(e=>console.warn(e));
+import('./ui/secrets.js?v=3').then(m=>{SEC=m;setInterval(()=>{if(near.z>1.6||blockB>.1)return;const u=skyU;if(u.uAur.value>.5)foundIt({id:'aurora'});if(u.uSho.value.w>.15||u.uSho2.value.w>.15)foundIt({id:'meteor'});if(u.uBow.value.w>.6)foundIt({id:'rainbow'});if(SKY.geese&&Math.abs(SKY.geese.x)<.45)foundIt({id:'geese'});if(FW.on&&FW.age>.35&&FW.age<1.4)foundIt({id:'fireworks'})},150)}).catch(e=>console.warn(e));
 const MOMENTS=()=>[{icon:'camera',label:'지금 순간 담기',go:moment},ALBUM_,...SECRETS()];
 $('b-moment').onclick=()=>menu({by:$('b-moment'),title:'순간',items:MOMENTS()});ALBUM().then(a=>a.badge()).catch(()=>{});
 // ---------- small sounds with a place of their own: the closer one looks, the better they are heard ----------
@@ -2214,7 +2214,7 @@ const soundscape=(AC)=>{
   for(const b of[white,pink,brown])for(let c=0;c<2;c++){const d=b.getChannelData(c),n=Math.floor(sr*.4);for(let i=0;i<n;i++){const k=i/n;d[i]=d[i]*Math.sqrt(k)+d[d.length-n+i]*Math.sqrt(1-k)}}
   const seam=b=>b.duration-.4;
   room.buffer=buf(.9,d=>{for(let i=0;i<d.length;i++){const t=i/sr;d[i]=(Math.random()*2-1)*Math.exp(-t*7.5)*(t<.012?0:1)*.35}},2);const wetG=AC.createGain();wetG.gain.value=.22;
-  const cut=AC.createBiquadFilter();cut.type='highpass';cut.frequency.value=75;cut.Q.value=.5;dry.connect(cut);cut.connect(air);dry.connect(room);room.connect(wetG);wetG.connect(air);air.connect(out);out.connect(lim);const top=AC.createWaveShaper(),tc=new Float32Array(1025);for(let i=0;i<1025;i++){const x=(i/512-1)*2,m=Math.abs(x);tc[i]=Math.sign(x)*(m<.6?m:.6+.36*Math.tanh((m-.6)/.36))}top.curve=tc;const half=AC.createGain();half.gain.value=.5;lim.connect(half);half.connect(top);top.connect(AC.destination);
+  const cut=AC.createBiquadFilter();cut.type='highpass';cut.frequency.value=75;cut.Q.value=.5;dry.connect(cut);cut.connect(air);dry.connect(room);room.connect(wetG);wetG.connect(air);air.connect(out);out.connect(lim);const top=AC.createWaveShaper(),tc=new Float32Array(1025);for(let i=0;i<1025;i++){const x=(i/512-1)*2,m=Math.abs(x);tc[i]=Math.sign(x)*(m<.6?m:.6+.36*Math.tanh((m-.6)/.36))}top.curve=tc;const half=AC.createGain();half.gain.value=.5;lim.connect(half);half.connect(top);const vol=AC.createGain();top.connect(vol);vol.connect(AC.destination);
   const G=(v=0,to=dry)=>{const g=AC.createGain();g.gain.value=v;g.connect(to);return g},F=(type,f,q,to)=>{const b=AC.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;b.connect(to);return b},P=to=>{const p=AC.createStereoPanner();p.connect(to||dry);return p};
   const loop=(b,to,rate=1)=>{const s=AC.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=seam(b);s.playbackRate.value=rate;s.connect(to);s.start(0,Math.random()*4);return s};
   const set=(p,v,t=.12)=>p.setTargetAtTime(v,AC.currentTime,t);
@@ -2302,7 +2302,7 @@ const soundscape=(AC)=>{
     if(sing>.02)wakeCicadas();set(cicG.gain,.30*sing*(.55+.45*swell),1.6);if(sing>.5)memAt.forEach((a,i)=>{if(T1<=a)return;if(!a){memAt[i]=T1+.4+i*1.7+Math.random();return}memAt[i]=T1+mem((i-2)*.42+Math.random()*.2-.1,i?.25+.16*i:0)+.8+Math.random()*(2.5+i)});
     const nite=dry_?dark*(1-.4*fog)*Math.min(1,summer+autumn*.85):0;set(grass.gain,.012*nite*(1-.6*autumn),1.5);
     if(rain>.05&&T1>next.drip){next.drip=T1+(.05+Math.random()*.10)/rain;drip();if(rain>.5)drip()}};
-  return{out,nb,rec,follow,on:v=>{out.gain.cancelScheduledValues(AC.currentTime);set(out.gain,v?.9:0,v?.5:.12)}}};
+  return{out,nb,rec,follow,vol:v=>set(vol.gain,v*v,.04),on:v=>{out.gain.cancelScheduledValues(AC.currentTime);set(out.gain,v?.9:0,v?.5:.12)}}};
 // where the view is centred: a ray through the middle of the picture, down to the street or on to the house fronts
 const EARP={x:0,z:-6,zoom:1},earA=new Vector3(),earB=new Vector3();
 function aimEar(ex,ey,D2){earA.set(ex,EYEY+ey,D2).applyMatrix4(INV);earB.set((WIN[0]+WIN[1])/2,(WIN[2]+WIN[3])/2,0).applyMatrix4(INV).sub(earA);let t=earB.y<-.01?(1-earA.y)/earB.y:99;let x=earA.x+earB.x*t,z=earA.z+earB.z*t;const end=x>2.5&&x<5?-28:-11.5;if(z<end||t<0){t=(end-earA.z)/(earB.z||-1);x=earA.x+earB.x*t;z=end}EARP.x=x;EARP.z=Math.min(1,z);EARP.zoom=near.z}
@@ -2320,7 +2320,11 @@ const heard=dt=>{const h=cur.h,q=hourState(h),feet=[];for(const a of agents){con
   return{ex:0,ear:EARP,near:closeBy(),h,door:doorO,doorX:DX,zoom:near.z,day:cl01(1.15-q.lamp),dawn:Math.max(0,1-Math.abs(h-SUN.up-.4)/1.3),dark:cl01((q.lamp-.8)*6)*(h<U_-.2||h>W_+.3?1:0),cloud:cur.cloud,still:h>=22?cl01((h-22)/1.2):h<5?1:cl01(1-(h-5)/1.2),geese:SKY.geese,sea:cur.sea,booms:FW.booms.splice(0),bolts:STORM.said.splice(0),storm:cur.storm,birds:BIRDS.on,rain:cur.rain,snow:cur.snow,fog:cur.fog,busy:RIDES.bus,cards:RIDES.cards.splice(0).filter(c=>clock-c.t<.4&&clock>=c.t).map(c=>c.f),bus:{on:bus.visible,x:bus.position.x,t:busT},bike:RIDES.bike?{on:true,x:RIDES.bike.x}:{on:bike.visible,x:bike.position.x},cars:Object.fromEntries(['v1','v2','v3'].map(k=>{let b=null;for(const c of Object.values(CARS5))if((c.kind===k||k==='v2'&&c.big)&&c.on&&(!b||Math.abs(c.position.x-near.x)<Math.abs(b.position.x-near.x)))b=c;return[k,{on:!!b,x:b?b.position.x:60}]})),feet}};
 function listen(dt,ex){if(!loud||!scape)return;earT+=dt;if(earT<.1)return;earT=0;const s=heard();s.ex=ex*.5+near.x;try{scape.follow(s)}catch(e){console.warn(e)}}
 const showSound=()=>{const b=$('b-sound');b.setAttribute('aria-pressed',loud);label_(b,loud?'on':'mute',loud?'소리 끄기':'소리 켜기')};
-$('b-sound').onclick=async()=>{try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();scape=soundscape(AC)}loud=!loud;showSound();if(loud){if(navigator.audioSession)navigator.audioSession.type='playback';await AC.resume();scape.on(true)}else{scape.on(false);setTimeout(()=>{if(!loud)AC.suspend()},700)}}catch(e){console.warn(e);loud=false;showSound();note('이 브라우저에서는 소리를 켤 수 없습니다')}};
+// the sounds of the place on or off, and how loud they are, 0 to 1, kept on the device; the slider is in the music window. Down at 0 they are off, and the button brings back the level from before
+let hearAt=1;try{const v=+localStorage.getItem('street-level');if(v>0&&v<=1)hearAt=v}catch{}
+const sound=async on=>{if(on===loud)return;try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();scape=soundscape(AC)}loud=on;showSound();if(on){if(navigator.audioSession)navigator.audioSession.type='playback';await AC.resume();if(loud){scape.vol(hearAt);scape.on(true)}}else{scape.on(false);setTimeout(()=>{if(!loud)AC.suspend()},700)}}catch(e){console.warn(e);loud=false;showSound();note('이 브라우저에서는 소리를 켤 수 없습니다')}};
+$('b-sound').onclick=()=>sound(!loud);
+UI.sound={level:()=>loud?hearAt:0,set(v,done){if(v>0){hearAt=v;if(loud)scape.vol(v);else sound(true);if(done)try{localStorage.setItem('street-level',v)}catch{}}else{if(done)try{const k=+localStorage.getItem('street-level');hearAt=k>0&&k<=1?k:1}catch{hearAt=1}sound(false)}}};
 document.addEventListener('visibilitychange',()=>{if(!AC||!loud)return;document.hidden?AC.suspend():AC.resume()});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- the present in Seoul, or an hour and a sky chosen to look at ----------

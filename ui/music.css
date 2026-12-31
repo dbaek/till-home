@@ -1,6 +1,6 @@
 /* Music: a simple player in a window. Loaded together with music.js, only when it is opened. */
 #music{width:min(calc(100vw - 20px),560px);height:min(calc(100dvh - 60px),700px);max-width:none;max-height:none}
-#music>div{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#music>div{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto}
 #music header{display:flex;align-items:center;gap:10px;padding:18px 16px 10px 24px}#music header h2{margin:0;flex:1;font-size:30px;font-weight:760;letter-spacing:-.02em;line-height:1.15}
 #music button:focus-visible,#music a:focus-visible,#music input:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .m-cats{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 20px 12px}.m-cats::-webkit-scrollbar{display:none}
@@ -16,30 +16,29 @@
 .m-eq{position:absolute;inset:0;display:none;place-content:center;grid-auto-flow:column;gap:3px;align-items:center;background:rgba(10,10,28,.45)}[aria-current=true] .m-eq{display:grid}
 .m-eq i{width:3px;height:18px;border-radius:2px;background:#fff;transform:scaleY(.3)}#music.playing .m-eq i{animation:eq .9s ease-in-out infinite alternate}#music.playing .m-eq i:nth-child(2){animation-delay:-.5s}#music.playing .m-eq i:nth-child(3){animation-delay:-.25s}
 @keyframes eq{to{transform:scaleY(1)}}
-.m-now{border-top:1px solid var(--line);padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(14,14,34,.22)}.m-now[hidden]{display:none}
+.m-now{border-top:1px solid var(--line);padding:12px 18px 10px;background:rgba(14,14,34,.22)}.m-now[hidden]{display:none}
 .m-row{display:flex;align-items:center;gap:12px}.m-ctl{display:flex;align-items:center}.m-ctl button{width:46px;height:48px;display:grid;place-items:center;border-radius:24px}.m-ctl button:active{background:var(--fill)}
 .m-ctl svg{width:27px;height:27px;fill:currentColor;stroke:currentColor}.m-ctl .m-play svg{width:34px;height:34px}
 .m-seek{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}.m-seek span{min-width:2.6em}.m-seek span:last-child{text-align:right}
-.m-seek input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:34px;margin:0;background:none;cursor:pointer;border-radius:17px}
-.m-seek input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#fff var(--at,0%),rgba(255,255,255,.26) var(--at,0%))}.m-seek input::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#fff var(--at,0%),rgba(255,255,255,.26) var(--at,0%))}
-.m-seek input::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:#fff}.m-seek input::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:#fff}
+#music input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:34px;margin:0;background:none;cursor:pointer;border-radius:17px}
+#music input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#fff var(--at,0%),rgba(255,255,255,.26) var(--at,0%))}#music input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#fff var(--at,0%),rgba(255,255,255,.26) var(--at,0%))}
+#music input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:#fff}#music input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:#fff}
 .m-src{margin:0;font-size:12px;line-height:1.45;color:var(--dim)}.m-src a{color:inherit;text-underline-offset:2px}
 @media(max-height:480px){#music{height:calc(100dvh - 16px)}#music header{padding-top:10px;padding-bottom:4px}#music header h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){#music.playing .m-eq i{animation:none;transform:scaleY(.8)}}
 #music .round{width:46px;height:46px;place-items:center}
+/* the sounds of the place and the music, each with its own level */
+.m-vol{display:flex;gap:18px;padding:4px 18px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:rgba(14,14,34,.22)}
+.m-one{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;white-space:nowrap}#music .m-one input{height:44px}.m-one:has(:disabled){opacity:.45}#music .m-one :disabled{cursor:default}
+@media(max-width:420px){.m-one{display:block;padding-top:6px}.m-one span{display:block}#music .m-one input{width:100%;height:36px}}
 /* the way to YouTube */
 .m-yt{padding:8px 12px;font-size:15px;line-height:1.55}.m-yt p{margin:0 0 14px}.m-yt form{display:flex;gap:8px;margin-bottom:10px}
 .m-yt input{flex:1;min-width:0;min-height:48px;box-sizing:border-box;padding:0 16px;border:0;border-radius:24px;background:var(--fill);color:#fff;font:500 16px var(--font)}.m-yt input::placeholder{color:rgba(255,255,255,.6)}
 #music .m-yt button{width:auto;min-height:48px;padding:0 20px;border-radius:24px;justify-content:center;background:rgba(255,255,255,.92);color:#1d1b2e;font-weight:650;font-size:16px}#music .m-yt .m-pick{width:100%;margin-bottom:14px}
 .m-yt .m-bad{margin:0;color:var(--warm)}.m-yt .m-bad:not(:empty){margin-bottom:12px}
-/* YouTube plays with its video in sight, 200 by 200 pixels, the smallest it allows; nothing may cover it, so when the window is closed (mini) it lies above menus (15) */
+/* YouTube plays with its video in sight, 200 by 200 pixels, the smallest it allows, and nothing may cover it */
 .m-video{display:none;width:200px;height:200px;background:#000}.m-video iframe{display:block;width:200px;height:200px;border:0}.tube .m-video{display:block}
 .tube .m-now{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 14px}.tube .m-art:not(.m-list *){display:none}.tube .m-row{flex-direction:column;justify-content:center;gap:14px;min-width:0}.tube .m-row .m-text{flex:none;width:100%}
 .tube .m-row b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-height:1.3}.tube .m-seek,.tube .m-src{grid-column:1/-1}.tube .m-ctl{justify-content:center}.tube .m-ctl button{width:44px}
-.m-big{display:none!important}
-#music.mini{position:fixed;z-index:16;inset:auto calc(var(--r) + 64px) calc(var(--b) + 64px) auto;margin:0;width:216px;height:auto;border-radius:20px;overflow:visible}
-.mini>div{display:block!important}.mini :is(.m-cats,.m-list,.m-row,.m-seek,.m-src){display:none!important}.mini .m-now{display:block!important;padding:0 8px 8px;border:0;background:none}
-#music.mini header{gap:0;height:44px;padding:0 2px 0 14px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}#music.mini h2{font-size:14px;font-weight:620;letter-spacing:0}#music.mini .round{width:44px!important;height:44px!important;background:none!important}.mini .m-big{display:grid!important}.mini .round svg{width:21px;height:21px}
-@media(max-width:700px) and (min-height:481px){#music.mini{inset:auto var(--r) calc(var(--b) + 172px) auto}}
 @media(max-width:359px){.tube .m-now{grid-template-columns:1fr}}
-@media(max-height:480px){#music.mini{bottom:var(--b)}#music.tube:not(.mini){width:min(calc(100vw - 20px),720px)}#music.tube:not(.mini)>div{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 236px}.tube:not(.mini) .m-now{grid-column:2;grid-row:1/-1;grid-template-columns:200px;align-content:start;overflow-y:auto;border-top:0;border-left:1px solid var(--line);padding-top:12px}.tube:not(.mini) .m-row{gap:4px}.tube:not(.mini) .m-row b{-webkit-line-clamp:1}.tube:not(.mini) header{grid-column:1}}
+@media(max-height:480px){#music.tube{width:min(calc(100vw - 20px),720px)}#music.tube>div{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr) 236px}.tube .m-now{grid-column:2;grid-row:1/-1;grid-template-columns:200px;align-content:start;overflow-y:auto;border-top:0;border-left:1px solid var(--line);padding-top:12px}.tube .m-row{gap:4px}.tube .m-row b{-webkit-line-clamp:1}.tube header{grid-column:1}}
