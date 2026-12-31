@@ -1,4 +1,4 @@
-import{guests}from'./guests.js?v=1';
+import{guests}from'./guests.js?v=2';
 // What lives in the sky: cumulus on some spring and summer days, a cloudless blue in autumn and winter, a rainbow after the rain,
 // stars, the Milky Way, shooting stars late at night, an aurora on some winter nights, geese on autumn evenings, an airliner now and then.
 // Everything is placed in p, the direction seen from the eye, before the model is turned: x to the right, y up, one unit is 45 degrees.

@@ -7,7 +7,7 @@
 <script>/* iPhones may stay zoomed in after they were turned; pinching still works there with this */if(/iP(hone|od|ad)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)document.querySelector('meta[name=viewport]').content+=',maximum-scale=1'</script>
 <meta name="theme-color" content="#1c1a26">
 <link rel="stylesheet" href="ui/ui.css?v=7">
-<link rel="preload" as="fetch" crossorigin href="street.gz?v=20"><link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"><link rel="modulepreload" href="folk/folk.js?v=1"><link rel="modulepreload" href="ui/ui.js?v=7"><link rel="modulepreload" href="ui/lang.js?v=1"><link rel="modulepreload" href="ui/words.js?v=1"><link rel="modulepreload" href="ui/pick.js?v=1"><link rel="modulepreload" href="sky/sky.js?v=2"><link rel="modulepreload" href="sky/wild.js?v=1"><link rel="modulepreload" href="sky/guests.js?v=1">
+<link rel="preload" as="fetch" crossorigin href="street.gz?v=20"><link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"><link rel="modulepreload" href="folk/folk.js?v=1"><link rel="modulepreload" href="ui/ui.js?v=7"><link rel="modulepreload" href="ui/lang.js?v=1"><link rel="modulepreload" href="ui/words.js?v=1"><link rel="modulepreload" href="ui/pick.js?v=1"><link rel="modulepreload" href="sky/sky.js?v=3"><link rel="modulepreload" href="sky/wild.js?v=1"><link rel="modulepreload" href="sky/guests.js?v=1">
 <style>
 *{--paper:#fbf0d9}
 *{box-sizing:border-box;min-width:0}
@@ -281,7 +281,7 @@ try{
 }catch(e){console.error(e);bar.classList.add('stop');$('l-text').textContent=e.message==='file:'?kr('이 장면은 웹 주소로 열어야 보입니다. 파일을 바로 열면 그림을 읽지 못합니다.','This scene opens from a web address only, not as a file.'):kr('장면을 열지 못했습니다. 새로고침하거나 다른 브라우저에서 열어 주세요.','The scene could not be opened. Reload the page or try another browser.')}
 
 async function start(scene_,pre){
-const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE,{glass,menu,strip,svg,ICON}=await import('./ui/ui.js?v=7'),{picker}=await import('./ui/pick.js?v=1'),ALBUM=()=>import('./ui/album.js?v=6');window.UI={menu,kr,en};const[SKYM,{wild:WILD}]=await Promise.all([import('./sky/sky.js?v=2'),import('./sky/wild.js?v=1')]);THREE.ColorManagement.enabled=false;
+const {Vector2,Vector3,Vector4,Matrix4,Quaternion,Euler}=THREE,{glass,menu,strip,svg,ICON}=await import('./ui/ui.js?v=7'),{picker}=await import('./ui/pick.js?v=1'),ALBUM=()=>import('./ui/album.js?v=6');window.UI={menu,kr,en};const[SKYM,{wild:WILD}]=await Promise.all([import('./sky/sky.js?v=3'),import('./sky/wild.js?v=1')]);THREE.ColorManagement.enabled=false;
 const canvas=$('c'),R=new THREE.WebGLRenderer({canvas,antialias:false});R.outputColorSpace=THREE.LinearSRGBColorSpace;
 const DPR=Math.min(devicePixelRatio,2);R.setPixelRatio(DPR);R.autoClear=true;
 const scene=new THREE.Scene(),world=new THREE.Group();scene.add(world);world.rotation.x=13*Math.PI/180;world.position.set(0,0,-3.2);world.updateMatrixWorld();
@@ -2143,8 +2143,8 @@ function nearby(AC,X){const{dry,loop,puff,tone,G,F,P,set,white,pink,brown,buf}=X
   const click=(x,z,type,f,q,k,d,t=0)=>{const a=K(x,z);if(a*k>.0015)puff(white,type,f,q,AC.currentTime+.01+t,.002,k*a,d,pan(x))},ping=(x,z,f,k,d,t=0)=>{const a=K(x,z);if(a*k>.001&&f<3000)puff(white,'bandpass',500+Math.min(900,f*.25),1.1,AC.currentTime+.01+t,.003,k*a*1.6,Math.min(.05,d*.5),pan(x))};
   // --- the food lane: something is always in the pan, dishes, a room full of people behind it
   const pan1=place(3.9,-15.5),pan2=place(3.4,-21.5);{const s=F('highpass',2600,.4,pan1.in);loop(white,s,.8);const s2=F('bandpass',3400,.5,pan2.in);loop(white,s2,.7)}
-  // coffee shop: the machine now and then; laundry: a drum that turns; hair salon: a dryer; the refrigerated case; the gas flame of the winter stall
-  const steam=place(9.35,-15.5,.8);{const s=F('bandpass',4300,.7,steam.in);loop(white,s,.9)}const drum=place(22.7,-12.4,.35),drumT=G(0,drum.in);{loop(brown,drumT,.9);const l=AC.createOscillator(),a=G(.35,drumT.gain);l.frequency.value=.82;l.connect(a);l.start();drumT.gain.value=.5}
+  // coffee shop: the machine now and then; laundry: a low murmur that comes and goes, the washing falls over at uneven times (never a fixed beat: it sounded like a car that passes again and again); hair salon: a dryer; the refrigerated case; the gas flame of the winter stall
+  const steam=place(9.35,-15.5,.8);{const s=F('bandpass',4300,.7,steam.in);loop(white,s,.9)}const drum=place(22.7,-12.4,.35);loop(brown,drum.in,.9);
   const dryer=place(25.4,-12.6,.45);{const s=F('bandpass',1250,.8,dryer.in);loop(pink,s,.9);const o=AC.createOscillator(),a=G(.03,dryer.in);o.type='triangle';o.frequency.value=236;o.connect(a);o.start()}
   const gas=place(9,-1.1);{const s=F('bandpass',620,.7,gas.in);loop(pink,s,1.1);const s2=F('highpass',3800,.4,G(.10,gas.in));loop(white,s2,.8)}
   // the underground: air that rises, and a train below every few minutes
@@ -2152,16 +2152,18 @@ function nearby(AC,X){const{dry,loop,puff,tone,G,F,P,set,white,pink,brown,buf}=X
   // a child at the piano on the first floor: scales and broken chords, with wrong starts
   let piano=null;const note=(m,t,v)=>{const x=17.6,z=-12.2,a=K(x,z)*v,f=440*2**((m-69)/12);if(a<.0008)return;const p=P(),lp=F('lowpass',700+1500*Math.min(1,K(x,z)),.4,p),g=G(0,lp);p.pan.value=pan(x);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.006);g.gain.exponentialRampToValueAtTime(a*.25,t+.35);g.gain.exponentialRampToValueAtTime(1e-4,t+1.5);let l;for(const[h,w]of[[1,1],[2.001,.42],[3.004,.18],[4.01,.07]]){const o=AC.createOscillator(),q=G(w,g);o.frequency.value=f*h;o.connect(q);o.start(t);o.stop(t+1.6);l=o}l.onended=()=>p.disconnect()};
   const lesson=()=>{const o=[],C=[0,2,4,5,7,9,11,12],k=60+[0,0,5,7][Math.floor(Math.random()*4)],w=Math.random();if(w<.4){for(const i of C)o.push(k+i);for(const i of[...C].reverse().slice(1))o.push(k+i)}else for(const[a,b,c]of[[0,4,7],[0,4,7],[2,5,7],[2,5,7],[0,5,9],[0,5,9],[-1,2,7],[0,4,7]])o.push(k+a,k+c,k+b,k+c);const slip=Math.random()<.5?3+Math.floor(Math.random()*(o.length-4)):-1;if(slip>0)o.splice(slip,0,o[slip]+1,null,o[slip-1]);return o};
-  const next={dish:0,steam:6,cup:2,catm:0,train:30,iron:0,fire:0,walk:0,oven:4,sweep:0},R=Math.random;let steamOn=0,gust=0,wasSweep=1;
+  const next={dish:0,steam:6,cup:2,wash:0,fall:0,catm:0,train:30,iron:0,fire:0,walk:0,oven:4,sweep:0},R=Math.random;let steamOn=0,gust=0,wasSweep=1,turning=false,wash=.6;
   return{K,pan,ear:v=>{e=v},
     go(s){const T1=AC.currentTime,h=s.h??12,q=s.near||{},inH=(a,b)=>h>=a&&h<b;
       const lane=inH(11,22)?(inH(17.5,21.5)?1:.55):0;pan1.go(.040*lane*(.7+.3*Math.sin(T1*.7)));pan2.go(.034*lane*(.7+.3*Math.sin(T1*.43+2)));
       if(lane&&T1>next.dish){next.dish=T1+.6+R()*3.4/lane;const x=3+R()*1.4,z=-13-R()*10,f=1900+R()*1700;for(let i=0;i<1+R()*3;i++){ping(x,z,f*(1+.13*i),.030,.10+.12*R(),i*(.07+.06*R()));ping(x,z,f*2.71,.010,.05,i*.09)}}
       const cafe=inH(7,22);if(cafe&&T1>next.cup){next.cup=T1+2.2+R()*6;const x=7.7+R()*3,f=2500+R()*900;ping(x,-13,f,.026,.13);ping(x,-13,f*1.53,.012,.08,.012);if(R()<.4)ping(x,-13,f*.97,.018,.10,.16)}
       if(cafe&&T1>next.steam){next.steam=T1+22+R()*40;steamOn=T1+2.5+R()*3}steam.go(cafe&&T1<steamOn?.10:0,.18);
-      drum.go(inH(7,23)?.30:0);dryer.go(inH(10,20)&&Math.sin(T1*.11)>-.1?.12:0,.3);
+      if(T1>next.wash){turning=!turning;next.wash=T1+(turning?14+R()*22:7+R()*16);wash=.55+.45*R()}const spin=inH(7,23)&&turning;drum.go(spin?.085*wash:0,1.6);
+      if(spin&&T1>next.fall){next.fall=T1+.9+R()*R()*6;const a=K(22.7,-12.4);if(a>.12)puff(brown,'lowpass',150+110*R(),.6,T1+.02,.05+.05*R(),(.05+.13*R())*a,.16+.16*R(),pan(22.7))}
+      dryer.go(inH(10,20)&&Math.sin(T1*.11)>-.1?.12:0,.3);
       const subOn=h>=5.5||h<.2;if(subOn&&T1>next.train){next.train=T1+95+R()*90;gust=T1}const g=T1-gust,tr=gust&&g<13?Math.min(1,g/4)*Math.min(1,(13-g)/6):0;tube.go((.05+.50*tr)*(subOn?1:.3),.5);
-      if(q.sweep){const w=Math.sin(q.sweep.t*2.5);if(w*wasSweep<0){const a=K(q.sweep.x,q.sweep.z);if(a>.12)puff(white,'bandpass',2100+500*R(),.6,T1+.02,.14,.050*a,.30,pan(q.sweep.x),3200)}wasSweep=w||1}
+      if(q.sweep){const w=Math.sin(q.sweep.t*2.5);if(w*wasSweep<0){const a=K(q.sweep.x,q.sweep.z)*(R()<.3?0:.35+.65*R());if(a>.12)puff(white,'bandpass',1800+1100*R(),.6,T1+.02+.12*R(),.10+.08*R(),.050*a,.18+.20*R(),pan(q.sweep.x),3200)}wasSweep=w||1}
       // piano lessons after school
       if(inH(14,19)&&K(17.6,-12.2)>.2){if(!piano||T1>piano.t){if(!piano||piano.i>=piano.l.length){const l=lesson();piano={l,i:0,t:T1+(piano?1.5+R()*4:1),d:.24+.12*R()}}else{const m=piano.l[piano.i++];if(m!==null)note(m,T1+.03,.055*(.7+.4*R()));piano.t+=m===null?.7:piano.d*(1+.10*(R()-.5))}}}
       // the winter stall: flame, batter that hits the hot iron, irons turned and shut, embers in the drum
@@ -2224,11 +2226,11 @@ const soundscape=(AC)=>{
   const hum=G(0);for(const[f,v]of[[60,.5],[120,1],[180,.22],[240,.30],[360,.08]]){const o=AC.createOscillator(),g=G(v*.5,hum);o.frequency.value=f*1.001;o.connect(g);o.start()}
   // rain: a wide wash, a nearer patter, water under wheels
   const wash=G(0),washF=F('highpass',900,.3,F('lowpass',7800,.3,wash));loop(pink,washF);const pat=G(0),patF=F('bandpass',4200,.5,pat);loop(white,patF,.9);
-  // engines: the bus and three cars, each a rumble with a tyre hiss, moved from ear to ear
+  // engines: the bus and the three nearest cars, each a rumble with a tyre hiss, moved from ear to ear. Every car has a pitch of its own (hz), and none runs quite evenly
   const engine=(f0,big)=>{const pan=P(),g=G(0,pan),lp=F('lowpass',big?640:760,.6,g),o=AC.createOscillator(),o2=AC.createOscillator(),sh=AC.createWaveShaper(),am=AC.createGain(),lfo=AC.createOscillator(),lg=AC.createGain(),tyre=G(0,pan),tf=F('bandpass',1100,.45,tyre);const c=new Float32Array(257);for(let i=0;i<257;i++)c[i]=Math.tanh((i/128-1)*2.2);sh.curve=c;
     o.type='sawtooth';o2.type='triangle';o.frequency.value=f0;o2.frequency.value=f0*.5;lfo.frequency.value=f0*.25;lg.gain.value=.30;am.gain.value=.55;lfo.connect(lg);lg.connect(am.gain);o.connect(am);o2.connect(am);am.connect(sh);sh.connect(lp);const n=G(.5,lp);loop(brown,n,1.3);loop(pink,tf);o.start();o2.start();lfo.start();
-    return(x,v,near,wet)=>{const d=Math.hypot(x,7),k=near*49/(49+x*x*.55),dop=1-Math.sign(x)*Math.min(.05,Math.abs(v)*.004),r=f0*(1+Math.min(1.1,Math.abs(v)*(big?.10:.075)))*dop;set(pan.pan,Math.max(-.85,Math.min(.85,x/14)),.06);set(o.frequency,r,.10);set(o2.frequency,r*.5,.10);set(lfo.frequency,r*.25,.1);set(g.gain,k*(big?.21:.10)*(.55+Math.min(.7,Math.abs(v)*.07)),.08);set(tyre.gain,k*Math.min(1,Math.abs(v)/9)*(.17+.36*wet),.08);set(tf.frequency,900+900*wet+30*Math.abs(v),.1)}};
-  const busE=engine(46,true),carE={v1:engine(74),v2:engine(58),v3:engine(82)};
+    let un=0;return(x,v,near,wet,hz=f0)=>{un+=(Math.random()-.5)*.03-un*.12;const k=near*49/(49+x*x*.55),go=Math.min(1,Math.abs(v)/2),dop=1-Math.sign(x)*Math.min(.05,Math.abs(v)*.004),r=hz*(1+Math.min(1.1,Math.abs(v)*(big?.10:.075))+un)*dop;set(pan.pan,Math.max(-.85,Math.min(.85,x/14)),.06);set(o.frequency,r,.10);set(o2.frequency,r*.5,.10);set(lfo.frequency,r*(.25+un),.1);set(lg.gain,.08+.12*go,.3);set(g.gain,k*(big?.21:.10)*((.30+.25*go)*(1+4*un)+Math.min(.7,Math.abs(v)*.07)),.12);set(tyre.gain,k*Math.min(1,Math.abs(v)/9)*(.17+.36*wet),.08);set(tf.frequency,900+900*wet+30*Math.abs(v),.1)}};
+  const busE=engine(46,true),carE=[engine(74),engine(58),engine(82)];
   // short sounds
   const env=(g,t,a,pk,d)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+a);g.gain.exponentialRampToValueAtTime(1e-4,t+a+d);g.gain.linearRampToValueAtTime(0,t+a+d+.02)};
   const puff=(b,type,f,q,t,a,pk,d,pan,f2)=>{const p=P(),g=G(0,p),fl=F(type,f,q,g),s=AC.createBufferSource();p.pan.value=Math.max(-.9,Math.min(.9,pan));s.buffer=b;s.connect(fl);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+a+d);env(g,t,a,pk,d);s.start(t,Math.random()*4,a+d+.05);s.onended=()=>p.disconnect()};
@@ -2288,9 +2290,10 @@ const soundscape=(AC)=>{
     if(T1>next.gust){next.gust=T1+3+Math.random()*5;gust=.2+Math.random()*.8}
     set(city.gain,(.15+.09*day)*hush*far_,.8);set(cityF.frequency,300+240*day,1.5);set(hiss.gain,(.030+.045*day)*hush*(1-.4*fog)*far_,.8);set(wind.gain,(.040+.095*gust*(1+.5*rain+.25*snow+.7*winter+.25*autumn))*(1-.6*fog)*(1-.25*focus)*(1-.45*(s.still||0)),1.6);set(windF.frequency,260+260*gust+190*winter*gust,1.8);set(windF.Q,1.1+2.6*winter,2);set(leafG.gain,(.006+.030*gust*gust)*(autumn*1.5+summer*.9+spring*.5)*(1-.6*fog)*hush,1.1);set(leafF.frequency,2500+1500*autumn,2);set(hum.gain,.021*(1-.5*(s.still||0))*nb.K(1.2,-10.4),.4);
     const st_=s.storm||0;set(wash.gain,(.34+.16*st_)*rain,.8);set(pat.gain,(.028+.014*st_)*rain*close,.8);set(air.frequency,16000*Math.pow(.42,snow*.8)*Math.pow(.45,fog),1);
-    const mv=(id,x,on,E,k=1)=>{const p=px[id],v=on&&p!==undefined&&Math.abs(x-p)<8?(x-p)/dt:0;px[id]=on?x:undefined;E(on?x-ex:60,v,on?near*k*(1-.45*snow)*(1-.80*(s.still||0)):0,rain);return v};
+    // a voice that goes over to another car is silent for a moment, so that nothing leaps
+    const mv=(id,x,on,E,who,hz)=>{const p=px[id];if(px[id+'w']!==who){px[id+'w']=who;px[id+'t']=T1+.3}const same=T1>=(px[id+'t']||0),v=on&&p!==undefined&&Math.abs(x-p)<8?(x-p)/dt:0;px[id]=on?x:undefined;if(!on||same)E(on?x-ex:60,v,on?near*(1-.45*snow)*(1-.80*(s.still||0)):0,rain,hz);else E(60,0,0,rain,hz);return v};
     const bv=mv('bus',s.bus.x,s.bus.on,busE);if(s.bus.t>12.7&&px.b!==1&&s.bus.t<14){px.b=1;brake((1.2-ex)/14)}if(s.bus.t>13.6&&s.bus.t<15&&px.d!==1){px.d=1;rec.busDoor('open',(-.15-ex)/12)||doorway((-.15-ex)/12)}if(s.bus.t>19.8&&s.bus.t<21&&px.d!==2){px.d=2;rec.busDoor('shut',(-.15-ex)/12)||doorway((-.15-ex)/12)}if(s.bus.t<12||s.bus.t>22)px.b=px.d=0;
-    for(const k in carE)mv(k,s.cars[k].x,s.cars[k].on,carE[k]);
+    s.cars.forEach((c,i)=>mv('c'+i,c.x,c.on,carE[i],c.id,c.hz));
     if(s.bike.on&&T1>next.tick){next.tick=T1+.085;chain((s.bike.x-ex)/12)}
     for(const f of s.feet){const w=(feet.get(f.n)||0)+f.go,k=Math.min(1.35,1.6*nb.K(f.x,f.z));if(w>.68&&f.go<.5){feet.set(f.n,w-.68>.5?0:w-.68);if(k>.14)step(nb.pan(f.x),k*(.85-.35*(s.still||0)),snow,rain)}else feet.set(f.n,w)}
     const calm_=1-Math.max(rain,snow*.7);if((day>.25||birds)&&calm_>.4&&T1>next.bird){next.bird=T1+(birds?.30:s.dawn>.4?1.2:4.5)*(1+.9*winter-.45*spring)*(1+Math.random()*2.2);const x=[-9.6,2.1,12.1][Math.floor(Math.random()*3)];sparrow(nb.pan(x)+Math.random()*.2-.1,Math.min(1.7,2.1*nb.K(x,-1.7)))}if(day>.4&&calm_>.4&&T1>next.mag){next.mag=T1+16+Math.random()*30;magpie(Math.random()*1.6-.8)}
@@ -2316,8 +2319,12 @@ function closeBy(){const me_=ME.on&&agents.find(a=>a.n==='me'&&a.on),zk=ss_(1.5,
   const w=at('sweep');return{cat:cat_(l),purr:pc&&{x:pc.x,g:.42+.58*zk*seen(pc)},sweep:w&&!(WALKERS.sweep&&WALKERS.sweep.mv)?{x:w.x,z:w.z,t:clock}:null,walk:crowd.h>5&&footAt(clock).go,stall:STALL.on?{x:STALL.x,z:STALL.z}:null}}
 // what can be heard from here, told to the sound ten times a second; silent until the button is pressed
 let AC=null,scape=null,loud=false,earT=0;const foot0=new Map();
+// the three nearest cars are heard; a voice stays with its car until that is gone or another one is clearly nearer
+const VOICE=[null,null,null],nearCars=()=>{const far=k=>Math.abs(CARS5[k].position.x-near.x),free=Object.keys(CARS5).filter(k=>CARS5[k].on&&!VOICE.includes(k)).sort((a,b)=>far(a)-far(b));VOICE.forEach((k,i)=>{if(k&&!CARS5[k].on)VOICE[i]=null});
+  for(const k of free){let i=VOICE.indexOf(null);if(i<0){i=VOICE.reduce((b,q,n)=>far(q)>far(VOICE[b])?n:b,0);if(far(VOICE[i])<far(k)+5)break}VOICE[i]=k}
+  return VOICE.map(k=>{const c=k&&CARS5[k];return c?{id:k,on:true,x:c.position.x,hz:(c.big?54:c.kind==='v2'?60:c.kind==='v3'?83:74)*(.90+(c.top*7.3%1)*.2)}:{id:null,on:false,x:60,hz:74}})};
 const heard=dt=>{const h=cur.h,q=hourState(h),feet=[];for(const a of agents){const o=foot0.get(a.n),g=o&&a.on?Math.hypot(a.x-o[0],a.z-o[1]):0;foot0.set(a.n,[a.x,a.z]);if(a.on&&a.mv&&g>0&&g<.6)feet.push({n:a.n,x:a.x,z:a.z,go:g})}
-  return{ex:0,ear:EARP,near:closeBy(),h,door:doorO,doorX:DX,zoom:near.z,day:cl01(1.15-q.lamp),dawn:Math.max(0,1-Math.abs(h-SUN.up-.4)/1.3),dark:cl01((q.lamp-.8)*6)*(h<U_-.2||h>W_+.3?1:0),cloud:cur.cloud,still:h>=22?cl01((h-22)/1.2):h<5?1:cl01(1-(h-5)/1.2),geese:SKY.geese,sea:cur.sea,booms:FW.booms.splice(0),bolts:STORM.said.splice(0),storm:cur.storm,birds:BIRDS.on,rain:cur.rain,snow:cur.snow,fog:cur.fog,busy:RIDES.bus,cards:RIDES.cards.splice(0).filter(c=>clock-c.t<.4&&clock>=c.t).map(c=>c.f),bus:{on:bus.visible,x:bus.position.x,t:busT},bike:RIDES.bike?{on:true,x:RIDES.bike.x}:{on:bike.visible,x:bike.position.x},cars:Object.fromEntries(['v1','v2','v3'].map(k=>{let b=null;for(const c of Object.values(CARS5))if((c.kind===k||k==='v2'&&c.big)&&c.on&&(!b||Math.abs(c.position.x-near.x)<Math.abs(b.position.x-near.x)))b=c;return[k,{on:!!b,x:b?b.position.x:60}]})),feet}};
+  return{ex:0,ear:EARP,near:closeBy(),h,door:doorO,doorX:DX,zoom:near.z,day:cl01(1.15-q.lamp),dawn:Math.max(0,1-Math.abs(h-SUN.up-.4)/1.3),dark:cl01((q.lamp-.8)*6)*(h<U_-.2||h>W_+.3?1:0),cloud:cur.cloud,still:h>=22?cl01((h-22)/1.2):h<5?1:cl01(1-(h-5)/1.2),geese:SKY.geese,sea:cur.sea,booms:FW.booms.splice(0),bolts:STORM.said.splice(0),storm:cur.storm,birds:BIRDS.on,rain:cur.rain,snow:cur.snow,fog:cur.fog,busy:RIDES.bus,cards:RIDES.cards.splice(0).filter(c=>clock-c.t<.4&&clock>=c.t).map(c=>c.f),bus:{on:bus.visible,x:bus.position.x,t:busT},bike:RIDES.bike?{on:true,x:RIDES.bike.x}:{on:bike.visible,x:bike.position.x},cars:nearCars(),feet}};
 function listen(dt,ex){if(!loud||!scape)return;earT+=dt;if(earT<.1)return;earT=0;const s=heard();s.ex=ex*.5+near.x;try{scape.follow(s)}catch(e){console.warn(e)}}
 const showSound=()=>{const b=$('b-sound');b.setAttribute('aria-pressed',loud);label_(b,loud?'on':'mute',loud?'소리 끄기':'소리 켜기')};
 // the sounds of the place on or off, and how loud they are, 0 to 1, kept on the device; the slider is in the music window. Down at 0 they are off, and the button brings back the level from before
