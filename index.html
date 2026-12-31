@@ -2093,7 +2093,7 @@ $('b-block').onclick=()=>{touched=true;hint(false);glide.v=0;want.z=want.z<1?1:Z
 $('b-center').addEventListener('click',()=>{yaw.goal=0;tilt.goal=32});
 // the street as a strip: painted from the scene itself now and then, never kept
 const SW=REACH,STRIP=strip({W:SW,move:x=>{hint(false);touched=true;glide.v=0;want.x=x/GX;keep()}});let stripT=0,stripDue=0;
-const paintStrip=()=>{if(blockB>0||goal2||fingers.size||Math.abs(glide.v)>.05||Math.hypot(want.x-near.x,(goal.x-eye.x)*.3)>.4)return;const k=[BASE,{...near},{...want},{...eye},{...goal}];BASE=[-SW,SW,2.7,8.7];Object.assign(near,{x:0,y:0,z:1});Object.assign(want,near);eye.x=eye.y=0;goal.x=goal.y=0;
+const paintStrip=()=>{if(blockB>.001||goal2||fingers.size||Math.abs(glide.v)>.05||Math.hypot(want.x-near.x,(goal.x-eye.x)*.3)>.4)return;const k=[BASE,{...near},{...want},{...eye},{...goal}];BASE=[-SW,SW,2.7,8.7];Object.assign(near,{x:0,y:0,z:1});Object.assign(want,near);eye.x=eye.y=0;goal.x=goal.y=0;
   try{plainPicture=true;draw(0);const c=STRIP.canvas;c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);stripDue=performance.now()+(busy?6000:240000);$('g-strip').classList.remove('wait')}finally{plainPicture=false;BASE=k[0];Object.assign(near,k[1]);Object.assign(want,k[2]);Object.assign(eye,k[3]);Object.assign(goal,k[4]);draw(0)}};
 let plainPicture=false;
 setInterval(()=>{label_($('b-block'),want.z<1?'street':'cube',want.z<1?'거리로 돌아가기':'디오라마로 보기');const off=want.z>1.04||Math.abs(want.x)>.8||Math.abs(manual.x)>1.2||Math.abs(manual.y)>1.2||want.z<1&&(Math.abs(yaw.goal)>4||Math.abs(tilt.goal-32)>4);if($('b-center').classList.contains('gone')===off){$('b-center').classList.toggle('gone',!off);$('b-center').tabIndex=off?0:-1;wake()}
