@@ -31,6 +31,7 @@ The street, the shops and their signs are invented. The station entrance only bo
 - `me/`: the character maker, loaded only when it is used (`p/` detailed parts for the maker, `r/` light parts for the street)
 - `ui/`: the controls. `ui.js` draws their glass into the picture and holds the menus, `album.js` the album. When one of these files changes, raise its `?v=` wherever it is named
 - `sky/`: `sky.js` draws the clouds, rainbow, stars, aurora, geese and airliner, `guests.js` Santa and the plastic bag, `wild.js` plays insects and geese. When one of them changes, raise its `?v=` in `index.html`
+- `station/`: the underground platform, loaded only when somebody goes down (see its README)
 - `music/`: tracks of the player (`tracks.js` is the list, with `YOUTUBE` for playlists); a track is loaded only when it is played
 - `snd/`: recordings, loaded only after the sound is switched on
 
@@ -78,6 +79,8 @@ Purring (`purr`): [my kitty elle purring](https://archive.org/details/ellepurr) 
 Santa (`santa-1`, `santa-2`): [santa - ho ho ho #1](https://freesound.org/people/canucklovingbrit/sounds/110641/) and [#2](https://freesound.org/people/canucklovingbrit/sounds/110642/) by canucklovingbrit; his sleigh bells (`sleigh`): [Sleigh Bells Shaking](https://freesound.org/people/se2001/sounds/478601/) by se2001. All [CC0](https://creativecommons.org/publicdomain/zero/1.0/), from Freesound (previews), shortened and evened out.
 
 Card reader of the village bus (`card-in`, `card-out`): recorded by the owner of this project; shortened and turned down.
+
+Platform of the underground station (`station/snd/`): `coming`, `next` and `closing` are announcements from the archive of Seoul Metro (서울교통공사 자료실, [platform](http://www.seoulmetro.co.kr/kr/board.do?menuIdx=548&bbsIdx=2205354), [lines 1 to 4](https://www.seoulmetro.co.kr/kr/board.do?menuIdx=548&bbsIdx=2205424)), © Seoul Metro. The archive states no licence; they are used here without commercial purpose, with pauses shortened, and are not free to reuse. `drive` was recorded by the owner of this project.
 
 ### Music
 Played only when chosen in "음악 듣기". All tracks were matched in level and re-encoded to 96 kbit/s; nothing else was changed.
