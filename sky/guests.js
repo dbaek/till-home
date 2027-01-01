@@ -66,16 +66,16 @@ void main(){vec3 p=position,n=normal;vC=color;float w=t*7.4;if(leg.w>.5){float a
       fragmentShader:`uniform vec3 uAmb,uSun,uHz;uniform float k;varying vec3 vW;varying float vV;void main(){vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));float up=n.y,side=abs(n.x),face=abs(n.z);float l=.54+.42*up+.36*n.x;l=mix(l,l*.80,smoothstep(.10,.0,abs(fract(vV*3.1)-.5)*.0+1.-face)*.6);
  vec3 c=(uAmb*1.5+uSun*.4+vec3(.22))*(.34+l*1.05);float a=mix(.98,.80,face*face);gl_FragColor=vec4(c,a*k);}`}));
     m.frustumCulled=false;m.renderOrder=2;m.visible=false;scene.add(m);return{m,u}})();
-  let sa=null,saAt=-1,bg=null,bgAt=-1;
-  return{get santa(){return!!sa},get bag(){return!!bg},
+  let sa=null,saAt=-1,flights=0,bg=null,bgAt=-1;
+  return{get santa(){return sa&&sa.n?sa:null},get bag(){return!!bg},
    go(t,dt,s,W,Y0,H,open){
     // Santa: winter, late at night, while it snows
-    const okS=s.sea[3]>.5&&s.late>.5&&s.snow>.5&&s.rain<.3;if(!okS){saAt=-1;if(sa&&(s.sea[3]<.5||s.snow<.12||s.late<.2))sa=null}else if(!sa){if(saAt<0)saAt=mid(5,10);saAt-=dt;if(saAt<=0){sa={t:0,l:mid(32,38),y:mid(.12,.22),w:mid(.05,.09)};saAt=mid(50,100)}}
-    const A=santa.all;A.visible=!!sa&&open;if(sa){sa.t+=dt;const size=Math.min(.13,W*.385),k=size*132/11.3,u=sa.t/sa.l,f=u=>[-W-size*.62+(2*W+size*2.6)*u,Y0+H*(sa.y+sa.w*Math.sin(u*5.4-.6)+.06*u)];if(u>1){sa=null;A.visible=false}else{const[x,y]=f(u),[x2,y2]=f(u+.01);place(A,x,y,-112);A.rotation.z=Math.atan2(y2-y,x2-x)*.9;A.scale.setScalar(k);santa.u.t.value=santa.du.t.value=t%1000;if(A.visible&&dt&&Math.abs(x)<W*.92)tell('santa',santa.g)}}
+    const okS=s.sea[3]>.5&&s.late>.5&&s.snow>.5&&s.rain<.3;if(!okS){saAt=-1;if(sa&&(s.sea[3]<.5||s.snow<.12||s.late<.2))sa=null}else if(!sa){if(saAt<0)saAt=mid(5,10);saAt-=dt;if(saAt<=0){sa={t:0,l:mid(32,38),y:mid(.46,.56),w:mid(.04,.07)};saAt=mid(50,100)}}
+    const A=santa.all;A.visible=!!sa&&open;if(sa){sa.t+=dt;const size=Math.min(.065,W*.1925),k=size*132/11.3,u=sa.t/sa.l,f=u=>[-W-size*.62+(2*W+size*2.6)*u,Y0+H*(sa.y+sa.w*Math.sin(u*5.4-.6)+.06*u)];if(u>1){sa=null;A.visible=false}else{const[x,y]=f(u);sa.x=x/W;sa.n=open?sa.n||++flights:0;const [x2,y2]=f(u+.01);place(A,x,y,-112);A.rotation.z=Math.atan2(y2-y,x2-x)*.9;A.scale.setScalar(k);santa.u.t.value=santa.du.t.value=t%1000;if(A.visible&&dt&&Math.abs(x)<W*.92)tell('santa',santa.g)}}
     // the bag: by day, under a grey sky, in every season
     const dry=s.rain<.15&&s.snow<.15&&s.fog<.4,okB=dry&&s.cloud>.7&&(s.storm||0)<.2&&s.h>8.8&&s.h<17.2&&s.lamp<.3;if(!okB){bgAt=-1;if(bg&&!dry)bg=null}else if(!bg){if(bgAt<0)bgAt=mid(4,7);bgAt-=dt;if(bgAt<=0){bg={t:0,l:mid(24,30),p:mid(0,6),y:mid(.10,.22),r:mid(.85,1.15),o:mid(.30,.42)};bgAt=mid(30,70)}}
     const m=bag.m;m.visible=!!bg&&open;if(bg){bg.t+=dt;const u=bg.t/bg.l;if(u>=1){bg=null;m.visible=false}else{
       // gusts push it on and let it hang; once it goes round in a loop
       const e=u+.022*Math.sin(u*23+bg.p),q=ss(bg.o,bg.o+.20,u),R=Math.min(.040,W*.16),z=-34-78*Math.pow(u,1.7),x=-W-.05+(W*1.72)*e+R*Math.sin(q*6.2832),y=Y0+H*(bg.y+.78*Math.pow(e,1.35))+.016*Math.sin(u*31+bg.p)*(1-u)+R*(1-Math.cos(q*6.2832)),s_=Math.min(.056,W*.20)*bg.r*(1-.80*Math.pow(u,1.25));
       place(m,x,y,z);m.scale.setScalar(s_*(D-z));m.rotation.set(.5*Math.sin(t*.9+bg.p),bg.p+t*.75,.55*Math.sin(t*1.3+bg.p)-q*6.2832+.35);bag.u.t.value=t%1000;bag.u.k.value=ss(0,.02,u)*(1-ss(.80,1,u));if(m.visible&&dt&&u<.8&&u>.05)tell('bag',m)}}},
-   show(k){if(k==='santa')sa={t:17,l:35,y:.17,w:.07};if(k==='bag')bg={t:7,l:27,p:1,y:.16,r:1,o:.35}}}}
+   show(k,at){if(k==='santa')sa={t:at??17,l:35,y:.51,w:.055};if(k==='bag')bg={t:7,l:27,p:1,y:.16,r:1,o:.35}}}}

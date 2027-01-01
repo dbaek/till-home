@@ -1,4 +1,4 @@
-import{guests}from'./guests.js?v=2';
+import{guests}from'./guests.js?v=3';
 // What lives in the sky: cumulus on some spring and summer days, a cloudless blue in autumn and winter, a rainbow after the rain,
 // stars, the Milky Way, shooting stars late at night, an aurora on some winter nights, geese on autumn evenings, an airliner now and then.
 // Everything is placed in p, the direction seen from the eye, before the model is turned: x to the right, y up, one unit is 45 degrees.
@@ -80,7 +80,7 @@ export function make({THREE:T,scene,U,D,EYEY,NEAR_LAMP,state}){
     const u={...matU,uB:{value:0},t:{value:0},uO:{value:[new T.Vector3(),new T.Vector3(-14,3.2,7)]}},m=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,transparent:true,uniforms:u,vertexShader:`attribute vec3 o,q;uniform float t;uniform vec3 uO[2];varying float w;void main(){float ph=t*7.2-q.x,z=abs(q.y),rest=smoothstep(.35,.75,sin(t*.33+q.x*.21+q.z*3.));vec3 p=position;float f=mix(sin(ph),.22,rest*.8);p.y+=z*f*.62+max(0.,z-.42)*sin(ph-.9)*.42*(1.-rest*.8);p.z*=1.-.16*abs(f)*step(.1,z);p.y-=z<.01?f*.045:0.;w=.5+.5*f;p+=o+uO[int(q.z+.5)];p.y+=sin(t*.7+o.x*.5)*.10;p.z+=sin(t*.4+o.x*.35)*.22;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
       fragmentShader:LIT+'uniform float uB;varying float w;void main(){vec3 c=uAmb*vec3(.115,.100,.095)+uSun*vec3(.055,.045,.035)*w;gl_FragColor=vec4(mix(c,uHz,uB*.55),1.-uB*uB*uB);}'}));m.frustumCulled=false;m.renderOrder=2;m.visible=false;m.rotation.order='YXZ';scene.add(m);return{m,u}})();
   let gs=null,gsAt=-1;const guest=guests({T,scene,D,EYEY,matU});
-  const it={geese:null,plane:null,bow:0,aurora:0,
+  const it={geese:null,get santa(){return guest.santa},plane:null,bow:0,aurora:0,
    // the visible strip between the hills and the upper edge
    fit(w,H0,B,wide){W=w/2/D;Y0=wide?.200:.235;H=(B+H0-EYEY)/D-Y0;F.set(W,Y0,H,wide?.62:1.02);laid=false},
    go(t,dt){const s=state(),[sp,su,au,wi]=s.sea,q=s.want,dry=s.rain<.15&&s.snow<.15&&s.fog<.4,fair=dry&&s.cloud<.55,nightK=cl01((s.lamp-.55)*2.6),open=s.block<.05;
@@ -109,5 +109,5 @@ export function make({THREE:T,scene,U,D,EYEY,NEAR_LAMP,state}){
     geese.m.visible=!!gs&&open;it.geese=null;if(gs){gs.t+=dt;const u=gs.t/gs.l;if(u>=1){gs=null;geese.m.visible=false}else{const at=u=>{const z=-62-84*u,x=gs.a*(W+.16-(W*1.45+.10)*Math.pow(u,.80)),y=Y0+H*(gs.y+.30*u);return[x*(D-z),EYEY+y*(D-z),z]},a=at(u),b=at(Math.min(1.02,u+.02)),m=geese.m;m.position.set(...a);m.rotation.set(0,0,0);m.rotation.y=Math.atan2(-(b[2]-a[2]),b[0]-a[0]);m.rotation.x=.50*(gs.a>0?-1:1);m.scale.setScalar(.92);geese.u.t.value=t;geese.u.uB.value=ss(.35,1,u);it.geese={x:gs.a*(1.2-1.5*Math.pow(u,.8)),k:(1-u)*ss(0,.06,u)}}}
     guest.go(t,dt,s,W,Y0,H,open)},
    // for tests: show one thing now
-   show(k){guest.show(k);if(k==='plane')fly={t:(W+.08-.1*W)/.02,y:.62,up:.05,v:.02};if(k==='geese')gs={t:16,a:1,y:.40,l:48};if(k==='shoot'){S[0].set(W*.3,Y0+H*.9,Math.PI+.4,0);shot[0]=.42}if(k==='bow'){bowT=60;bow=1}if(k==='aurora'){for(let i=0;i<40&&!aur.on;i++)aur.go(true,3);U.uAur.value=1}if(k==='cloud'){for(let i=0;i<40&&!cum.on;i++)cum.go(true,3);U.uCum.value=1}}};
+   show(k,at){guest.show(k,at);if(k==='plane')fly={t:(W+.08-.1*W)/.02,y:.62,up:.05,v:.02};if(k==='geese')gs={t:16,a:1,y:.40,l:48};if(k==='shoot'){S[0].set(W*.3,Y0+H*.9,Math.PI+.4,0);shot[0]=.42}if(k==='bow'){bowT=60;bow=1}if(k==='aurora'){for(let i=0;i<40&&!aur.on;i++)aur.go(true,3);U.uAur.value=1}if(k==='cloud'){for(let i=0;i<40&&!cum.on;i++)cum.go(true,3);U.uCum.value=1}}};
   return it}
