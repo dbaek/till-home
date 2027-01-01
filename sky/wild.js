@@ -2,7 +2,7 @@
 // on summer nights the cicadas go on, softly and with pauses; on autumn evenings geese call while they cross the sky.
 // When Santa passes, his sleigh bells go by from left to right, and he laughs once or twice: recordings as well, past the filter of the others so that the bells stay bells.
 // The carpet is woven from overlapping pieces of the recording, each from another place and at a slightly other speed, so no loop is heard.
-const BELLS=1,HO=1,R0=Math.random,cl01=v=>Math.max(0,Math.min(1,v)),mid=(a,b)=>a+(b-a)*R0();
+const BELLS=1.8,HO=.55,R0=Math.random,cl01=v=>Math.max(0,Math.min(1,v)),mid=(a,b)=>a+(b-a)*R0();
 export function wild(AC,to,open=to){
   const held={},file=f=>held[f]||={b:null,no:false,p:fetch('snd/'+f+'.mp3').then(r=>{if(!r.ok)throw Error(f+' '+r.status);return r.arrayBuffer()}).then(a=>new Promise((y,n)=>AC.decodeAudioData(a,y,n))).then(b=>{held[f].b=b}).catch(e=>{held[f].no=true;console.warn(e)})};
   const gain=()=>{const g=AC.createGain();g.gain.value=0;g.connect(to);return g};
