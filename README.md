@@ -75,6 +75,8 @@ Geese (`geese`): [XC1048108, Greater White-fronted Goose, night flight calls](ht
 
 Purring (`purr`): [my kitty elle purring](https://archive.org/details/ellepurr) by Tracey Jaquith, [public domain](http://creativecommons.org/licenses/publicdomain/), from the Internet Archive.
 
+Santa (`santa-1`, `santa-2`): [santa - ho ho ho #1](https://freesound.org/people/canucklovingbrit/sounds/110641/) and [#2](https://freesound.org/people/canucklovingbrit/sounds/110642/) by canucklovingbrit; his sleigh bells (`sleigh`): [Sleigh Bells Shaking](https://freesound.org/people/se2001/sounds/478601/) by se2001. All [CC0](https://creativecommons.org/publicdomain/zero/1.0/), from Freesound (previews), shortened and evened out.
+
 Card reader of the village bus (`card-in`, `card-out`): recorded by the owner of this project; shortened and turned down.
 
 ### Music
